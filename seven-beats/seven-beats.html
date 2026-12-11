@@ -1259,7 +1259,7 @@
           <li><strong>Level 4 · Polyrhythm</strong> — a lo-fi Rhodes groove at 106 BPM — dusty drums, vinyl crackle, a real pulse. Two rows at once: his in 7, hers cycling in 5 against it. Same one button.</li>
           <li><strong>Level 5 · Silent Beats</strong> — stealth at 116 BPM: ticking clock, muted-bass 16ths, tremolo strings. Beats 3 and 5 are muted — red ✕s — and you keep the count in your head.</li>
           <li><strong>Level 6 · Holds, Freezes &amp; the Ramp</strong> — drum &amp; bass, 154 climbing to 170 BPM: hold the long notes, freeze through the iced ones.</li>
-          <li><strong>Level 7 · Everything, Live</strong> — one punchy indie-pop anthem at 111 BPM in A major (driving bass, funky synth, handclaps), with every mechanic mixed through it — oneshots, swung doubles, two rows, silences, double-time, a hold, a freeze — then a key change, and the two rows merge into one.</li>
+          <li><strong>Level 7 · Everything, Live</strong> — one punchy, funky indie-pop anthem at 111 BPM in A major — Amaj7, F#m7, Dmaj7, A — carried by the bass and a playful synth, with every mechanic mixed through it: oneshots, swung doubles, two rows, silences, double-time, a hold, a freeze. Then the final chorus steps up to B major, and the two rows merge into one.</li>
         </ol>
         <p>There is <strong>no score on screen while you play</strong> — just her heartbeat and the next pattern, shown before it arrives. At the end you get a rank, <strong>S to F, counted by misses</strong> (S = none at all). A <strong>B or better</strong> clears the date — and for playtesting, all seven dates are open from the start, so you can jump straight to any song and hear how different each one is. Levels 1–6 never stop mid-song, however rough it gets — only the Level 7 finale has a heart meter that can run out, and even then you retry from the last section, not the start. Made a mess of it? Press <span class="keys">R</span> anywhere to restart the song instantly.</p>
       </section>
@@ -1552,7 +1552,7 @@
       Cmaj7: ["C3","E3","G3","B3"], Am7: ["A2","C3","E3","G3"],
       Fmaj7: ["F2","A2","C3","E3"], G9: ["G2","B2","F3","A3"],
       A6: ["A2","C#3","E3","F#3"], Dmaj7: ["D3","F#3","A3","C#4"],
-      Amaj7: ["A2","C#3","E3","G#3"]
+      Amaj7: ["A2","C#3","E3","G#3"], "F#m7": ["F#2","A2","C#3","E3"]
     };
     var LEVELS = [
       { n: 1, title: "Market Morning", place: "Tokyo Market · Japan", genre: "folkpop",
@@ -1776,25 +1776,25 @@
         ] },
       { n: 7, title: "Reunion Concert", place: "Taipei", genre: "sunset",
         story: "The promise from that meal in Hong Kong, kept: a Sunset Rollercoaster concert in Taipei, together at last. The game ends here — happy.",
-        song: "♪ “Someday, Live” — punchy bass & funky synth anthem, A major · 111 BPM", bpm: 111, bg: "concert", keyUpFrom: 16,
-        chords: ["A6","A","Dmaj7","Amaj7","A6","Dmaj7","A","Dmaj7","Amaj7","A6","Dmaj7","A","Dmaj7","Amaj7","A6","Dmaj7","A6","A"],
+        song: "♪ “Someday, Live” — punchy bass & funky synth, A major → B · 111 BPM", bpm: 111, bg: "concert", keyUpFrom: 16,
+        chords: ["Amaj7","F#m7","Dmaj7","A","Amaj7","F#m7","Dmaj7","A6","Amaj7","F#m7","Dmaj7","A","Amaj7","F#m7","Dmaj7","A6","Amaj7","A"],
         melody: [
           ["A4","C#5","E5","F#5","E5","C#5","B4"],
-          ["A4","B4","C#5","E5","D5","C#5","B4"],
+          ["A4","B4","C#5","E5","F#5","E5","C#5"],
           ["D5","C#5","A4","F#4","A4","C#5","D5"],
-          ["E5","D5","C#5","B4","A4","G#4","A4"],
+          ["E5","D5","C#5","B4","A4","B4","C#5"],
+          ["E5","F#5","E5","C#5","E5","F#5","A5"],
           ["F#5","E5","C#5","A4","B4","C#5","E5"],
           ["F#5","E5","D5","C#5","D5","F#5","A5"],
-          ["E5","C#5","B4","A4","G#4","A4","B4"],
-          ["D5","F#5","A5","F#5","E5","D5","C#5"],
-          ["E5","G#5","A5","G#5","E5","C#5","B4"],
-          ["F#5","E5","D5","C#5","B4","A4","F#4"],
-          ["A4","D5","F#5","E5","D5","C#5","D5"],
-          ["C#5","E5","A5","G#5","F#5","E5","C#5"],
-          ["D5","E5","F#5","A5","F#5","E5","D5"],
-          ["E5","G#5","B5","A5","G#5","E5","C#5"],
-          ["F#5","A5","B5","A5","F#5","E5","F#5"],
-          ["A5","F#5","E5","D5","C#5","B4","A4"],
+          ["E5","D5","C#5","B4","A4","G#4","A4"],
+          ["A5","G#5","F#5","E5","F#5","E5","C#5"],
+          ["F#4","A4","C#5","E5","D5","C#5","B4"],
+          ["D5","C#5","A4","F#4","A4","B4","C#5"],
+          ["E5","D5","C#5","B4","A4","B4","A4"],
+          ["A4","C#5","E5","F#5","E5","F#5","A5"],
+          ["F#5","E5","C#5","E5","F#5","A5","F#5"],
+          ["A5","F#5","E5","D5","C#5","D5","F#5"],
+          ["E5","D5","C#5","B4","A4","G#4","A4"],
           ["E5","F#5","A5","B5","A5","F#5","E5"],
           ["A5","B5","C#6","B5","A5","E5","A5"]
         ],
@@ -1841,7 +1841,7 @@
       4: { theme: "home", dark: false, desc: "Polyrhythm: his row in 7, her row cycling in 5 against it. One button plays both." },
       5: { theme: "office", dark: false, desc: "Silent beats: 3 and 5 are muted (red ✕) — keep the count in your head." },
       6: { theme: "station", dark: false, desc: "Holds and frozen beats while the tempo ramps 154 → 170 BPM. One fake glitch, late." },
-      7: { theme: "concert", dark: true, desc: "One punchy bass-and-funky-synth anthem (111 BPM, A major) with every mechanic mixed through it, a key change for the last chorus — and the two rows merge into one." },
+      7: { theme: "concert", dark: true, desc: "One punchy bass-and-funky-synth anthem (111 BPM, A major, Amaj7–F#m7–Dmaj7–A) with every mechanic mixed through it — then the final chorus steps up to B major and the two rows merge into one." },
       8: { theme: "concert", dark: true, desc: "The Remix: all six patterns cut together over one song, Rhythm Heaven-style." }
     };
     var ONESHOT_GROUPS = [3, 4, 6, 8, 10, 12, 14];   /* L2 groups played as oneshot pairs */
@@ -1909,7 +1909,7 @@
            points: ["A ring labelled hold = HOLD: press as it settles, keep holding until the bar fills to RELEASE — empty bar means you are not holding.", "Iced dots = frozen beats: no hit is coming in that group. Tapping gets you caught.", "The RAMP is real: every group is a little faster. And late in the song, expect one glitch — the screen will lie to you once. The beat won't."],
            practice: ["Practice — sevens at starting speed. Easy jog.", "Again. Notice the song leaning forward…", "This group ends on a hold: press 7 and keep holding. Then the race counts."] },
       7: { name: "Everything, Live", demo: "mix",
-           why: "The finale is one song — not the other six stitched together. A single anthemic indie-pop track at 111 BPM in A major, built on A6, A, Dmaj7 and Amaj7: a punchy, forward bassline and a playful funky synth carrying it, tight drums and handclaps, little synth blips answering the phrases — the feeling of the concert Kelsey dreamed about, written as an original tune. The variety is in your hands, not the band: every way of counting from the story is mixed through it — the classic 7, oneshot pairs, swung double hits, her 5-cycle row, silent beats, double-time, a hold, a freeze — then a key change lifts the merge. This one has stakes: a shared heart meter. Hits fill it, misses drain it, and if it empties the song stops — but you retry from the last section, not the start.",
+           why: "The finale is one song — not the other six stitched together. A single anthemic indie-pop track at 111 BPM in A major, built on the Amaj7–F#m7–Dmaj7–A loop: a punchy, forward bassline and a playful funky synth carrying it, tight pop drums (kick 1 & 3, snare 2 & 4), little synth blips answering the phrases — the feeling of the concert Kelsey dreamed about, written as an original tune. It starts quiet, bass first, builds slowly, dips once in the breakdown, and the final chorus lifts by stepping up to B major. The variety is in your hands, not the band: every way of counting from the story is mixed through it — the classic 7, oneshot pairs, swung double hits, her 5-cycle row, silent beats, double-time, a hold, a freeze — then a key change lifts the merge. This one has stakes: a shared heart meter. Hits fill it, misses drain it, and if it empties the song stops — but you retry from the last section, not the start.",
            points: ["The song never changes genre — watch the NEXT preview: it tells you which mechanic is coming, nothing ambushes you.", "Watch the ♥ HEART meter, not a score. Keep it alive together.", "The last two groups: the two rows merge into one shared pattern. Hit 5, then 7 — together, the way it should end."],
            practice: ["Practice — one plain seven, where it all started.", "Again. The crowd is listening now.", "Last practice. Then: the concert, the song, and the promise. Make it count."] },
       8: { name: "The Remix", demo: "mix",
@@ -1996,13 +1996,13 @@
     };
     /* per-level outfits for the drawn characters */
     var OUTFITS = {
-      1: { p: {}, k: {} }, /* Tokyo market: stripes + crossbody; cat-eyes + knit + cactus jeans */
-      2: { p: { top: "vest" }, k: { shades: "up", jewel: true } },
-      3: { p: { head: "band" }, k: { shades: "up", acc: "sticks" } },
-      4: { p: { top: "hoodie", acc: "controller", bag: false }, k: { hair: "bun", top: "greysweater", acc: "controller", bag: false } },
-      5: { p: { top: "blazer", lanyard: true }, k: { top: "blazer", shades: "up" } },
-      6: { p: { head: "band", bottom: "shorts", bag: false }, k: { shades: "up", bottom: "shorts" } },
-      7: { p: { top: "jacket", acc: "glow", bag: false }, k: { top: "leather", shades: "tortoise", acc: "glow", bag: false } } /* concert photo */
+      1: { p: {}, k: {} },
+      2: { p: { top: "vest" }, k: { jewel: true } },
+      3: { p: { head: "band" }, k: { hair: "ponytail", acc: "sticks" } },
+      4: { p: { top: "hoodie", acc: "controller", bag: false }, k: { top: "sweater", acc: "controller" } },
+      5: { p: { top: "blazer", lanyard: true }, k: { top: "blazer" } },
+      6: { p: { head: "band", bottom: "shorts", bag: false }, k: { hair: "ponytail", bottom: "shorts" } },
+      7: { p: { top: "jacket", acc: "glow", bag: false }, k: { top: "sparkle", shades: "up", acc: "glow" } }
     };
     /* mid-song speech bubbles: { levelN: { groupIdx: { who, text } } } */
     var BUBBLES = {
@@ -2302,20 +2302,16 @@
     }
 
     /* ================= drawn characters =================
-       Pintai and Kelsey redrawn from their own photos (Tokyo market,
-       close selfie, Hong Kong harbour, the concert). Hair matched
-       to the photos: him — SHORT black hair, textured and slightly
-       spiky/messy on top, short faded sides, fringe coming forward;
-       her — LONG dark hair, centre part, straight, worn down past
-       her shoulders framing her face (low bun only for the harbour/
-       couch outfit). Him also: round gold-rimmed glasses, vertical
-       pink-and-white striped shirt, black crossbody strap, thin gold
-       chain, small hoop earring; her also: black cat-eye sunglasses
-       (or tortoiseshell rounds at the concert), black open-knit
-       cardigan over a grey collared shirt, cactus-print jeans,
-       black shoulder bag. Illustrated figures, never photo faces.
-       Outfits/expressions change with the scene; the hero drawing
-       on the title screen stays as it was. */
+       RESTORED ORIGINAL FIGURES: transplanted verbatim from the
+       archived research-rebuild export
+       (archive/2026-12-11-research-rebuild/seven-beats.html),
+       drawn with the hero drawing as the only
+       reference — no photos. Pintai asked to go back to these.
+       Pintai and Kelsey as proper game characters in one illustrated
+       style, drawn from the hero drawing as reference: his pink-striped
+       shirt, gold-rimmed glasses and crossbody bag; her long dark hair,
+       black sunglasses, black knit over grey and cactus-print jeans.
+       Outfits and expressions change with the scene. */
     var svgUid = 0;
     var SKIN_P = "#f2c297", SKIN_K = "#f6c9a0", HAIRK = "#2b2231", INK_D = "#26202a";
 
@@ -2340,349 +2336,147 @@
       var expr = o.expr || "smile";
       var uid = "pc" + (++svgUid);
       var top = o.top || "stripes";
-      var s = '<svg viewBox="0 0 200 360" role="img" aria-label="Pintai — short textured black hair, round gold-rimmed glasses, pink-and-white striped shirt and a black crossbody strap">';
-      /* legs: blue jeans, tapered */
+      var s = '<svg viewBox="0 0 200 360" role="img" aria-label="Pintai">';
+      /* legs */
       if (o.bottom === "shorts") {
-        s += '<path d="M66,236 L96,236 L94,282 L68,282 Z" fill="#33507a"/><path d="M104,236 L134,236 L132,282 L106,282 Z" fill="#2c4568"/>';
-        s += '<path d="M70,282 L92,282 L91,326 L72,326 Z" fill="' + SKIN_P + '"/><path d="M108,282 L130,282 L128,326 L109,326 Z" fill="' + SKIN_P + '"/>';
+        s += '<rect x="68" y="238" width="26" height="42" rx="6" fill="#33507a"/><rect x="106" y="238" width="26" height="42" rx="6" fill="#33507a"/>';
+        s += '<rect x="71" y="278" width="20" height="48" fill="' + SKIN_P + '"/><rect x="109" y="278" width="20" height="48" fill="' + SKIN_P + '"/>';
       } else {
-        s += '<path d="M66,236 L97,236 L94,328 L70,328 Z" fill="#33507a"/><path d="M103,236 L134,236 L130,328 L106,328 Z" fill="#2c4568"/>';
-        s += '<path d="M70,252 L94,252 M106,252 L130,252" stroke="#243c5c" stroke-width="3"/>';
+        s += '<rect x="68" y="238" width="26" height="90" rx="7" fill="#33507a"/><rect x="106" y="238" width="26" height="90" rx="7" fill="#2c4568"/>';
       }
-      s += '<path d="M62,328 L96,328 Q100,340 88,341 L64,341 Q58,334 62,328 Z" fill="#2b2833"/><path d="M104,328 L138,328 Q142,334 136,341 L112,341 Q100,340 104,328 Z" fill="#2b2833"/>';
-      /* torso: cream shirt with VERTICAL pink stripes (the photos) */
-      s += '<clipPath id="' + uid + '"><path d="M58,126 Q58,110 78,108 L122,108 Q142,110 142,126 L140,242 Q100,250 60,242 Z"/></clipPath>';
-      s += '<path d="M58,126 Q58,110 78,108 L122,108 Q142,110 142,126 L140,242 Q100,250 60,242 Z" fill="#f7ead9"/>';
+      s += '<rect x="62" y="324" width="34" height="13" rx="6" fill="#33313d"/><rect x="104" y="324" width="34" height="13" rx="6" fill="#33313d"/>';
+      /* torso base: white shirt with pink stripes */
+      s += '<clipPath id="' + uid + '"><rect x="56" y="116" width="88" height="128" rx="20"/></clipPath>';
+      s += '<rect x="56" y="116" width="88" height="128" rx="20" fill="#fff7f9"/>';
       s += '<g clip-path="url(#' + uid + ')">';
-      for (var x = 60; x < 142; x += 10) {
-        s += '<rect x="' + x + '" y="106" width="4" height="146" fill="#d97b8c"/>';
-        s += '<rect x="' + (x + 5.5) + '" y="106" width="1.6" height="146" fill="#8a97a8"/>';
+      for (var y = 126; y < 244; y += 17) s += '<rect x="56" y="' + y + '" width="88" height="8.5" fill="#f28bab"/>';
+      if (top === "vest" || top === "blazer" || top === "jacket") {
+        var panel = top === "vest" ? "#3a3348" : top === "blazer" ? "#2f2b3d" : "#1f1b2c";
+        s += '<rect x="56" y="116" width="27" height="128" fill="' + panel + '"/><rect x="117" y="116" width="27" height="128" fill="' + panel + '"/>';
+        s += '<path d="M83,116 L100,150 L117,116 L117,132 L100,164 L83,132 Z" fill="' + panel + '" opacity="0.92"/>';
       }
-      if (top === "jacket") {
-        /* concert photo: cream jacket over a black tee */
-        s += '<rect x="58" y="106" width="84" height="146" fill="#efe3c8"/>';
-        s += '<path d="M82,106 L118,106 L114,252 L86,252 Z" fill="#211e26"/>';
-        s += '<path d="M82,106 L92,150 L86,252 L58,252 L58,106 Z" fill="#f3e8cf"/><path d="M118,106 L108,150 L114,252 L142,252 L142,106 Z" fill="#e9dcbc"/>';
-        for (var jx = 62; jx < 84; jx += 6) s += '<rect x="' + jx + '" y="106" width="2" height="52" fill="#b9c4c9"/>';
-        for (var kx = 118; kx < 140; kx += 6) s += '<rect x="' + kx + '" y="106" width="2" height="52" fill="#b9c4c9"/>';
-      } else if (top === "vest" || top === "blazer") {
-        var panel = top === "vest" ? "#3a3348" : "#2f2b3d";
-        s += '<path d="M58,106 L84,106 L90,160 L86,252 L58,252 Z" fill="' + panel + '"/><path d="M142,106 L116,106 L110,160 L114,252 L142,252 Z" fill="' + panel + '"/>';
-      } else if (top === "hoodie") {
-        s += '<rect x="58" y="106" width="84" height="146" fill="#7d8a94"/>';
-        s += '<path d="M84,106 L116,106 L108,138 L92,138 Z" fill="#6d7a84"/>';
-        s += '<rect x="82" y="198" width="36" height="34" rx="7" fill="#6d7a84"/>';
+      if (top === "hoodie") {
+        s += '<rect x="56" y="116" width="88" height="66" fill="#707a88"/>';
+        s += '<rect x="86" y="182" width="28" height="40" rx="6" fill="#646e7c"/>';
       }
       s += "</g>";
-      if (top === "jacket") {
-        s += '<path d="M80,108 L94,146 L86,158 L72,118 Z" fill="#f7efdb" stroke="#d8c9a3" stroke-width="2"/><path d="M120,108 L106,146 L114,158 L128,118 Z" fill="#f7efdb" stroke="#d8c9a3" stroke-width="2"/>';
-        s += '<g transform="translate(126,196)"><path d="M0,0 L14,0 L14,10 Q7,18 0,10 Z" fill="#b03a3a"/><rect x="2" y="2" width="4" height="8" fill="#f2b63c"/><rect x="8" y="2" width="4" height="8" fill="#33507a"/></g>';
-      } else if (top !== "hoodie") {
-        /* open collar + buttons + chest pocket */
-        s += '<path d="M86,108 L100,134 L114,108 Q100,118 86,108 Z" fill="' + SKIN_P + '"/>';
-        s += '<path d="M84,106 L100,136 L92,144 L76,114 Z" fill="#f7ead9" stroke="#d97b8c" stroke-width="2"/><path d="M116,106 L100,136 L108,144 L124,114 Z" fill="#f7ead9" stroke="#d97b8c" stroke-width="2"/>';
-        s += '<g fill="#c9a37e"><circle cx="100" cy="152" r="2.6"/><circle cx="100" cy="176" r="2.6"/><circle cx="100" cy="200" r="2.6"/><circle cx="100" cy="224" r="2.6"/></g>';
-        if (top === "stripes") s += '<rect x="116" y="158" width="20" height="22" rx="3" fill="rgba(255,255,255,0.35)" stroke="#d97b8c" stroke-width="2"/>';
-      }
-      /* thin gold chain */
-      s += '<path d="M88,106 Q100,124 112,106" stroke="#d99a16" stroke-width="2.2" fill="none"/>';
-      if (o.lanyard) s += '<path d="M88,112 L100,150 L112,112" stroke="#374151" stroke-width="4" fill="none"/><rect x="92" y="148" width="16" height="22" rx="3" fill="#f2b63c" stroke="#b97f0e" stroke-width="1.5"/>';
-      /* arms: short striped sleeves by default, long for jacket/hoodie */
-      var longSleeve = (top === "jacket" || top === "hoodie" || top === "blazer");
-      var sleeveFill = top === "jacket" ? "#efe3c8" : top === "hoodie" ? "#7d8a94" : top === "blazer" ? "#2f2b3d" : "#f3d9c8";
-      s += '<path d="M60,118 Q40,126 42,152 L64,158 L66,128 Z" fill="' + sleeveFill + '"/><path d="M140,118 Q160,126 158,152 L136,158 L134,128 Z" fill="' + sleeveFill + '"/>';
-      if (!longSleeve) s += '<path d="M48,130 L52,154 M56,126 L59,156 M152,130 L148,154 M144,126 L141,156" stroke="#d97b8c" stroke-width="3.4"/>';
-      if (longSleeve) {
-        s += '<path d="M44,150 L64,156 L62,214 Q52,220 46,212 Z" fill="' + sleeveFill + '"/><path d="M156,150 L136,156 L138,214 Q148,220 154,212 Z" fill="' + sleeveFill + '"/>';
-        s += '<circle cx="54" cy="220" r="9" fill="' + SKIN_P + '"/><circle cx="146" cy="220" r="9" fill="' + SKIN_P + '"/>';
-      } else {
-        s += '<path d="M46,156 L63,160 L60,214 Q50,218 47,208 Z" fill="' + SKIN_P + '"/><path d="M154,156 L137,160 L140,214 Q150,218 153,208 Z" fill="' + SKIN_P + '"/>';
-        s += '<circle cx="54" cy="218" r="9" fill="' + SKIN_P + '"/><circle cx="146" cy="218" r="9" fill="' + SKIN_P + '"/>';
-      }
-      /* black crossbody strap + bag (his signature in the photos) */
+      if (o.lanyard) s += '<path d="M88,118 L100,152 L112,118" stroke="#374151" stroke-width="4" fill="none"/><rect x="92" y="150" width="16" height="22" rx="3" fill="#f2b63c" stroke="#b97f0e" stroke-width="1.5"/>';
+      /* arms */
+      var sleeve = top === "hoodie" ? "#707a88" : (top === "vest" || top === "blazer" || top === "jacket") ? "#3a3348" : "#f7a8bc";
+      if (top === "jacket") sleeve = "#1f1b2c";
+      s += '<g transform="rotate(7 60 128)"><rect x="42" y="122" width="21" height="54" rx="10" fill="' + sleeve + '"/><rect x="45" y="170" width="16" height="46" rx="8" fill="' + SKIN_P + '"/></g>';
+      s += '<g transform="rotate(-7 140 128)"><rect x="137" y="122" width="21" height="54" rx="10" fill="' + sleeve + '"/><rect x="139" y="170" width="16" height="46" rx="8" fill="' + SKIN_P + '"/></g>';
+      /* crossbody bag */
       if (o.bag !== false) {
-        s += '<path d="M68,112 L132,216" stroke="#1c1a20" stroke-width="13" stroke-linecap="round"/>';
-        s += '<rect x="72" y="118" width="16" height="10" rx="2" fill="none" stroke="#9aa3ad" stroke-width="2.6" transform="rotate(52 80 123)"/>';
-        s += '<rect x="112" y="204" width="48" height="38" rx="8" fill="#232028"/><path d="M112,212 Q136,224 160,212 L160,204 L112,204 Z" fill="#17141c"/><rect x="130" y="214" width="12" height="7" rx="2" fill="#9aa3ad"/>';
+        s += '<path d="M64,124 L132,214" stroke="#8a6844" stroke-width="7" stroke-linecap="round"/>';
+        s += '<rect x="114" y="202" width="47" height="37" rx="7" fill="#9c774e"/><rect x="114" y="202" width="47" height="15" rx="7" fill="#85643f"/><circle cx="137" cy="209" r="3" fill="#f2b63c"/>';
       }
-      if (o.acc === "controller") s += '<rect x="76" y="200" width="48" height="21" rx="10" fill="#26232e"/><circle cx="88" cy="210" r="3" fill="#e63950"/><circle cx="112" cy="210" r="3" fill="#3ecf9a"/><rect x="97" y="206" width="6" height="8" fill="#4b4657"/>';
-      if (o.acc === "glow") s += '<rect x="150" y="166" width="6" height="36" rx="3" fill="#7CFC9A" transform="rotate(-18 153 184)"/><circle cx="158" cy="164" r="5" fill="#baffd0" opacity="0.8"/>';
+      /* accessories held */
+      if (o.acc === "controller") s += '<rect x="76" y="196" width="48" height="21" rx="10" fill="#26232e"/><circle cx="88" cy="206" r="3" fill="#e63950"/><circle cx="112" cy="206" r="3" fill="#3ecf9a"/><rect x="97" y="202" width="6" height="8" fill="#4b4657"/>';
+      if (o.acc === "glow") s += '<rect x="148" y="168" width="6" height="34" rx="3" fill="#7CFC9A" transform="rotate(-18 151 185)"/><circle cx="156" cy="166" r="5" fill="#baffd0" opacity="0.8"/>';
       /* head */
-      s += '<rect x="90" y="94" width="20" height="24" rx="6" fill="#e5af82"/>';
-      s += '<circle cx="63" cy="62" r="8" fill="' + SKIN_P + '"/><circle cx="137" cy="62" r="8" fill="' + SKIN_P + '"/>';
-      s += '<circle cx="138" cy="72" r="4" fill="none" stroke="#d99a16" stroke-width="2.2"/>'; /* small hoop earring */
-      s += '<path d="M64,40 Q64,94 82,104 Q100,112 118,104 Q136,94 136,40 Q136,14 100,14 Q64,14 64,40 Z" fill="' + SKIN_P + '"/>';
-      /* his hair, from the photos: SHORT black hair — textured,
-         slightly spiky and messy on top (small irregular tufts,
-         rounded silhouette, not a tall anime crown), short faded
-         sides close to the head, fringe coming forward over the
-         forehead in soft points, small sideburns */
-      s += '<path d="M63,58 Q59,30 74,15 L70,8 L84,12 L88,4 L98,11 L108,3 L112,12 L124,6 L124,15 Q140,22 137,58 L133,44 Q126,33 114,34 L115,40 L103,35 L102,41 L90,36 L89,42 L78,37 Q68,39 66,48 Z" fill="#17141c"/>';
-      /* faded sides: a shade lighter, hugging the head */
-      s += '<path d="M63,58 Q60,36 66,23 L70,37 Q68,49 68,58 Z M137,58 Q140,36 134,23 L130,37 Q132,49 132,58 Z" fill="#2e2838"/>';
-      /* sideburns in front of the ears */
-      s += '<path d="M64,50 L69,50 L68,63 L64,61 Z M136,50 L131,50 L132,63 L136,61 Z" fill="#17141c"/>';
-      /* texture: short strokes sweeping forward through the top
-         and fringe, the way his hair actually sits */
-      s += '<path d="M78,19 Q88,14 97,18 M97,12 Q107,10 115,15 M74,27 Q84,22 93,26 M106,22 Q116,20 124,25 M84,30 L86,37 M100,29 L101,36 M113,30 L112,37" stroke="#3d3549" stroke-width="2.3" fill="none" stroke-linecap="round" opacity="0.85"/>';
-      if (o.head === "band") s += '<path d="M60,34 Q100,20 140,34 L140,46 Q100,32 60,46 Z" fill="#e63950"/>';
+      s += '<rect x="89" y="94" width="22" height="28" fill="#e5af82"/>';
+      s += '<circle cx="59" cy="60" r="7.5" fill="' + SKIN_P + '"/><circle cx="141" cy="60" r="7.5" fill="' + SKIN_P + '"/>';
+      s += '<rect x="59" y="14" width="82" height="88" rx="32" fill="' + SKIN_P + '"/>';
+      s += '<path d="M57,62 L57,36 Q59,4 100,4 Q141,4 143,36 L143,62 Q134,38 118,40 Q124,26 100,25 Q76,26 70,42 Q60,44 57,62 Z" fill="' + INK_D + '"/>';
+      if (o.head === "band") s += '<rect x="57" y="26" width="86" height="11" fill="#e63950"/>';
       s += browsPintai(expr);
-      /* round gold-rimmed glasses — his signature */
-      s += '<circle cx="82" cy="63" r="16" fill="rgba(255,255,255,0.10)" stroke="#c9961a" stroke-width="3"/>';
-      s += '<circle cx="118" cy="63" r="16" fill="rgba(255,255,255,0.10)" stroke="#c9961a" stroke-width="3"/>';
-      s += '<path d="M98,60 Q100,57 102,60 M66,60 L61,58 M134,60 L139,58" stroke="#c9961a" stroke-width="3" fill="none" stroke-linecap="round"/>';
-      s += '<circle cx="82" cy="64" r="3.4" fill="' + INK_D + '"/><circle cx="118" cy="64" r="3.4" fill="' + INK_D + '"/>';
-      s += '<path d="M100,70 Q104,77 99,81" stroke="#d99a5f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+      /* gold-rimmed glasses */
+      s += '<rect x="65" y="51" width="33" height="27" rx="9" fill="rgba(255,255,255,0.10)" stroke="#d99a16" stroke-width="3.5"/>';
+      s += '<rect x="102" y="51" width="33" height="27" rx="9" fill="rgba(255,255,255,0.10)" stroke="#d99a16" stroke-width="3.5"/>';
+      s += '<path d="M98,60 L102,60 M65,58 L59,57 M135,58 L141,57" stroke="#d99a16" stroke-width="3.5" stroke-linecap="round"/>';
+      s += '<circle cx="81" cy="65" r="3.4" fill="' + INK_D + '"/><circle cx="118" cy="65" r="3.4" fill="' + INK_D + '"/>';
+      s += '<path d="M100,70 Q104,76 100,80" stroke="#d99a5f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
       s += mouthPintai(expr);
       s += "</svg>";
       return s;
     }
 
-    /* Kelsey, redrawn from the hero drawing (the likeness target)
-       with the photos for detail: sleek centre-parted long dark
-       hair worn down past her shoulders framing her face (low bun
-       for the harbour/couch look, ponytail for taiko/racing),
-       delicate tapered face, winged liner, defined lips, gold
-       hoops and necklace, black open-knit cardigan with balloon
-       sleeves over a grey collared shirt, black shoulder bag,
-       wide dark cactus-print jeans and black boots — tortoiseshell
-       rounds + dark green leather jacket at the concert, grey
-       sweater with the bun. She is the co-star: portrait care,
-       feminine silhouette, shaded and detailed, never a cut-out. */
     function mouthKelsey(expr) {
       switch (expr) {
-        case "grin": return '<path d="M89,89 Q100,101 111,89 Q105,94 100,94 Q95,94 89,89 Z" fill="#8e2f4b"/><path d="M91,89.5 Q100,94 109,89.5 L107.5,92.5 Q100,95.5 92.5,92.5 Z" fill="#fff"/><path d="M89,89 Q94,85.5 100,88 Q106,85.5 111,89 Q105,92.5 100,92.5 Q95,92.5 89,89 Z" fill="#c25a72"/>';
-        case "flat": return '<path d="M90,91 Q95,88.5 100,90.5 Q105,88.5 110,91 Q105,95.5 100,95.5 Q95,95.5 90,91 Z" fill="#c94f70"/>';
-        case "sad": return '<path d="M89,95 Q94,90 100,92 Q106,90 111,95 Q105,91.5 100,93 Q95,91.5 89,95 Z" fill="#b8435f"/>';
-        case "wow": return '<ellipse cx="100" cy="92" rx="4.6" ry="6" fill="#8e2f4b"/><path d="M95.4,92 Q95.4,85.5 100,85.5 Q104.6,85.5 104.6,92 Q104.6,98.5 100,98.5 Q95.4,98.5 95.4,92 Z" fill="none" stroke="#c94f70" stroke-width="2.4"/>';
-        case "determined": return '<path d="M88,91 Q94,87.5 100,90 Q107,87 113,89.5 Q107,96 100,95.5 Q93,95 88,91 Z" fill="#c94f70"/><path d="M88,91 Q100,93.5 113,89.5" stroke="#8e2f4b" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
-        default: return '<path d="M89,90 Q94,86 100,88.5 Q106,86 111,90 Q106,97 100,97 Q94,97 89,90 Z" fill="#c25a72"/><path d="M89,90 Q100,93 111,90" stroke="#8e2f4b" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="94.5" rx="4.5" ry="1.7" fill="#e88aa5" opacity="0.8"/>';
+        case "grin": return '<path d="M87,84 Q100,100 113,84 Q100,91 87,84 Z" fill="#b23a5e"/><path d="M90,85.5 Q100,89.5 110,85.5 L108,88.5 Q100,91.5 92,88.5 Z" fill="#fff"/>';
+        case "flat": return '<path d="M90,89 L110,89" stroke="#c2436b" stroke-width="3.4" stroke-linecap="round"/>';
+        case "sad": return '<path d="M88,94 Q100,86 112,94" stroke="#c2436b" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+        case "wow": return '<ellipse cx="100" cy="89" rx="5" ry="7" fill="#b23a5e"/>';
+        case "determined": return '<path d="M88,90 L112,88" stroke="#c2436b" stroke-width="3.6" stroke-linecap="round"/>';
+        default: return '<path d="M88,86 Q100,96 112,86" stroke="#c2436b" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
       }
     }
-    function browsKelsey(expr) {
-      var b = 'stroke="#3a2c33" stroke-width="2.7" fill="none" stroke-linecap="round"';
-      if (expr === "sad") return '<path d="M73,52 Q83,44 94,47 M127,52 Q117,44 106,47" ' + b + '/>';
-      if (expr === "wow") return '<path d="M73,45 Q84,40 95,44 M105,44 Q116,40 127,45" ' + b + '/>';
-      if (expr === "determined") return '<path d="M73,47 Q84,44 95,50 M127,47 Q116,44 105,50" ' + b + '/>';
-      return '<path d="M73,50 Q84,44.5 95,48.5 M105,48.5 Q116,44.5 127,50" ' + b + '/>';
-    }
-    function eyesKelsey() {
-      /* almond eyes, brown irises, winged liner — her photos */
-      var s = '<path d="M73,62 Q83,54.5 94,61.5 Q83,68 73,62 Z" fill="#fff"/>';
-      s += '<path d="M106,61.5 Q117,54.5 127,62 Q117,68 106,61.5 Z" fill="#fff"/>';
-      s += '<circle cx="83.5" cy="61" r="4.3" fill="#4a2c1a"/><circle cx="116.5" cy="61" r="4.3" fill="#4a2c1a"/>';
-      s += '<circle cx="83.5" cy="61" r="2" fill="#160f0c"/><circle cx="116.5" cy="61" r="2" fill="#160f0c"/>';
-      s += '<circle cx="85" cy="59.4" r="1.3" fill="#fff"/><circle cx="118" cy="59.4" r="1.3" fill="#fff"/>';
-      s += '<path d="M74,55.5 Q84,50 93,55 M107,55 Q116,50 126,55.5" stroke="#d9a0b4" stroke-width="2.6" fill="none" opacity="0.45" stroke-linecap="round"/>';
-      s += '<path d="M69,57.5 L73.5,61.5 Q83,53.5 94.5,60.5" stroke="' + INK_D + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
-      s += '<path d="M131,57.5 L126.5,61.5 Q117,53.5 105.5,60.5" stroke="' + INK_D + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
-      s += '<path d="M76,65.5 Q83,68.5 91,65 M109,65 Q117,68.5 124,65.5" stroke="#b98a6a" stroke-width="1.6" fill="none" opacity="0.7" stroke-linecap="round"/>';
-      return s;
-    }
-    function cactus(x, y, sc, col) {
-      return '<g transform="translate(' + x + "," + y + ") scale(" + sc + ')" fill="' + (col || "#a8d8cc") + '" opacity="0.92">'
-        + '<rect x="-3" y="-10" width="6" height="20" rx="3"/>'
-        + '<rect x="-8.5" y="-4" width="4.5" height="10" rx="2.2"/><rect x="-8.5" y="-5.5" width="7.5" height="4" rx="2"/>'
-        + '<rect x="4" y="-7" width="4.5" height="11" rx="2.2"/><rect x="1" y="-8.5" width="7.5" height="4" rx="2"/></g>';
-    }
-    function knitDots(x0, x1, y0, y1) {
-      var s = '<g fill="rgba(255,255,255,0.22)">';
-      for (var y = y0; y <= y1; y += 10) for (var x = x0; x <= x1; x += 9) s += '<circle cx="' + (x + ((y / 10) % 2) * 4) + '" cy="' + y + '" r="1.6"/>';
-      return s + "</g>";
+    function cactus(x, y, sc) {
+      return '<g transform="translate(' + x + "," + y + ") scale(" + sc + ')" fill="#3f9e63">'
+        + '<rect x="-3" y="-9" width="6" height="18" rx="3"/>'
+        + '<rect x="-8" y="-4" width="4.5" height="9" rx="2.2"/><rect x="-8" y="-5" width="7" height="4" rx="2"/>'
+        + '<rect x="3.5" y="-6" width="4.5" height="10" rx="2.2"/><rect x="1" y="-7" width="7" height="4" rx="2"/></g>';
     }
     function kelseySVG(o) {
       o = o || {};
       var expr = o.expr || "smile";
       var top = o.top || "knit";
-      var uid = "kc" + (++svgUid);
-      var s = '<svg viewBox="0 0 200 360" role="img" aria-label="Kelsey — long centre-parted dark hair, black cat-eye sunglasses, black open-knit cardigan over a grey collared shirt, wide cactus-print jeans, black boots and a black shoulder bag">';
-      s += '<defs>'
-        + '<linearGradient id="' + uid + 'skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d2ab"/><stop offset="1" stop-color="#f0bd8d"/></linearGradient>'
-        + '<linearGradient id="' + uid + 'hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d3036"/><stop offset="0.45" stop-color="#251d23"/><stop offset="1" stop-color="#171216"/></linearGradient>'
-        + '<linearGradient id="' + uid + 'knit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a324c"/><stop offset="0.5" stop-color="#282136"/><stop offset="1" stop-color="#1b1728"/></linearGradient>'
-        + '<linearGradient id="' + uid + 'denim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d5c80"/><stop offset="0.5" stop-color="#2f4a6b"/><stop offset="1" stop-color="#263d5a"/></linearGradient>'
-        + '<linearGradient id="' + uid + 'shirt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa0a6"/><stop offset="1" stop-color="#71777f"/></linearGradient>'
-        + '<linearGradient id="' + uid + 'lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3247"/><stop offset="0.55" stop-color="#17131f"/><stop offset="1" stop-color="#0c0a12"/></linearGradient>'
-        + '<linearGradient id="' + uid + 'leather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d5546"/><stop offset="0.5" stop-color="#2b3f33"/><stop offset="1" stop-color="#1f2f26"/></linearGradient>'
-        + '<linearGradient id="' + uid + 'sweater" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3bfcc"/><stop offset="1" stop-color="#8795a9"/></linearGradient>'
-        + '</defs>';
-      var HAIR = "url(#" + uid + "hair)", SKIN = "url(#" + uid + "skin)";
-      /* ---- hair behind everything ---- */
-      if (o.hair === "bun") {
-        /* sleek centre part pulled back into a low bun at the
-           nape, one fine strand escaping — the hero drawing */
-        s += '<ellipse cx="63" cy="94" rx="14" ry="12" fill="' + HAIR + '"/>';
-        s += '<path d="M56,88 Q63,80 72,86 M55,96 Q63,90 71,94" stroke="#6b554e" stroke-width="2" fill="none" opacity="0.6"/>';
-        s += '<path d="M60,58 Q56,10 100,8 Q144,10 140,58 Q138,96 130,104 L70,104 Q62,96 60,58 Z" fill="' + HAIR + '"/>';
-      } else if (o.hair === "ponytail") {
-        s += '<path d="M60,58 Q56,10 100,8 Q144,10 140,58 Q138,96 130,104 L70,104 Q62,96 60,58 Z" fill="' + HAIR + '"/>';
-        s += '<path d="M128,20 Q158,38 160,96 Q161,152 150,196 Q144,212 136,204 Q146,150 140,96 Q136,52 118,30 Z" fill="' + HAIR + '"/>';
-        s += '<path d="M142,52 Q152,110 146,178 M134,44 Q146,104 141,168" stroke="#6b554e" stroke-width="2.4" fill="none" opacity="0.55"/>';
-        s += '<circle cx="129" cy="24" r="6.5" fill="#c94f70"/><circle cx="129" cy="24" r="6.5" fill="none" stroke="#8e2f4b" stroke-width="2"/>';
+      var s = '<svg viewBox="0 0 200 360" role="img" aria-label="Kelsey">';
+      /* long hair behind everything (down) or a ponytail */
+      if (o.hair === "ponytail") {
+        s += '<rect x="52" y="6" width="96" height="120" rx="46" fill="' + HAIRK + '"/>';
+        s += '<path d="M138,26 Q172,60 162,128 Q158,158 146,166 Q152,110 128,52 Z" fill="' + HAIRK + '"/>';
       } else {
-        /* long, straight, centre-parted, down past her shoulders
-           with soft wavy tapered ends and a sheen through it */
-        s += '<path d="M100,6 Q68,6 58,36 Q52,84 54,138 Q55,184 60,212 Q64,228 72,223 Q68,176 70,128 L130,128 Q132,176 128,223 Q136,228 140,212 Q145,184 146,138 Q148,84 142,36 Q132,6 100,6 Z" fill="' + HAIR + '"/>';
-        s += '<path d="M64,44 Q58,112 62,198 M74,30 Q66,106 69,206 M136,44 Q142,112 138,198 M126,30 Q134,106 131,206" stroke="#6b554e" stroke-width="2.4" fill="none" opacity="0.5"/>';
-        s += '<path d="M70,18 Q58,40 57,78 M130,18 Q142,40 143,78" stroke="#96796c" stroke-width="3" fill="none" opacity="0.45" stroke-linecap="round"/>';
+        s += '<rect x="42" y="6" width="116" height="256" rx="54" fill="' + HAIRK + '"/>';
       }
-      /* ---- legs: wide dark cactus-print jeans + black boots
-              (the hero drawing), or shorts for the race ---- */
+      /* legs: cactus-print jeans */
       if (o.bottom === "shorts") {
-        s += '<path d="M72,256 L95,256 Q94,292 92,320 L75,320 Q72,288 72,256 Z" fill="' + SKIN + '"/>';
-        s += '<path d="M105,256 L128,256 Q128,288 125,320 L108,320 Q106,292 105,256 Z" fill="' + SKIN + '"/>';
-        s += '<path d="M66,202 L134,202 L137,256 Q119,264 102,257 L100,230 L98,257 Q81,264 63,256 Z" fill="url(#' + uid + 'denim)"/>';
-        s += '<path d="M66,202 L134,202 L134,216 Q100,222 66,216 Z" fill="#263d5a"/><circle cx="100" cy="210" r="2.6" fill="#c8ccd2"/>';
-        s += cactus(80, 238, 0.8) + cactus(119, 232, 0.7, "#cfe6da");
-        s += '<path d="M62,320 L95,320 Q99,332 92,340 L66,340 Q58,332 62,320 Z" fill="#f6f2fa"/><path d="M105,320 L138,320 Q142,332 134,340 L108,340 Q101,332 105,320 Z" fill="#f6f2fa"/>';
-        s += '<path d="M60,336 L96,336 M104,336 L140,336" stroke="#c94f70" stroke-width="4.5"/><path d="M72,326 L86,326 M114,326 L128,326" stroke="#b9b2c9" stroke-width="2.6" stroke-linecap="round"/>';
+        s += '<rect x="70" y="238" width="25" height="40" rx="6" fill="#476b9e"/><rect x="105" y="238" width="25" height="40" rx="6" fill="#476b9e"/>';
+        s += cactus(82, 256, 0.8) + cactus(117, 250, 0.7);
+        s += '<rect x="73" y="276" width="19" height="50" fill="' + SKIN_K + '"/><rect x="108" y="276" width="19" height="50" fill="' + SKIN_K + '"/>';
       } else {
-        s += '<path d="M66,218 L99,218 L97,324 L60,324 Q58,266 66,218 Z" fill="url(#' + uid + 'denim)"/>';
-        s += '<path d="M101,218 L134,218 Q142,266 140,324 L103,324 Z" fill="url(#' + uid + 'denim)"/>';
-        s += '<ellipse cx="80" cy="264" rx="13" ry="27" fill="#7fa3c4" opacity="0.32"/><ellipse cx="121" cy="288" rx="12" ry="25" fill="#7fa3c4" opacity="0.28"/>';
-        s += '<path d="M97,226 L95,318 M103,226 L105,318" stroke="#1e3049" stroke-width="3" opacity="0.65"/>';
-        s += cactus(79, 294, 1.1) + cactus(119, 256, 0.9) + cactus(121, 306, 0.8, "#cfe6da") + cactus(78, 242, 0.62, "#cfe6da");
-        s += '<path d="M60,308 L97,308 L97,324 L60,324 Z M103,308 L140,308 L140,324 L103,324 Z" fill="#46688c"/>';
-        s += '<path d="M61,312 L96,312 M104,312 L139,312" stroke="#c9d6e4" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.8"/>';
-        s += '<path d="M67,200 L133,200 L134,220 Q100,226 66,220 Z" fill="#263d5a"/>';
-        s += '<path d="M67,206 L133,206" stroke="#46688c" stroke-width="2.4"/><circle cx="100" cy="212" r="2.8" fill="#c8ccd2"/>';
-        s += '<path d="M76,201 L76,218 M124,201 L124,218" stroke="#46688c" stroke-width="4"/>';
-        /* black ankle boots with a heel and a shine */
-        s += '<path d="M62,320 L95,320 L97,337 Q98,346 89,346 L64,346 Q57,346 59,336 Z" fill="#1b1820"/>';
-        s += '<path d="M105,320 L138,320 L141,336 Q143,346 136,346 L111,346 Q102,346 103,337 Z" fill="#1b1820"/>';
-        s += '<path d="M67,326 Q66,336 70,341 M112,326 Q111,336 115,341" stroke="#8f8aa3" stroke-width="2.6" fill="none" opacity="0.65" stroke-linecap="round"/>';
-        s += '<path d="M58,343 L98,343 M102,343 L142,343" stroke="#0d0b12" stroke-width="4"/>';
+        s += '<rect x="70" y="238" width="25" height="90" rx="7" fill="#476b9e"/><rect x="105" y="238" width="25" height="90" rx="7" fill="#3f6191"/>';
+        s += cactus(82, 268, 0.95) + cactus(117, 292, 0.85) + cactus(80, 306, 0.7);
       }
-      /* ---- torso, per outfit ---- */
-      if (top === "greysweater") {
-        /* harbour photo: soft grey-blue knit sweater */
-        s += '<path d="M66,116 Q100,105 134,116 Q139,158 133,204 Q100,213 67,204 Q61,158 66,116 Z" fill="url(#' + uid + 'sweater)"/>';
-        s += knitDots(72, 126, 130, 192);
-        s += '<path d="M84,108 Q100,124 116,108 L116,119 Q100,135 84,119 Z" fill="#7e8da1"/>';
-        s += '<path d="M67,196 Q100,205 133,196 L133,206 Q100,215 67,206 Z" fill="#7e8da1"/>';
-        s += '<path d="M76,199 L76,207 M88,201 L88,209 M100,202 L100,210 M112,201 L112,209 M124,199 L124,207" stroke="#66758a" stroke-width="2.4"/>';
-      } else if (top === "leather") {
-        /* concert photo: cropped dark green leather jacket over
-           black, silver-buckle belt */
-        s += '<path d="M82,112 L118,112 L115,204 L85,204 Z" fill="#1d1a22"/>';
-        s += '<path d="M72,112 Q57,116 54,138 Q52,176 57,208 Q70,215 83,209 L81,150 Q79,125 72,112 Z" fill="url(#' + uid + 'leather)"/>';
-        s += '<path d="M128,112 Q143,116 146,138 Q148,176 143,208 Q130,215 117,209 L119,150 Q121,125 128,112 Z" fill="url(#' + uid + 'leather)"/>';
-        s += '<path d="M82,110 L99,146 L89,156 L73,118 Z" fill="#44604f"/><path d="M118,110 L101,146 L111,156 L127,118 Z" fill="#44604f"/>';
-        s += '<path d="M82,158 L84,206 M118,158 L116,206" stroke="#c8ccd2" stroke-width="2.2" stroke-dasharray="3.5 3" opacity="0.85"/>';
-        s += '<path d="M62,132 Q58,168 61,198 M138,132 Q142,168 139,198" stroke="#7fa38d" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round"/>';
-        s += '<rect x="66" y="202" width="68" height="14" rx="3" fill="#17141c"/><rect x="91" y="204" width="18" height="10" rx="3" fill="none" stroke="#c8ccd2" stroke-width="2.8"/>';
+      s += '<rect x="64" y="324" width="33" height="13" rx="6" fill="#f4f1fa"/><rect x="103" y="324" width="33" height="13" rx="6" fill="#f4f1fa"/><rect x="64" y="331" width="33" height="6" rx="3" fill="#f28bab"/><rect x="103" y="331" width="33" height="6" rx="3" fill="#f28bab"/>';
+      /* torso: grey shirt under a black knit */
+      s += '<rect x="70" y="122" width="60" height="120" rx="12" fill="#a7adb5"/>';
+      var knit = top === "blazer" ? "#2f2b3d" : "#23202b";
+      s += '<rect x="54" y="114" width="31" height="130" rx="14" fill="' + knit + '"/><rect x="115" y="114" width="31" height="130" rx="14" fill="' + knit + '"/>';
+      s += '<rect x="54" y="108" width="92" height="28" rx="14" fill="' + knit + '"/>';
+      s += '<path d="M85,114 L100,146 L115,114 L115,128 L100,158 L85,128 Z" fill="' + knit + '"/>';
+      if (top === "sweater") s += '<rect x="54" y="108" width="92" height="136" rx="16" fill="#2c2836"/><rect x="70" y="122" width="60" height="120" rx="12" fill="#353040"/><path d="M85,114 L100,146 L115,114 L115,128 L100,158 L85,128 Z" fill="#2c2836"/>';
+      if (top === "sparkle") s += '<g fill="#f2b63c"><circle cx="66" cy="140" r="2.4"/><circle cx="134" cy="160" r="2.4"/><circle cx="68" cy="196" r="2"/><circle cx="132" cy="120" r="2"/><circle cx="136" cy="214" r="2.2"/><circle cx="64" cy="228" r="1.8"/></g>';
+      if (top === "blazer") s += '<rect x="90" y="168" width="15" height="20" rx="3" fill="#f2b63c" stroke="#b97f0e" stroke-width="1.4"/>';
+      /* necklace */
+      s += '<path d="M88,128 Q100,142 112,128" stroke="#d99a16" stroke-width="2.4" fill="none"/><circle cx="100" cy="140" r="3" fill="#d99a16"/>';
+      /* arms */
+      s += '<g transform="rotate(6 60 126)"><rect x="42" y="120" width="21" height="54" rx="10" fill="' + knit + '"/><rect x="45" y="168" width="16" height="46" rx="8" fill="' + SKIN_K + '"/></g>';
+      s += '<g transform="rotate(-6 140 126)"><rect x="137" y="120" width="21" height="54" rx="10" fill="' + knit + '"/><rect x="139" y="168" width="16" height="46" rx="8" fill="' + SKIN_K + '"/></g>';
+      if (o.acc === "sticks") s += '<g stroke="#d9a05b" stroke-width="4.5" stroke-linecap="round"><path d="M146,206 L172,164"/><path d="M152,210 L186,182"/></g><circle cx="146" cy="208" r="4.5" fill="' + SKIN_K + '"/>';
+      if (o.acc === "controller") s += '<rect x="76" y="196" width="48" height="21" rx="10" fill="#26232e"/><circle cx="88" cy="206" r="3" fill="#3ecf9a"/><circle cx="112" cy="206" r="3" fill="#e63950"/><rect x="97" y="202" width="6" height="8" fill="#4b4657"/>';
+      if (o.acc === "glow") s += '<circle cx="147" cy="196" r="6" fill="none" stroke="#7CFC9A" stroke-width="4"/><rect x="42" y="168" width="6" height="32" rx="3" fill="#7CFC9A" transform="rotate(16 45 184)"/>';
+      /* head */
+      s += '<rect x="89" y="92" width="22" height="26" fill="#eebd90"/>';
+      s += '<rect x="62" y="16" width="76" height="86" rx="30" fill="' + SKIN_K + '"/>';
+      /* front hair + strands */
+      s += '<path d="M60,58 L60,34 Q62,4 100,4 Q138,4 140,34 L140,58 Q132,34 116,32 Q100,20 84,32 Q68,34 60,58 Z" fill="' + HAIRK + '"/>';
+      if (o.hair !== "ponytail") s += '<rect x="47" y="42" width="15" height="158" rx="7.5" fill="' + HAIRK + '"/><rect x="138" y="42" width="15" height="158" rx="7.5" fill="' + HAIRK + '"/>';
+      else s += '<rect x="50" y="42" width="13" height="66" rx="6.5" fill="' + HAIRK + '"/><rect x="137" y="42" width="13" height="66" rx="6.5" fill="' + HAIRK + '"/>';
+      /* earrings */
+      var er = o.jewel ? 4.6 : 3.4;
+      s += '<circle cx="60" cy="86" r="' + er + '" fill="#f2b63c"/><circle cx="140" cy="86" r="' + er + '" fill="#f2b63c"/>';
+      /* blush */
+      s += '<ellipse cx="76" cy="80" rx="6.5" ry="3.6" fill="#f28bab" opacity="0.55"/><ellipse cx="124" cy="80" rx="6.5" ry="3.6" fill="#f28bab" opacity="0.55"/>';
+      if (o.shades === "up") {
+        /* eyes visible: lashes + brows, sunglasses resting on her hair */
+        s += '<circle cx="82" cy="63" r="3.6" fill="' + INK_D + '"/><circle cx="118" cy="63" r="3.6" fill="' + INK_D + '"/>';
+        s += '<path d="M74,57 L70,52 M80,55 L78,49 M126,57 L130,52 M120,55 L122,49" stroke="' + INK_D + '" stroke-width="2.2" stroke-linecap="round"/>';
+        s += '<path d="M72,47 Q82,43 92,47 M108,47 Q118,43 128,47" stroke="' + INK_D + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+        s += '<g transform="translate(0,-38) rotate(-5 100 55)"><rect x="66" y="50" width="31" height="21" rx="9" fill="#14121a"/><rect x="103" y="50" width="31" height="21" rx="9" fill="#14121a"/><path d="M97,58 L103,58" stroke="#14121a" stroke-width="4"/></g>';
       } else {
-        /* grey collared shirt, tucked in, buttons down the front */
-        s += '<path d="M74,113 Q100,105 126,113 L122,203 Q100,209 78,203 Z" fill="url(#' + uid + 'shirt)"/>';
-        s += '<path d="M88,109 L100,132 L112,109 Q100,117 88,109 Z" fill="' + SKIN + '"/>';
-        s += '<path d="M83,108 L100,135 L91,144 L76,116 Z" fill="#646a72"/><path d="M117,108 L100,135 L109,144 L124,116 Z" fill="#646a72"/>';
-        s += '<path d="M100,140 L100,202" stroke="#5b6169" stroke-width="2.2"/>';
-        s += '<g fill="#43484f"><circle cx="100" cy="152" r="2.4"/><circle cx="100" cy="172" r="2.4"/><circle cx="100" cy="192" r="2.4"/></g>';
-        s += '<path d="M80,150 Q78,178 80,200 M120,150 Q122,178 120,200" stroke="#5b6169" stroke-width="2" fill="none" opacity="0.55"/>';
-        if (top === "blazer") {
-          s += '<path d="M72,112 Q57,116 54,138 Q52,178 57,212 Q70,219 83,213 L81,150 Q79,125 72,112 Z" fill="#2f2b3d"/>';
-          s += '<path d="M128,112 Q143,116 146,138 Q148,178 143,212 Q130,219 117,213 L119,150 Q121,125 128,112 Z" fill="#2f2b3d"/>';
-          s += '<path d="M82,110 L99,146 L89,156 L73,118 Z" fill="#3d3752"/><path d="M118,110 L101,146 L111,156 L127,118 Z" fill="#3d3752"/>';
-          s += '<rect x="88" y="166" width="15" height="20" rx="3" fill="#f2b63c" stroke="#b97f0e" stroke-width="1.4"/><circle cx="95.5" cy="173" r="3" fill="#fff3d6"/>';
-        } else {
-          /* black open-knit cardigan: ribbed front edges, knit
-             texture, worn open over the shirt — the hero drawing */
-          s += '<path d="M72,112 Q57,116 54,138 Q52,178 57,212 Q70,219 83,213 L81,150 Q79,125 72,112 Z" fill="url(#' + uid + 'knit)"/>';
-          s += '<path d="M128,112 Q143,116 146,138 Q148,178 143,212 Q130,219 117,213 L119,150 Q121,125 128,112 Z" fill="url(#' + uid + 'knit)"/>';
-          s += knitDots(60, 74, 140, 202) + knitDots(126, 140, 140, 202);
-          s += '<path d="M81,148 L83,211 M119,148 L117,211" stroke="#453c55" stroke-width="5"/>';
-          s += '<path d="M81,148 L83,211 M119,148 L117,211" stroke="#171221" stroke-width="1.8" stroke-dasharray="4 3.4"/>';
-          s += '<g fill="#6b554e"><circle cx="82" cy="164" r="2.2"/><circle cx="82.6" cy="186" r="2.2"/><circle cx="118" cy="164" r="2.2"/><circle cx="117.4" cy="186" r="2.2"/></g>';
-          s += '<path d="M57,204 Q70,211 83,205 L83,213 Q70,219 57,212 Z M143,204 Q130,211 117,205 L117,213 Q130,219 143,212 Z" fill="#171221"/>';
-        }
+        /* black sunglasses */
+        s += '<rect x="66" y="49" width="31" height="22" rx="9" fill="#14121a"/><rect x="103" y="49" width="31" height="22" rx="9" fill="#14121a"/>';
+        s += '<path d="M97,57 L103,57 M66,55 L61,53 M134,55 L139,53" stroke="#14121a" stroke-width="4" stroke-linecap="round"/>';
+        s += '<path d="M71,54 L84,54 M108,54 L121,54" stroke="#ffffff" stroke-width="2.6" opacity="0.35" stroke-linecap="round"/>';
+        s += '<path d="M72,42 Q82,38 92,42 M108,42 Q118,38 128,42" stroke="' + INK_D + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
       }
-      /* ---- black shoulder bag at her hip (hero drawing) ---- */
-      if (o.bag !== false && top !== "leather") {
-        s += '<path d="M74,116 Q58,156 47,198" stroke="#17141c" stroke-width="7" fill="none" stroke-linecap="round"/>';
-        s += '<rect x="19" y="196" width="46" height="49" rx="10" fill="#1e1a26"/>';
-        s += '<path d="M19,208 Q42,221 65,208 L65,196 L19,196 Z" fill="#120f18"/>';
-        s += '<rect x="35" y="210" width="13" height="8" rx="2.5" fill="none" stroke="#d99a16" stroke-width="2.4"/>';
-        s += '<path d="M29,226 Q28,236 32,241" stroke="#6b6280" stroke-width="2.6" fill="none" opacity="0.6" stroke-linecap="round"/>';
-      }
-      /* ---- arms: balloon knit sleeves gathered at the cuff,
-              slender hands with fingers ---- */
-      var sleeveK = top === "greysweater" ? "url(#" + uid + "sweater)" : top === "leather" ? "url(#" + uid + "leather)" : top === "blazer" ? "#2f2b3d" : "url(#" + uid + "knit)";
-      s += '<path d="M64,116 Q43,122 40,150 Q38,184 45,206 Q53,213 61,207 Q60,176 62,148 Q63,128 64,116 Z" fill="' + sleeveK + '"/>';
-      s += '<path d="M136,116 Q157,122 160,150 Q162,184 155,206 Q147,213 139,207 Q140,176 138,148 Q137,128 136,116 Z" fill="' + sleeveK + '"/>';
-      if (top === "knit") s += knitDots(45, 56, 138, 196) + knitDots(144, 155, 138, 196);
-      if (top === "greysweater") s += knitDots(45, 56, 138, 196) + knitDots(144, 155, 138, 196);
-      if (top === "leather") s += '<path d="M47,134 Q43,168 47,196 M153,134 Q157,168 153,196" stroke="#7fa38d" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round"/>';
-      var cuffK = top === "greysweater" ? "#7e8da1" : top === "leather" ? "#1f2f26" : "#171221";
-      s += '<path d="M44,196 Q53,203 62,197 L61,209 Q52,215 45,208 Z" fill="' + cuffK + '"/>';
-      s += '<path d="M156,196 Q147,203 138,197 L139,209 Q148,215 155,208 Z" fill="' + cuffK + '"/>';
-      s += '<path d="M48,199 L48,209 M54,201 L54,211 M152,199 L152,209 M146,201 L146,211" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>';
-      if (o.acc === "controller") {
-        s += '<rect x="74" y="200" width="52" height="23" rx="11" fill="#26232e"/><circle cx="87" cy="211" r="3.2" fill="#3ecf9a"/><circle cx="113" cy="211" r="3.2" fill="#e63950"/><rect x="97" y="206" width="6" height="9" fill="#4b4657"/>';
-        s += '<path d="M72,206 Q66,214 71,222 Q77,226 81,219 L82,208 Q76,202 72,206 Z" fill="' + SKIN + '"/>';
-        s += '<path d="M128,206 Q134,214 129,222 Q123,226 119,219 L118,208 Q124,202 128,206 Z" fill="' + SKIN + '"/>';
-      } else {
-        s += '<path d="M47,208 Q44,224 49,233 Q54,238 58,232 Q61,224 60,210 Q53,204 47,208 Z" fill="' + SKIN + '"/>';
-        s += '<path d="M153,208 Q156,224 151,233 Q146,238 142,232 Q139,224 140,210 Q147,204 153,208 Z" fill="' + SKIN + '"/>';
-        s += '<path d="M50,222 L50,231 M55,223 L55,232 M150,222 L150,231 M145,223 L145,232" stroke="#d99a68" stroke-width="1.7" stroke-linecap="round"/>';
-      }
-      if (o.acc === "sticks") s += '<g stroke="#d9a05b" stroke-width="4.5" stroke-linecap="round"><path d="M147,218 L174,168"/><path d="M152,222 L187,186"/></g><circle cx="148" cy="219" r="5" fill="' + SKIN + '"/>';
-      if (o.acc === "glow") s += '<circle cx="147" cy="204" r="6.5" fill="none" stroke="#7CFC9A" stroke-width="4"/><rect x="44" y="172" width="6" height="38" rx="3" fill="#7CFC9A" transform="rotate(14 47 191)"/><circle cx="41" cy="170" r="5" fill="#baffd0" opacity="0.85"/>';
-      /* ---- front hair: slim strands framing her face and
-              falling in front of her shoulders ---- */
-      if (o.hair !== "bun" && o.hair !== "ponytail") {
-        s += '<path d="M66,56 Q57,120 60,186 Q61,204 68,197 Q71,191 70,174 Q69,116 73,66 Z" fill="' + HAIR + '"/>';
-        s += '<path d="M134,56 Q143,120 140,186 Q139,204 132,197 Q129,191 130,174 Q131,116 127,66 Z" fill="' + HAIR + '"/>';
-        s += '<path d="M65,82 Q62,132 65,184 M135,82 Q138,132 135,184" stroke="#6b554e" stroke-width="2" fill="none" opacity="0.55"/>';
-      } else {
-        /* one fine escaped strand each side, as in the drawing */
-        s += '<path d="M66,54 Q61,88 64,118 Q66,126 70,120 Q68,86 71,62 Z" fill="' + HAIR + '"/>';
-        s += '<path d="M134,54 Q139,88 136,118 Q134,126 130,120 Q132,86 129,62 Z" fill="' + HAIR + '"/>';
-      }
-      /* ---- head: delicate tapered face ---- */
-      s += '<path d="M91,96 L109,96 L108,118 Q100,124 92,118 Z" fill="#eebd90"/>';
-      s += '<ellipse cx="100" cy="103" rx="9" ry="4.5" fill="#e0a878" opacity="0.65"/>';
-      s += '<path d="M89,112 Q100,124 111,112" stroke="#d99a16" stroke-width="2" fill="none"/><circle cx="100" cy="121" r="2.7" fill="#d99a16"/>';
-      s += '<ellipse cx="68" cy="63" rx="5.5" ry="8" fill="' + SKIN + '"/><ellipse cx="132" cy="63" rx="5.5" ry="8" fill="' + SKIN + '"/>';
-      var er = o.jewel ? 4.2 : 3.4;
-      s += '<circle cx="67" cy="75" r="' + er + '" fill="none" stroke="#d99a16" stroke-width="2.4"/><circle cx="133" cy="75" r="' + er + '" fill="none" stroke="#d99a16" stroke-width="2.4"/>';
-      s += '<path d="M68,40 Q68,78 80,96 Q90,107 100,107 Q110,107 120,96 Q132,78 132,40 Q132,15 100,14 Q68,15 68,40 Z" fill="' + SKIN + '"/>';
-      s += '<path d="M68,44 Q69,80 81,97 Q74,78 74,46 Z M132,44 Q131,80 119,97 Q126,78 126,46 Z" fill="#e8a97c" opacity="0.28"/>';
-      s += '<ellipse cx="79" cy="79" rx="6" ry="3.2" fill="#f28bab" opacity="0.30"/><ellipse cx="121" cy="79" rx="6" ry="3.2" fill="#f28bab" opacity="0.30"/>';
-      /* centre-parted front hair sweeping down both sides */
-      s += '<path d="M100,8 Q72,8 63,32 Q59,52 64,72 Q64,44 78,30 Q90,19 100,24 Q110,19 122,30 Q136,44 136,72 Q141,52 137,32 Q128,8 100,8 Z" fill="' + HAIR + '"/>';
-      s += '<path d="M100,10 L100,23" stroke="' + SKIN_K + '" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>';
-      s += '<path d="M84,16 Q72,24 67,42 M116,16 Q128,24 133,42 M92,13 Q80,19 73,32 M108,13 Q120,19 127,32" stroke="#6b554e" stroke-width="2.1" fill="none" opacity="0.6" stroke-linecap="round"/>';
-      s += browsKelsey(expr);
-      if (o.shades === "tortoise") {
-        /* concert photo: tortoiseshell oval glasses, eyes visible */
-        s += eyesKelsey();
-        s += '<ellipse cx="83.5" cy="61" rx="15.5" ry="13.5" fill="rgba(255,255,255,0.07)" stroke="#5d3a1e" stroke-width="3.6"/>';
-        s += '<ellipse cx="116.5" cy="61" rx="15.5" ry="13.5" fill="rgba(255,255,255,0.07)" stroke="#5d3a1e" stroke-width="3.6"/>';
-        s += '<path d="M99,57 Q100,54.5 101,57 M68,57 L62,54 M132,57 L138,54" stroke="#5d3a1e" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
-        s += '<g fill="#b07a3e"><circle cx="72" cy="51" r="2.1"/><circle cx="94" cy="70" r="2.1"/><circle cx="106" cy="51" r="2.1"/><circle cx="128" cy="70" r="2.1"/></g>';
-      } else if (o.shades === "up") {
-        /* cat-eyes pushed up on her head; winged liner visible */
-        s += eyesKelsey();
-        s += '<g transform="translate(0,-31) rotate(-4 100 58)">'
-          + '<path d="M63,54 Q64,44 79,44 L94,46 Q98,58 88,64 Q66,67 63,54 Z" fill="url(#' + uid + 'lens)"/>'
-          + '<path d="M137,54 Q136,44 121,44 L106,46 Q102,58 112,64 Q134,67 137,54 Z" fill="url(#' + uid + 'lens)"/>'
-          + '<path d="M94,50 L106,50" stroke="#14121a" stroke-width="4" stroke-linecap="round"/>'
-          + '<path d="M69,50 L82,48 M112,48 L125,50" stroke="#ffffff" stroke-width="2.4" opacity="0.35" stroke-linecap="round"/></g>';
-      } else {
-        /* black cat-eye sunglasses — sleek, upswept outer corners,
-           glossy gradient lenses, as in the hero drawing */
-        s += '<path d="M64,53 Q66,45 79,45 L93,47 Q96,58 87,63 Q67,66 64,53 Z" fill="url(#' + uid + 'lens)"/>';
-        s += '<path d="M136,53 Q134,45 121,45 L107,47 Q104,58 113,63 Q133,66 136,53 Z" fill="url(#' + uid + 'lens)"/>';
-        s += '<path d="M93,50.5 Q100,47.5 107,50.5 M64,51 L57,46 M136,51 L143,46" stroke="#14121a" stroke-width="3.8" fill="none" stroke-linecap="round"/>';
-        s += '<path d="M70,57 L84,48 M110,48 L124,57" stroke="#ffffff" stroke-width="3" opacity="0.30" stroke-linecap="round"/>';
-        s += '<path d="M66,53 Q66,45 79,45 L93,47 M134,53 Q134,45 121,45 L107,47" stroke="#6b554e" stroke-width="1.8" fill="none" opacity="0.8"/>';
-      }
-      s += '<path d="M100,68 Q102.5,74.5 99.5,78" stroke="#dd9a68" stroke-width="2.3" fill="none" stroke-linecap="round"/>';
+      s += '<path d="M100,68 Q103,74 100,78" stroke="#dd9a68" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
       s += mouthKelsey(expr);
       s += "</svg>";
       return s;
     }
-
     function outfitFor(n, who) {
       var of = OUTFITS[n] || OUTFITS[1];
       return who === "p" ? of.p : of.k;
@@ -3268,16 +3062,20 @@
           [0.88,"bass-drop"],[0.80,"drive"],[0.38,"freeze","fall"],[0.84,"build","build"],
           [0.96,"bass-drop"],[0.88,"drive"],[0.40,"freeze","fall"],[0.92,"build","build"],
           [1.04,"bass-drop"],[1.00,"drive"],[0.46,"freeze","fall"],[1.18,"final-push"]],
-      /* L7 Someday, Live — ONE song, one arc: a quiet reunion
-         (bass, synth motif, heartbeat), the groove arriving, waves of
-         build and pullback as the mechanics change underneath the
-         same band, a held-breath freeze, then the key-change lift
-         into the merge. */
-      7: [[0.22,"reunion"],[0.30,"reunion","swell"],[0.42,"verse","swell"],[0.54,"groove"],
-          [0.64,"groove","swell"],[0.60,"verse"],[0.46,"hush","fall"],[0.72,"chorus","build"],
-          [0.80,"chorus"],[0.66,"pullback","fall"],[0.54,"hold","fall"],[0.74,"chorus","build"],
-          [0.62,"verse","fall"],[0.88,"peak"],[0.94,"build","build"],[0.34,"drop","drop"],
-          [1.12,"finale-peak"],[1.18,"finale"]],
+      /* L7 Someday, Live — ONE song, rebuilt from the official
+         "Young Man" recording Pintai supplied (measured: ~111 BPM,
+         4/4 straight, A major, Amaj7-F#m7-Dmaj7-A loop, final
+         chorus up a whole step to B). Its arc, not a medley: quiet
+         bass-forward intro, verse, slow build, chorus, peak,
+         bridge pullback, breakdown dip, rebuild, one held breath,
+         then the final chorus lifted by the key change into the
+         merge — the lift is pitch, not just volume. Original
+         melody and arrangement in that style; nothing copied. */
+      7: [[0.20,"intro"],[0.30,"intro","swell"],[0.42,"verse"],[0.50,"verse","swell"],
+          [0.60,"build"],[0.70,"build","swell"],[0.78,"chorus"],[0.84,"chorus"],
+          [0.90,"peak"],[0.66,"bridge","fall"],[0.54,"bridge"],[0.44,"breakdown","fall"],
+          [0.62,"rebuild","build"],[0.80,"chorus","build"],[0.88,"peak","build"],[0.30,"drop","drop"],
+          [0.98,"final-chorus"],[1.04,"finale"]],
       /* Remix: the same waves, cut together. */
       8: [[0.40,"intro"],[0.56,"lift"],[0.66,"tango"],[0.52,"dip","fall"],
           [0.78,"taiko"],[0.62,"pullback"],[0.50,"couch"],[0.66,"swell"],
@@ -3652,114 +3450,114 @@
         }
       },
       sunset: {
-        /* L7 Someday, Live, 111 BPM, A major — ONE song for the
-           whole finale: an anthemic indie-pop track in the feeling
-           of the concert they promised each other (style reference
-           only; the tune is original). Harmonic home is A6 / A /
-           Dmaj7 / Amaj7, and the two voices that carry it are a
-           PUNCHY, forward bass — staccato, syncopated, octave pops
-           in the 16ths — and a FUNKY synth: short chord stabs, a
-           syncopated chord-tone riff, little pitch-bend blips
-           answering phrase ends. Tight pop drums and handclaps,
-           clean funk guitar chucks, everything dry and upfront —
-           direct and grabbable, never hazy. The arc still breathes:
-           quiet reunion, builds, a held breath, then the key
-           change lifts the merge. The mechanics change; the band
-           never does. */
+        /* L7 Someday, Live — rebuilt from the official "Young Man"
+           recording Pintai supplied, measured not guessed: 111 BPM,
+           4/4 straight (no swing in the band; the swung-double
+           mechanic is the chart's, not the groove's), A major on an
+           Amaj7-F#m7-Dmaj7-A loop, final chorus up a whole step to
+           B major where the heartbeats merge. Two carrying voices:
+           (1) PUNCHY BASS, forward — staccato roots, syncopated
+           16th octave/fifth pops, first thing you hear, alone in
+           the intro; (2) FUNKY SYNTH — dry chord stabs, syncopated
+           chord-tone riff, pitch-bend blips answering phrase ends.
+           Tight pop kit supporting: kick 1 & 3, snare 2 & 4, hats
+           on straight 8ths. Clean funk guitar chucks underneath.
+           Slow build, one breakdown dip, final lift from the key
+           change rather than volume. Original melody/arrangement
+           in that style — nothing copied. All gameplay types stay
+           mixed through it; the band never changes genre. */
         beat: function (g, b, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, root = rootOf(ch), fs = chordFreqs(ch);
-          /* quiet reunion only: a breath of pad under the groove,
-             gone the moment the band lifts */
-          if (b === 0 && I < 0.50)
-            fs.forEach(function (f) { padTone(f * 2, t, curSpb * 5, 0.012 * V); });
-          if (b === 0 && ctx.peak) { crowdSwell(t, curSpb * 5, 0.06 * V); crashHit(t, 0.14 * V); }
-          /* tight pop drums, in early and direct — no laid-back wash */
-          if (I >= 0.34 && (b === 0 || b === 3)) kick(t, 0.82 * V, "punch");
-          if (I >= 0.42 && b === 5) kick(t, 0.72 * V, "punch");
-          if (b === 6 && I >= 0.34) kick(t, 0.86 * V, "punch");
-          if (I >= 0.40 && (b === 2 || b === 5)) {
-            snareHit(t, 0.44 * V, "crack");
-            if (I >= 0.70) handClap(t, 0.20 * V, 0.12);
+          if (b === 0 && ctx.peak) { crowdSwell(t, curSpb * 5, 0.05 * V); crashHit(t, 0.12 * V); }
+          /* tight pop drums: kick on 1 & 3, snare on 2 & 4, mapped
+             across the 7-beat group; they enter at the verse — the
+             intro is bass-forward, as in the official track */
+          if (I >= 0.38 && (b === 0 || b === 2 || b === 4)) kick(t, 0.80 * V, "punch");
+          if (I >= 0.38 && b === 6) kick(t, 0.84 * V, "punch");
+          if (I >= 0.42 && (b === 1 || b === 3 || b === 5)) {
+            snareHit(t, 0.42 * V, "crack");
+            if (I >= 0.72) handClap(t, 0.18 * V, 0.12);
           }
-          if (ctx.isTarget && ctx.peak && (b === 4 || b === 6)) { crashHit(t, 0.13 * V); handClap(t, 0.26 * V, 0.12); }
-          if (I >= 0.45) hatHit(t, 0.055 * V, b % 2 === 0);
-          if (I >= 0.80 && (b === 1 || b === 4)) tambHit(t, 0.05 * V);
-          /* PUNCHY BASS — the engine. Forward in the mix, short
-             notes with air between them; beat 1 is left open for
-             the octave pop in the subdivisions. */
-          if (b === 0) funkBass(root, t, 0.52 * V, curSpb * 0.85);
-          if (b === 2) funkBass(root * 1.498, t, 0.44 * V, curSpb * 0.6);
-          if (b === 3) funkBass(root, t, 0.48 * V, curSpb * 0.7);
-          if (b === 4) funkBass(root, t, 0.50 * V, curSpb * 0.85);
-          if (b === 5) funkBass(root * 1.26, t, 0.40 * V, curSpb * 0.55);
-          if (b === 6) funkBass(root * 2, t, 0.46 * V, curSpb * 0.8);
+          if (ctx.isTarget && ctx.peak && b === 6) { crashHit(t, 0.12 * V); handClap(t, 0.24 * V, 0.12); }
+          /* hats on straight 8ths: on the beat here, offbeat in sub */
+          if (I >= 0.42) hatHit(t, 0.052 * V, b === 6 && I >= 0.7);
+          if (I >= 0.82 && (b === 1 || b === 4)) tambHit(t, 0.045 * V);
+          /* PUNCHY BASS — the engine, present from the first group:
+             staccato roots with air between them */
+          if (b === 0) funkBass(root, t, 0.54 * V, curSpb * 0.8);
+          if (b === 1) funkBass(root, t, 0.40 * V, curSpb * 0.45);
+          if (b === 2) funkBass(root * 1.498, t, 0.44 * V, curSpb * 0.55);
+          if (b === 3) funkBass(root, t, 0.48 * V, curSpb * 0.65);
+          if (b === 4) funkBass(root, t, 0.50 * V, curSpb * 0.8);
+          if (b === 5) funkBass(root * 1.26, t, 0.40 * V, curSpb * 0.5);
+          if (b === 6) funkBass(root * 2, t, 0.46 * V, curSpb * 0.75);
           /* FUNKY SYNTH stabs on the chord, short and dry */
           if (b === 0 || b === 4)
-            fs.forEach(function (f) { funkSynth(f * 4, t, 0.048 * V, curSpb * 0.55); });
-          if (b === 3 && I >= 0.65)
-            fs.forEach(function (f) { funkSynth(f * 4, t, 0.04 * V, curSpb * 0.45); });
-          /* clean funk guitar chucks in the gaps */
-          if (I >= 0.50 && (b === 1 || b === 4)) mutedChuck(t, 0.08 * V);
+            fs.forEach(function (f) { funkSynth(f * 4, t, 0.046 * V, curSpb * 0.5); });
+          if (b === 3 && I >= 0.62)
+            fs.forEach(function (f) { funkSynth(f * 4, t, 0.038 * V, curSpb * 0.42); });
           if (mel) {
             var f = noteFreq(mel);
-            /* the tune as a bright synth lead — square bite over a
-               saw body, dry, upfront, easy to grab onto */
-            oscVoice("square", f, t, curSpb * 0.82, 0.11 * V,
+            /* anthemic lead, dry and upfront — square bite over a
+               saw body, easy to sing along to */
+            oscVoice("square", f, t, curSpb * 0.8, 0.105 * V,
               { cutoff: 3400, cutoffEnd: 1600, attack: 0.006, wet: 0.05 });
-            leadSaw(f, t, 0.085 * V, curSpb * 0.85, { cutoff: 3200, wet: 0.05 });
+            leadSaw(f, t, 0.08 * V, curSpb * 0.82, { cutoff: 3200, wet: 0.05 });
             if (ctx.peak)
-              oscVoice("square", f * 2, t, 0.3, 0.035 * V, { cutoff: 5200, wet: 0.05 });
+              oscVoice("square", f * 2, t, 0.28, 0.032 * V, { cutoff: 5200, wet: 0.05 });
           }
-          /* a fun little soundbite: a synth blip bending up,
-             answering every other phrase end */
+          /* fun soundbite: a synth blip bending up, answering
+             every other phrase end */
           if (b === 6 && g % 2 === 1 && I >= 0.55)
-            oscVoice("square", fs[3] * 4, t + curSpb * 0.5, 0.16, 0.06 * V,
-              { glide: fs[3] * 8, glideDur: 0.12, cutoff: 4200, wet: 0.06 });
-          if (ctx.last && b === 6) { /* the last hit of the story */
-            crashHit(t, 0.3); crowdSwell(t, 2.2, 0.11);
-            funkBass(root, t, 0.55, 1.6);
-            fs.forEach(function (f) { funkSynth(f * 4, t, 0.07, 1.4); });
+            oscVoice("square", fs[3] * 4, t + curSpb * 0.5, 0.15, 0.055 * V,
+              { glide: fs[3] * 8, glideDur: 0.11, cutoff: 4200, wet: 0.06 });
+          if (ctx.last && b === 6) { /* outro: the last hit rings and fades */
+            crashHit(t, 0.28); crowdSwell(t, 2.4, 0.10);
+            funkBass(root, t, 0.52, 1.8);
+            fs.forEach(function (f) { funkSynth(f * 4, t, 0.065, 1.6); });
             [1, 1.26, 1.498, 2].forEach(function (r, i) {
-              padTone(root * 4 * r, t + i * 0.05, 2.2, 0.04);
+              padTone(root * 4 * r, t + i * 0.05, 2.6, 0.036);
             });
           }
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, fs = chordFreqs(ch), root = rootOf(ch);
-          /* 16th hats keep it driving and clean */
-          if (I >= 0.45) hatHit(t, (s === 2 ? 0.05 : 0.03) * V, s === 2 && b === 6 && I >= 0.7);
-          /* bass groove in the gaps: octave pops, fifth and third
-             pickups — present even in the quiet groups, because
-             the bass IS the song's identity */
-          if (s === 2 && b === 1) funkBass(root * 2, t, 0.40 * V, curSpb * 0.42);
-          if (s === 3 && b === 2) funkBass(root, t, 0.36 * V, curSpb * 0.35);
-          if (s === 3 && b === 3) funkBass(root * 2, t, 0.38 * V, curSpb * 0.38);
-          if (s === 2 && b === 4) funkBass(root * 1.26, t, 0.36 * V, curSpb * 0.4);
-          if (s === 3 && b === 5) funkBass(root * 1.498, t, 0.38 * V, curSpb * 0.38);
-          if (s === 2 && b === 6 && I >= 0.6) funkBass(root, t, 0.34 * V, curSpb * 0.35);
-          /* the funky synth riff: syncopated chord tones in the
-             16ths, answering the bass, denser at the peaks */
-          if (I >= 0.50 && (s === 1 || s === 3))
-            funkSynth(fs[(b + s) % fs.length] * 4, t, 0.045 * V, 0.14);
-          if (I >= 0.85 && s === 2)
-            funkSynth(fs[(b + 2) % fs.length] * 4, t, 0.038 * V, 0.13);
-          if (s === 2 && I >= 0.70 && (b === 2 || b === 5)) mutedChuck(t, 0.07 * V);
-          if (ctx.fill && b === 5) tomHit(t, (0.26 + s * 0.10) * V, 210 - s * 34);
-          if (s === 2 && b === 3 && ctx.peak) handClap(t, 0.15 * V, 0.12);
+          /* straight-8th hats: the offbeat only, no 16th wash */
+          if (s === 2 && I >= 0.42) hatHit(t, 0.042 * V, false);
+          /* bass groove in the gaps: syncopated 16th octave and
+             fifth pops — the groove lives here, even in the intro */
+          if (s === 2 && b === 0) funkBass(root * 2, t, 0.42 * V, curSpb * 0.4);
+          if (s === 3 && b === 1) funkBass(root * 1.498, t, 0.36 * V, curSpb * 0.34);
+          if (s === 2 && b === 2) funkBass(root, t, 0.36 * V, curSpb * 0.36);
+          if (s === 3 && b === 3) funkBass(root * 2, t, 0.40 * V, curSpb * 0.38);
+          if (s === 2 && b === 4) funkBass(root * 2, t, 0.40 * V, curSpb * 0.4);
+          if (s === 3 && b === 5) funkBass(root * 1.498, t, 0.38 * V, curSpb * 0.36);
+          if (s === 2 && b === 6 && I >= 0.6) funkBass(root, t, 0.34 * V, curSpb * 0.34);
+          /* funky synth riff: syncopated chord tones answering
+             the bass, denser only at the peaks */
+          if (I >= 0.50 && s === 3 && (b === 0 || b === 2 || b === 4))
+            funkSynth(fs[(b + 1) % fs.length] * 4, t, 0.044 * V, 0.13);
+          if (I >= 0.50 && s === 1 && (b === 3 || b === 5))
+            funkSynth(fs[(b + 2) % fs.length] * 4, t, 0.042 * V, 0.13);
+          if (I >= 0.85 && s === 2 && (b === 1 || b === 5))
+            funkSynth(fs[(b + 3) % fs.length] * 4, t, 0.036 * V, 0.12);
+          /* clean funk guitar chucks, supporting only */
+          if (s === 2 && I >= 0.55 && (b === 1 || b === 3 || b === 5)) mutedChuck(t, 0.065 * V);
+          if (ctx.fill && b === 5) tomHit(t, (0.24 + s * 0.09) * V, 210 - s * 34);
+          if (s === 2 && b === 3 && ctx.peak) handClap(t, 0.14 * V, 0.12);
         },
         pickup: function (t0, win, spb, ch, V) {
           V = V == null ? 1 : V;
           var root = rootOf(ch), fs = chordFreqs(ch);
-          /* the band counts itself in with its identity: bass pop,
-             synth stab, blip, claps — recognisable in half a second */
-          funkBass(root, t0, 0.5 * V, win * 0.4);
-          funkBass(root * 2, t0 + win * 0.32, 0.42 * V, win * 0.3);
-          fs.forEach(function (f) { funkSynth(f * 4, t0 + win * 0.5, 0.05 * V, win * 0.4); });
-          oscVoice("square", fs[3] * 4, t0 + win * 0.68, 0.14, 0.055 * V,
+          /* bass first — the official track's identity in half a
+             second: root, octave pop, synth stab, blip, clap */
+          funkBass(root, t0, 0.52 * V, win * 0.42);
+          funkBass(root * 2, t0 + win * 0.34, 0.44 * V, win * 0.3);
+          fs.forEach(function (f) { funkSynth(f * 4, t0 + win * 0.54, 0.048 * V, win * 0.38); });
+          oscVoice("square", fs[3] * 4, t0 + win * 0.72, 0.13, 0.05 * V,
             { glide: fs[3] * 8, glideDur: 0.1, cutoff: 4200, wet: 0.06 });
-          handClap(t0 + win * 0.8, 0.3 * V, 0.12);
-          kick(t0 + win * 0.92, 0.7 * V, "punch");
-          crashHit(t0 + win * 0.92, 0.12 * V);
+          handClap(t0 + win * 0.84, 0.28 * V, 0.12);
+          kick(t0 + win * 0.94, 0.68 * V, "punch");
         }
       }
     };
