@@ -2,6 +2,8 @@
 
 Pintai's rule (11 Dec 2026): GitHub and Canva access is for searching and using whatever resources are needed whenever building the games, so Muse is not limited — not just storage. Search GitHub / Canva first for code, art, music or designs a build needs, use what fits, create what doesn't exist, save it back there as well, and leave a trace here so he can follow it.
 
+Sync + archive rule (Pintai, 11 Dec 2026): whenever there are changes to the games, always update GitHub and Canva, and archive the previous version first in an `archive/` folder before updating. Never overwrite a previous version without archiving it. Archive folders are dated, e.g. `seven-beats/archive/2026-12-11-research-rebuild/`.
+
 Every resource used in Market Heroes (`video-game`) and Seven Beats (`seven-beats`) gets one row: what it is, where it came from, where the game uses it, and where the saved copy lives (GitHub repo / Canva design). Nothing is used without a row here.
 
 ## GitHub / Canva status
@@ -30,6 +32,7 @@ Every resource used in Market Heroes (`video-game`) and Seven Beats (`seven-beat
 | 11 Dec 2026 | Seven Beats | Full game export (`seven-beats.html`) | Exported from the Muse build (research-based rebuild, 11 Dec 2026) | The actual playable game as one self-contained file — the first step out of Muse toward publishing | GitHub `pintaileework-ai/pintai-games` (`seven-beats/seven-beats.html`, 3 MB) |
 | 11 Dec 2026 | Seven Beats | Publishing plan (`publishing-plan.md`) | Written 11 Dec 2026 — ultimate goal is to publish | Route: real codebase → itch.io → mobile → Steam; engine choice, legal, quality bar, costs | GitHub `pintaileework-ai/pintai-games` (`publishing-plan.md`) |
 | 11 Dec 2026 | Seven Beats | Production workflow + team (`seven-beats-production`, `seven-beats-team.md`) | Created 11 Dec 2026 at Pintai's request | Agents: Codebase Engineer, Music Director, Art Director, QA Verifier, Repair Engineer, Publishing Producer, Muse as Creative Director; Pintai = final verdict, Kelsey = consent gate. Five phases: codebase → music+art → verify/repair → publish | Workflow saved in Muse; team doc in GitHub `pintaileework-ai/pintai-games` (`seven-beats-team.md`) |
+| 11 Dec 2026 | Seven Beats | Playtest-unlock build (`seven-beats.html`, all 7 levels open) | Edit to the Muse build, 11 Dec 2026: unlock logic only — all seven main levels selectable from menu + Date Journal; Night/Remix still gated. Music unchanged in this edit (distinct genre arrangers/tempos from the research rebuild) | The current playable game | Previous version (research rebuild, pre-unlock) archived first in GitHub `seven-beats/archive/2026-12-11-research-rebuild/seven-beats.html` and locally in `~/workspace/your_files/seven-beats/archive/2026-12-11-research-rebuild/`; new version at GitHub `seven-beats/seven-beats.html`. Canva storyline/concept doc updated with a version note (design DAHdZ8-jjwY) |
 
 ## How new resources get added
 

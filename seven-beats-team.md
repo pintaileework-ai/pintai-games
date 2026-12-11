@@ -23,7 +23,7 @@ The game is made by a small team of agents, coordinated by Muse, with Pintai as 
 3. **Verify** — QA plays everything. Fail → repair → verify again (max 2 rounds). Fail again → stops and asks Pintai: fix more, or cut scope.
 4. **Publish** — itch.io listing pack + Steam checklist.
 
-**Gate 1 (before anything):** Pintai's playtest verdict. The workflow refuses to start without it — play Levels 1, 5 and 7 and say what your ears hear.
+**Gate 1 (before anything):** Pintai's playtest verdict. The workflow refuses to start without it — play all seven levels and say what your ears hear. (Not just Levels 1, 5 and 7: every level must sound different with eyes closed.)
 **Gate 2 (before publishing):** Kelsey's consent. The workflow stops before the listing pack unless she has agreed.
 
 ## The rules every agent follows
@@ -32,4 +32,5 @@ The game is made by a small team of agents, coordinated by Muse, with Pintai as 
 - Story placements never move: promise in the Level 2 meal, bittersweet only between Levels 4 and 5, happy concert ending.
 - Hero drawing is a reference, never a cut-out.
 - Everything saved in GitHub and logged in `game-resources-trace.md`.
+- Sync + archive rule (Pintai, 11 Dec 2026): whenever anything changes, archive the previous version first in an `archive/` folder (dated, e.g. `seven-beats/archive/2026-12-11-research-rebuild/`), then update GitHub and the Canva doc too, and log the change in the trace. Never overwrite the previous version without archiving it.
 - Honest verification: what was proven, what was not (a human ear is still the only real music test).

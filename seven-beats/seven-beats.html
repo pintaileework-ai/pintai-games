@@ -109,6 +109,12 @@
       .grade-chip.open { border-color: var(--accent); color: var(--accent-deep); }
       @media (prefers-color-scheme: dark) { .grade-chip.open { color: var(--pink); } }
       .grade-chip.locked { opacity: 0.55; cursor: default; }
+      .playtest-note {
+        display: inline-block; margin: 12px auto 0; padding: 6px 14px; border-radius: 999px;
+        border: 2px dashed var(--accent); color: var(--accent-deep);
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 0.8rem;
+      }
+      @media (prefers-color-scheme: dark) { .playtest-note { color: var(--pink); } }
 
       /* ---------- how to play ---------- */
       .howto {
@@ -561,6 +567,7 @@
         </div>
         <p class="cta-note">Each date opens with a story scene, teaches you one new way of counting, then drops you into its own song — a different genre every time. The journal is your map of the whole story.</p>
         <div class="grade-strip" id="gradeStrip" aria-label="Your progress and best grades"></div>
+        <p class="playtest-note">Playtest access: all 7 levels are open — tap any chip or open the Date Journal and jump straight to any song. Night versions &amp; the Remix still have to be earned.</p>
       </header>
 
       <section class="howto" aria-label="How to play">
@@ -580,7 +587,7 @@
           <li><strong>Level 6 · Holds, Freezes &amp; the Ramp</strong> — drum &amp; bass, 140 climbing to 154 BPM: hold the long notes, freeze through the iced ones.</li>
           <li><strong>Level 7 · Everything, Live</strong> — the Level 1 motif as a full-band duet at 120 BPM, every mechanic in sequence, a key change for the last chorus — and at the end, the two rows merge into one.</li>
         </ol>
-        <p>There is <strong>no score on screen while you play</strong> — just her heartbeat and the next pattern, shown before it arrives. At the end you get a rank, <strong>S to F, counted by misses</strong> (S = none at all). A <strong>B or better</strong> opens the next date. Levels 1–6 never stop mid-song, however rough it gets — only the Level 7 finale has a heart meter that can run out, and even then you retry from the last section, not the start. Made a mess of it? Press <span class="keys">R</span> anywhere to restart the song instantly.</p>
+        <p>There is <strong>no score on screen while you play</strong> — just her heartbeat and the next pattern, shown before it arrives. At the end you get a rank, <strong>S to F, counted by misses</strong> (S = none at all). A <strong>B or better</strong> clears the date — and for playtesting, all seven dates are open from the start, so you can jump straight to any song and hear how different each one is. Levels 1–6 never stop mid-song, however rough it gets — only the Level 7 finale has a heart meter that can run out, and even then you retry from the last section, not the start. Made a mess of it? Press <span class="keys">R</span> anywhere to restart the song instantly.</p>
       </section>
 
       <section class="howto" aria-label="Comfort and timing settings">
@@ -627,6 +634,7 @@
       <header class="hub-head">
         <h2>The Date Journal</h2>
         <p>Seven dates, seven songs, seven ways of counting — Tokyo to Hong Kong to Taipei and back into each other's arms. Replay a favourite date, pick up where the story left off, or read back over how far you've come.</p>
+        <p class="playtest-note">Playtest access: all 7 levels are open — choose any date and play it now, in any order.</p>
       </header>
       <div class="hub-layout">
         <section class="map-panel" aria-label="Story map of the seven dates">
@@ -1835,7 +1843,12 @@
     var settings = { gentle: false, practice: false };
     var calib = { offset: 0, done: false };
     var pendingLevel = 0; /* level waiting on the calibration screen */
-    function isUnlocked(n) { return n === 1 || !!completedLevels[n - 1]; }
+    /* Playtest access: all seven main levels are open for choosing, so any
+       song can be jumped straight to (handy for comparing how different the
+       levels sound). The story progression is unchanged underneath — Night
+       variants still need an A rank, and the Remix still needs Level 7
+       finished — only the main-level locks are lifted. */
+    function isUnlocked(n) { return n <= 7 || !!completedLevels[7]; }
     function nextUnfinished() { for (var n = 1; n <= 7; n++) if (!completedLevels[n]) return n; return 0; }
     function levelByN(n) { for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].n === n) return LEVELS[i]; return LEVELS[0]; }
 
@@ -1868,6 +1881,7 @@
     function buildHub() {
       var list = $("mapList");
       list.innerHTML = "";
+      var nextN = nextUnfinished();
       LEVELS.forEach(function (lv) {
         var done = !!completedLevels[lv.n], unlocked = isUnlocked(lv.n);
         if (lv.n === 8 && !unlocked) return; /* the Remix appears once the story is finished */
@@ -1877,7 +1891,7 @@
         var nightOpen = lv.n <= 7 && (grade === "S" || grade === "A");
         var li = document.createElement("li");
         li.className = "map-node " + (done ? "done" : unlocked ? "current" : "locked");
-        var status = done ? "Best: " + (bestGrades[lv.n] || "—") + (nightGrades[lv.n] ? " · Night ✓" : "") : unlocked ? "Up next" : "Locked";
+        var status = done ? "Best: " + (bestGrades[lv.n] || "—") + (nightGrades[lv.n] ? " · Night ✓" : "") : lv.n === nextN ? "Up next" : "Open — playtest";
         li.innerHTML =
           '<div class="map-pin">' + (done ? "✓" : lv.n === 8 ? "∞" : lv.n) + "</div>" +
           '<div class="map-card"><p class="level-place">' + lv.place + "</p><h3>" + (lv.n === 8 ? lv.title : lv.n + ". " + lv.title) + "</h3>" +
