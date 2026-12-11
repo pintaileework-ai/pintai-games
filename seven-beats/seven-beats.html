@@ -1259,7 +1259,7 @@
           <li><strong>Level 4 · Polyrhythm</strong> — a lo-fi Rhodes groove at 106 BPM — dusty drums, vinyl crackle, a real pulse. Two rows at once: his in 7, hers cycling in 5 against it. Same one button.</li>
           <li><strong>Level 5 · Silent Beats</strong> — stealth at 116 BPM: ticking clock, muted-bass 16ths, tremolo strings. Beats 3 and 5 are muted — red ✕s — and you keep the count in your head.</li>
           <li><strong>Level 6 · Holds, Freezes &amp; the Ramp</strong> — drum &amp; bass, 154 climbing to 170 BPM: hold the long notes, freeze through the iced ones.</li>
-          <li><strong>Level 7 · Everything, Live</strong> — one dreamy sunset indie-rock song at 118 BPM (hazy guitar, smooth groovy bass, warm pads), with every mechanic mixed through it — oneshots, swung doubles, two rows, silences, double-time, a hold, a freeze — then a key change, and the two rows merge into one.</li>
+          <li><strong>Level 7 · Everything, Live</strong> — one punchy indie-pop anthem at 111 BPM in A major (driving bass, funky synth, handclaps), with every mechanic mixed through it — oneshots, swung doubles, two rows, silences, double-time, a hold, a freeze — then a key change, and the two rows merge into one.</li>
         </ol>
         <p>There is <strong>no score on screen while you play</strong> — just her heartbeat and the next pattern, shown before it arrives. At the end you get a rank, <strong>S to F, counted by misses</strong> (S = none at all). A <strong>B or better</strong> clears the date — and for playtesting, all seven dates are open from the start, so you can jump straight to any song and hear how different each one is. Levels 1–6 never stop mid-song, however rough it gets — only the Level 7 finale has a heart meter that can run out, and even then you retry from the last section, not the start. Made a mess of it? Press <span class="keys">R</span> anywhere to restart the song instantly.</p>
       </section>
@@ -1289,7 +1289,7 @@
         </ul>
         <table>
           <tr><th style="width:26%">Where they stand</th><th style="width:37%">Rhythm Doctor</th><th>Seven Beats (this game)</th></tr>
-          <tr><td><strong>Music</strong></td><td>64-track OST, studio-composed, vocal duets, live-feeling arrangements — the IGF award is deserved.</td><td>Seven original tracks synthesised live in your browser (folk-pop strum and handclaps, flamenco-tango, festival taiko, lo-fi Rhodes groove, stealth ticking and muted bass, drum &amp; bass, and one dreamy sunset indie-rock finale), each with a story-mapped emotional arc — quiet lows, builds, held-breath drops and peaks — 16th-note grooves and its own tempo from 106 to 170 BPM. Distinct bands, and a finale that is one song with every mechanic inside it — but no vocals, no human players, and each song is under a minute, not 2. <em>This is the biggest gap, honestly.</em></td></tr>
+          <tr><td><strong>Music</strong></td><td>64-track OST, studio-composed, vocal duets, live-feeling arrangements — the IGF award is deserved.</td><td>Seven original tracks synthesised live in your browser (folk-pop strum and handclaps, flamenco-tango, festival taiko, lo-fi Rhodes groove, stealth ticking and muted bass, drum &amp; bass, and one punchy bass-and-funky-synth anthem finale), each with a story-mapped emotional arc — quiet lows, builds, held-breath drops and peaks — 16th-note grooves and its own tempo from 106 to 170 BPM. Distinct bands, and a finale that is one song with every mechanic inside it — but no vocals, no human players, and each song is under a minute, not 2. <em>This is the biggest gap, honestly.</em></td></tr>
           <tr><td><strong>Mechanics</strong></td><td>A dozen-plus gimmicks layered across 20+ levels, up to four rows at once, plus whole-screen sabotage (moving window, fake freezes).</td><td>Seven mechanics, one per level, two rows at most, one single fake-glitch in Level 6. The teaching ramp and cue-stripping follow the same method, at a fraction of the depth.</td></tr>
           <tr><td><strong>Story</strong></td><td>A hospital ensemble; relationships rendered as rhythms (two shy lovers' heartbeats syncing); humour inside the systems.</td><td>One couple, one arc: two rows that start apart and literally merge into one shared pattern in the finale. Smaller cast, but the same trick — the mechanic is the metaphor.</td></tr>
           <tr><td><strong>Fairness</strong></td><td>Miss-count ranks, B to pass, no mid-song fail outside bosses, Night Shift remixes at A-rank.</td><td>Copied, plus a calibration screen, Gentle windows and a 0.75× Practice mode — assists the original mostly leaves to its settings. Night versions and a Remix medley are here too.</td></tr>
@@ -1550,7 +1550,9 @@
       Bb: ["Bb2","D3","F3","Bb3"], Gm: ["G2","Bb2","D3","G3"],
       "F#m": ["F#2","A2","C#3","F#3"], Bm: ["B2","D3","F#3","B3"],
       Cmaj7: ["C3","E3","G3","B3"], Am7: ["A2","C3","E3","G3"],
-      Fmaj7: ["F2","A2","C3","E3"], G9: ["G2","B2","F3","A3"]
+      Fmaj7: ["F2","A2","C3","E3"], G9: ["G2","B2","F3","A3"],
+      A6: ["A2","C#3","E3","F#3"], Dmaj7: ["D3","F#3","A3","C#4"],
+      Amaj7: ["A2","C#3","E3","G#3"]
     };
     var LEVELS = [
       { n: 1, title: "Market Morning", place: "Tokyo Market · Japan", genre: "folkpop",
@@ -1774,35 +1776,35 @@
         ] },
       { n: 7, title: "Reunion Concert", place: "Taipei", genre: "sunset",
         story: "The promise from that meal in Hong Kong, kept: a Sunset Rollercoaster concert in Taipei, together at last. The game ends here — happy.",
-        song: "♪ “Someday, Live” — one dreamy sunset indie-rock song, hazy guitar & groovy bass · 118 BPM", bpm: 118, bg: "concert", keyUpFrom: 16,
-        chords: ["Cmaj7","Am7","Fmaj7","G9","Cmaj7","Am7","Fmaj7","G9","Cmaj7","Am7","Fmaj7","G9","Cmaj7","Am7","Fmaj7","G9","Cmaj7","Cmaj7"],
+        song: "♪ “Someday, Live” — punchy bass & funky synth anthem, A major · 111 BPM", bpm: 111, bg: "concert", keyUpFrom: 16,
+        chords: ["A6","A","Dmaj7","Amaj7","A6","Dmaj7","A","Dmaj7","Amaj7","A6","Dmaj7","A","Dmaj7","Amaj7","A6","Dmaj7","A6","A"],
         melody: [
-          ["E4","G4","B4","A4","G4","E4","G4"],
-          ["A4","C5","B4","A4","G4","E4","A4"],
-          ["A4","C5","E5","D5","C5","A4","C5"],
-          ["D5","B4","A4","B4","D5","F5","D5"],
-          ["E5","D5","B4","A4","G4","B4","E5"],
-          ["C5","B4","A4","G4","A4","C5","E5"],
-          ["D5","C5","A4","F4","A4","C5","D5"],
-          ["B4","A4","G4","A4","B4","D5","B4"],
-          ["G4","B4","D5","E5","D5","B4","G4"],
-          ["A4","G4","E4","G4","A4","C5","B4"],
-          ["C5","A4","F4","A4","C5","E5","D5"],
-          ["D5","F5","E5","D5","B4","A4","B4"],
-          ["E5","D5","B4","G4","A4","B4","D5"],
-          ["C5","E5","D5","C5","A4","G4","A4"],
-          ["A4","C5","F5","E5","D5","C5","A4"],
-          ["B4","D5","A4","B4","G4","A4","B4"],
-          ["E5","G5","A5","G5","E5","D5","G5"],
-          ["G4","B4","D5","E5","D5","B4","E5"]
+          ["A4","C#5","E5","F#5","E5","C#5","B4"],
+          ["A4","B4","C#5","E5","D5","C#5","B4"],
+          ["D5","C#5","A4","F#4","A4","C#5","D5"],
+          ["E5","D5","C#5","B4","A4","G#4","A4"],
+          ["F#5","E5","C#5","A4","B4","C#5","E5"],
+          ["F#5","E5","D5","C#5","D5","F#5","A5"],
+          ["E5","C#5","B4","A4","G#4","A4","B4"],
+          ["D5","F#5","A5","F#5","E5","D5","C#5"],
+          ["E5","G#5","A5","G#5","E5","C#5","B4"],
+          ["F#5","E5","D5","C#5","B4","A4","F#4"],
+          ["A4","D5","F#5","E5","D5","C#5","D5"],
+          ["C#5","E5","A5","G#5","F#5","E5","C#5"],
+          ["D5","E5","F#5","A5","F#5","E5","D5"],
+          ["E5","G#5","B5","A5","G#5","E5","C#5"],
+          ["F#5","A5","B5","A5","F#5","E5","F#5"],
+          ["A5","F#5","E5","D5","C#5","B4","A4"],
+          ["E5","F#5","A5","B5","A5","F#5","E5"],
+          ["A5","B5","C#6","B5","A5","E5","A5"]
         ],
-        events: { 3: "One song, all the ways you've learned to count — oneshot pairs first…", 4: "A swung double hit, late then right on time…", 5: "Her row joins, cycling in 5s against your 7…", 6: "Beats go silent — count through the holes…", 7: "Double-time: twice the hits, same dreamy groove…", 10: "Hold this one — don't let the moment go…", 13: "Double-time again, the crowd on its feet…", 15: "The band holds its breath. Hands still…", 16: "THE FINALE — key change, rows merging. End it together: 5, then 7!" },
+        events: { 3: "One song, all the ways you've learned to count — oneshot pairs first…", 4: "A swung double hit, late then right on time…", 5: "Her row joins, cycling in 5s against your 7…", 6: "Beats go silent — count through the holes…", 7: "Double-time: twice the hits, same funky groove…", 10: "Hold this one — don't let the moment go…", 13: "Double-time again, the crowd on its feet…", 15: "The band holds its breath. Hands still…", 16: "THE FINALE — key change, rows merging. End it together: 5, then 7!" },
         resSub: "A promise made over a meal in Hong Kong, kept under the lights in Taipei. Someday is today.",
         opening: [
           { who: "narrator", setting: "TAIPEI · CONCERT NIGHT", bg: "concert", text: "She came to Taipei for this. The venue is glowing, the crowd is buzzing, and two seats near the front have their names on them." },
           { who: "kelsey", setting: "TAIPEI · CONCERT NIGHT", bg: "concert", mood: "wow", text: "“Sunset Rollercoaster. Live. You actually did it. You remembered a thing I said over dessert in Hong Kong.”" },
           { who: "pintai", setting: "TAIPEI · CONCERT NIGHT", bg: "concert", mood: "grin", text: "“I told you: we'll do that someday. Well — someday is tonight. Last song of our story. Let's not miss a beat of it.”" },
-          { who: "narrator", setting: "TAIPEI · CONCERT NIGHT", bg: "concert", text: "One song — dreamy, hazy, golden, the way she always imagined it. But every way of counting they ever learned is hiding inside it. One last chart. Make it count." }
+          { who: "narrator", setting: "TAIPEI · CONCERT NIGHT", bg: "concert", text: "One song — punchy, bright, impossible to sit still to, the way she always imagined it. No looking back: every way of counting they ever learned is hiding inside it. One last chart. Make it count." }
         ],
         closing: [
           { who: "narrator", setting: "FLASHBACK · THE MARKET", bg: "market", fx: "flashback", text: "A crowded market in Tokyo. A boy running on the seventh beat, following a heartbeat." },
@@ -1839,7 +1841,7 @@
       4: { theme: "home", dark: false, desc: "Polyrhythm: his row in 7, her row cycling in 5 against it. One button plays both." },
       5: { theme: "office", dark: false, desc: "Silent beats: 3 and 5 are muted (red ✕) — keep the count in your head." },
       6: { theme: "station", dark: false, desc: "Holds and frozen beats while the tempo ramps 154 → 170 BPM. One fake glitch, late." },
-      7: { theme: "concert", dark: true, desc: "One dreamy sunset song with every mechanic mixed through it, a key change for the last chorus — and the two rows merge into one." },
+      7: { theme: "concert", dark: true, desc: "One punchy bass-and-funky-synth anthem (111 BPM, A major) with every mechanic mixed through it, a key change for the last chorus — and the two rows merge into one." },
       8: { theme: "concert", dark: true, desc: "The Remix: all six patterns cut together over one song, Rhythm Heaven-style." }
     };
     var ONESHOT_GROUPS = [3, 4, 6, 8, 10, 12, 14];   /* L2 groups played as oneshot pairs */
@@ -1856,7 +1858,7 @@
       7: "A concert ticket stub: front row, two seats, Taipei."
     };
     /* Level 7 section map: ONE song (genre "sunset" throughout —
-       a single dreamy indie-rock track in the feeling of the concert
+       a single anthemic indie-pop track in the feeling of the concert
        they promised each other, original music, not a medley of the
        other six). The variety is the gameplay: every mechanic from
        Levels 1–6 mixed through the one song, then the merge.
@@ -1907,7 +1909,7 @@
            points: ["A ring labelled hold = HOLD: press as it settles, keep holding until the bar fills to RELEASE — empty bar means you are not holding.", "Iced dots = frozen beats: no hit is coming in that group. Tapping gets you caught.", "The RAMP is real: every group is a little faster. And late in the song, expect one glitch — the screen will lie to you once. The beat won't."],
            practice: ["Practice — sevens at starting speed. Easy jog.", "Again. Notice the song leaning forward…", "This group ends on a hold: press 7 and keep holding. Then the race counts."] },
       7: { name: "Everything, Live", demo: "mix",
-           why: "The finale is one song — not the other six stitched together. A single dreamy sunset indie-rock track: hazy reverberant guitar, a smooth groovy bassline, warm pads, laid-back drums, in the feeling of the concert Kelsey dreamed about. The variety is in your hands, not the band: every way of counting from the story is mixed through it — the classic 7, oneshot pairs, swung double hits, her 5-cycle row, silent beats, double-time, a hold, a freeze — then a key change lifts the merge. This one has stakes: a shared heart meter. Hits fill it, misses drain it, and if it empties the song stops — but you retry from the last section, not the start.",
+           why: "The finale is one song — not the other six stitched together. A single anthemic indie-pop track at 111 BPM in A major, built on A6, A, Dmaj7 and Amaj7: a punchy, forward bassline and a playful funky synth carrying it, tight drums and handclaps, little synth blips answering the phrases — the feeling of the concert Kelsey dreamed about, written as an original tune. The variety is in your hands, not the band: every way of counting from the story is mixed through it — the classic 7, oneshot pairs, swung double hits, her 5-cycle row, silent beats, double-time, a hold, a freeze — then a key change lifts the merge. This one has stakes: a shared heart meter. Hits fill it, misses drain it, and if it empties the song stops — but you retry from the last section, not the start.",
            points: ["The song never changes genre — watch the NEXT preview: it tells you which mechanic is coming, nothing ambushes you.", "Watch the ♥ HEART meter, not a score. Keep it alive together.", "The last two groups: the two rows merge into one shared pattern. Hit 5, then 7 — together, the way it should end."],
            practice: ["Practice — one plain seven, where it all started.", "Again. The crowd is listening now.", "Last practice. Then: the concert, the song, and the promise. Make it count."] },
       8: { name: "The Remix", demo: "mix",
@@ -2699,16 +2701,18 @@
        handclaps (124), flamenco-tango palmas and castanets (138),
        festival taiko (148), lo-fi Rhodes groove (106), stealth
        ticking and muted bass (116), drum & bass (154→170), and one
-       dreamy sunset indie-rock song (118) for the finale.
+       punchy bass-and-funky-synth anthem (111) for the finale.
        The scheduler runs 16th-note subdivisions, and every track
        has a composed emotional arc (see DYN below): quiet lows,
        builds, held-breath drops and peaks mapped to its story,
        with instruments layering in and stripping back. Level 6 is
        bass-forward drum & bass — heavy breakbeat, deep Reese.
-       Level 7 is ONE original dreamy sunset indie-rock song —
-       hazy guitar, smooth groovy bass, warm pads — in the feeling
-       of the promised concert (style reference only, nothing
-       copied), with all six levels' mechanics mixed through it
+       Level 7 is ONE original anthemic indie-pop song at 111 BPM
+       in A major (A6 / A / Dmaj7 / Amaj7) — a punchy, forward
+       bass and a playful funky synth carrying it, tight and clean,
+       in the feeling of the promised concert (style reference
+       only; the tune is original, nothing copied), with all six
+       levels' mechanics mixed through it
        and a key change into the merge. All synthesised live.
        Clean-mix pass: short quiet band-limited reverb, one faint
        echo repeat, sends scaled down centrally, mud-cut master
@@ -3264,8 +3268,8 @@
           [0.88,"bass-drop"],[0.80,"drive"],[0.38,"freeze","fall"],[0.84,"build","build"],
           [0.96,"bass-drop"],[0.88,"drive"],[0.40,"freeze","fall"],[0.92,"build","build"],
           [1.04,"bass-drop"],[1.00,"drive"],[0.46,"freeze","fall"],[1.18,"final-push"]],
-      /* L7 Someday, Live — ONE song, one arc: a quiet hazy reunion
-         (guitar, heartbeat, pad), the groove arriving, waves of
+      /* L7 Someday, Live — ONE song, one arc: a quiet reunion
+         (bass, synth motif, heartbeat), the groove arriving, waves of
          build and pullback as the mechanics change underneath the
          same band, a held-breath freeze, then the key-change lift
          into the merge. */
@@ -3318,6 +3322,21 @@
        half-second before beat one, so the track is identifiable
        before the first target. ctx carries the arc, the mechanic,
        and whether this beat is a target / her target / a freeze. */
+    /* the finale's two carrying voices. funkBass: short, forward,
+       picked — square bite over a full sine fundamental, a finger
+       click on top, notes that end cleanly so the groove breathes.
+       funkSynth: a playful square/saw stab with a fast filter snap,
+       dry and upfront — the riffing voice, not a wash. */
+    function funkBass(freq, t, vol, dur) {
+      oscVoice("square", freq, t, dur, vol * 0.55, { cutoff: 1500, cutoffEnd: 520, attack: 0.004 });
+      oscVoice("sine", freq, t, dur, vol * 0.95, { attack: 0.004 });
+      oscVoice("triangle", freq * 2, t, dur * 0.55, vol * 0.32, { attack: 0.004 });
+      noiseVoice(t, 0.018, "bandpass", 1800, vol * 0.18, { q: 1.2 });
+    }
+    function funkSynth(freq, t, vol, dur) {
+      oscVoice("square", freq, t, dur, vol, { cutoff: 3000, cutoffEnd: 800, attack: 0.004, wet: 0.05 });
+      oscVoice("sawtooth", freq, t, dur, vol * 0.35, { detune: 6, cutoff: 2600, cutoffEnd: 900, attack: 0.004, wet: 0.05 });
+    }
     var GENRES = {
       folkpop: {
         /* L1 Market Morning, 124: strummed guitar, handclaps,
@@ -3633,82 +3652,114 @@
         }
       },
       sunset: {
-        /* L7 Someday, Live, 118 — ONE song for the whole finale:
-           dreamy sunset indie rock in the feeling of the concert
-           they promised each other (style reference only; the tune
-           is original). Hazy reverberant guitar arpeggios, warm
-           pads, a smooth groovy bassline sliding root → fifth →
-           octave, laid-back drums that only arrive as the song
-           lifts. The mechanics change; the band never does. */
+        /* L7 Someday, Live, 111 BPM, A major — ONE song for the
+           whole finale: an anthemic indie-pop track in the feeling
+           of the concert they promised each other (style reference
+           only; the tune is original). Harmonic home is A6 / A /
+           Dmaj7 / Amaj7, and the two voices that carry it are a
+           PUNCHY, forward bass — staccato, syncopated, octave pops
+           in the 16ths — and a FUNKY synth: short chord stabs, a
+           syncopated chord-tone riff, little pitch-bend blips
+           answering phrase ends. Tight pop drums and handclaps,
+           clean funk guitar chucks, everything dry and upfront —
+           direct and grabbable, never hazy. The arc still breathes:
+           quiet reunion, builds, a held breath, then the key
+           change lifts the merge. The mechanics change; the band
+           never does. */
         beat: function (g, b, t, mel, ch, ctx) {
-          var V = ctx.vol, I = ctx.inten, root = rootOf(ch);
-          /* warm sunset pad, the whole group glowing */
-          if (b === 0) {
-            chordFreqs(ch).forEach(function (f) { padTone(f * 2, t, curSpb * 5.5, 0.02 * V); });
-            if (ctx.peak) { crowdSwell(t, curSpb * 5, 0.06 * V); crashHit(t, 0.14 * V); }
+          var V = ctx.vol, I = ctx.inten, root = rootOf(ch), fs = chordFreqs(ch);
+          /* quiet reunion only: a breath of pad under the groove,
+             gone the moment the band lifts */
+          if (b === 0 && I < 0.50)
+            fs.forEach(function (f) { padTone(f * 2, t, curSpb * 5, 0.012 * V); });
+          if (b === 0 && ctx.peak) { crowdSwell(t, curSpb * 5, 0.06 * V); crashHit(t, 0.14 * V); }
+          /* tight pop drums, in early and direct — no laid-back wash */
+          if (I >= 0.34 && (b === 0 || b === 3)) kick(t, 0.82 * V, "punch");
+          if (I >= 0.42 && b === 5) kick(t, 0.72 * V, "punch");
+          if (b === 6 && I >= 0.34) kick(t, 0.86 * V, "punch");
+          if (I >= 0.40 && (b === 2 || b === 5)) {
+            snareHit(t, 0.44 * V, "crack");
+            if (I >= 0.70) handClap(t, 0.20 * V, 0.12);
           }
-          /* hazy guitar: long wet strums, not power chords */
-          if (b === 0 || b === 4) strumChord(ch, t, 0.085 * V, { dur: 1.1, wet: 0.32, gap: 0.02 });
-          if (b === 2 && I >= 0.70) strumChord(ch, t, 0.05 * V, { up: true, dur: 0.85, wet: 0.32, gap: 0.018 });
-          /* laid-back drums, layered in with the arc: the quiet
-             reunion is guitar, pad, bass and heartbeat alone */
-          if (I >= 0.45 && (b === 0 || b === 4)) kick(t, 0.62 * V, "round");
-          if (I >= 0.55 && (b === 2 || b === 5)) { snareHit(t, 0.36 * V, "crack"); if (ctx.peak) handClap(t, 0.18 * V, 0.25); }
-          if (I >= 0.80 && (b === 1 || b === 3)) tambHit(t, 0.05 * V);
-          if (b === 6 && I >= 0.45) {
-            kick(t, 0.74 * V, "round");
-            if (ctx.isTarget && ctx.peak) { crashHit(t, 0.14 * V); handClap(t, 0.28 * V, 0.25); }
-          }
-          if (ctx.isTarget && b === 4 && ctx.peak) { crashHit(t, 0.11 * V); handClap(t, 0.25 * V, 0.25); }
-          if (I >= 0.50) hatHit(t, 0.05 * V, b % 2 === 0);
-          /* smooth groovy bass: round, syncopated, always moving */
-          if (b === 0) bassNote(root, t, 0.42 * V, curSpb * 1.6, "warm");
-          if (b === 2) bassNote(root * 1.498, t, 0.34 * V, curSpb * 0.9, "warm");
-          if (b === 3) bassNote(root * 2, t, 0.28 * V, curSpb * 0.7, "warm");
-          if (b === 4) bassNote(root, t, 0.40 * V, curSpb * 1.4, "warm");
-          if (b === 5) bassNote(root * 1.498, t, 0.32 * V, curSpb * 0.9, "warm");
-          if (b === 6) bassNote(root * 2, t, 0.34 * V, curSpb * 1.1, "warm");
+          if (ctx.isTarget && ctx.peak && (b === 4 || b === 6)) { crashHit(t, 0.13 * V); handClap(t, 0.26 * V, 0.12); }
+          if (I >= 0.45) hatHit(t, 0.055 * V, b % 2 === 0);
+          if (I >= 0.80 && (b === 1 || b === 4)) tambHit(t, 0.05 * V);
+          /* PUNCHY BASS — the engine. Forward in the mix, short
+             notes with air between them; beat 1 is left open for
+             the octave pop in the subdivisions. */
+          if (b === 0) funkBass(root, t, 0.52 * V, curSpb * 0.85);
+          if (b === 2) funkBass(root * 1.498, t, 0.44 * V, curSpb * 0.6);
+          if (b === 3) funkBass(root, t, 0.48 * V, curSpb * 0.7);
+          if (b === 4) funkBass(root, t, 0.50 * V, curSpb * 0.85);
+          if (b === 5) funkBass(root * 1.26, t, 0.40 * V, curSpb * 0.55);
+          if (b === 6) funkBass(root * 2, t, 0.46 * V, curSpb * 0.8);
+          /* FUNKY SYNTH stabs on the chord, short and dry */
+          if (b === 0 || b === 4)
+            fs.forEach(function (f) { funkSynth(f * 4, t, 0.048 * V, curSpb * 0.55); });
+          if (b === 3 && I >= 0.65)
+            fs.forEach(function (f) { funkSynth(f * 4, t, 0.04 * V, curSpb * 0.45); });
+          /* clean funk guitar chucks in the gaps */
+          if (I >= 0.50 && (b === 1 || b === 4)) mutedChuck(t, 0.08 * V);
           if (mel) {
             var f = noteFreq(mel);
-            /* the tune floats: hazy guitar first, a soft voice-like
-               sine over it, saw only joining at the peaks */
-            ksPluck(f, t, 0.19 * V, false, 0.8, 0.3);
-            oscVoice("sine", f, t, curSpb * 0.9, 0.1 * V, { wet: 0.3, attack: 0.035, echo: 0.18 });
-            oscVoice("sine", f * 2, t, 0.34, 0.025 * V, { wet: 0.3, attack: 0.04 });
-            if (I >= 0.75) leadSaw(f, t, 0.09 * V, curSpb * 0.85, { cutoff: 2000, vib: true, echo: 0.18, wet: 0.25 });
-            if (ctx.peak) leadSaw(f * 1.498, t, 0.045 * V, curSpb * 0.75, { cutoff: 2000, wet: 0.25 });
+            /* the tune as a bright synth lead — square bite over a
+               saw body, dry, upfront, easy to grab onto */
+            oscVoice("square", f, t, curSpb * 0.82, 0.11 * V,
+              { cutoff: 3400, cutoffEnd: 1600, attack: 0.006, wet: 0.05 });
+            leadSaw(f, t, 0.085 * V, curSpb * 0.85, { cutoff: 3200, wet: 0.05 });
+            if (ctx.peak)
+              oscVoice("square", f * 2, t, 0.3, 0.035 * V, { cutoff: 5200, wet: 0.05 });
           }
+          /* a fun little soundbite: a synth blip bending up,
+             answering every other phrase end */
+          if (b === 6 && g % 2 === 1 && I >= 0.55)
+            oscVoice("square", fs[3] * 4, t + curSpb * 0.5, 0.16, 0.06 * V,
+              { glide: fs[3] * 8, glideDur: 0.12, cutoff: 4200, wet: 0.06 });
           if (ctx.last && b === 6) { /* the last hit of the story */
             crashHit(t, 0.3); crowdSwell(t, 2.2, 0.11);
-            strumChord(ch, t, 0.14, { dur: 1.9, wet: 0.35, gap: 0.025 });
+            funkBass(root, t, 0.55, 1.6);
+            fs.forEach(function (f) { funkSynth(f * 4, t, 0.07, 1.4); });
             [1, 1.26, 1.498, 2].forEach(function (r, i) {
-              padTone(root * 4 * r, t + i * 0.05, 2.4, 0.055);
+              padTone(root * 4 * r, t + i * 0.05, 2.2, 0.04);
             });
           }
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, fs = chordFreqs(ch), root = rootOf(ch);
-          if (s === 2 ? I >= 0.50 : I >= 0.85) shakerHit(t, (s === 2 ? 0.045 : 0.026) * V);
-          /* guitar arpeggio: 8ths normally, full 16ths only at the
-             peaks, short and mostly dry so each note is distinct */
-          if (s === 2 || I >= 0.85)
-            ksPluck(fs[(b * 2 + s) % fs.length] * 2, t, 0.042 * V, false, 0.6, 0.32);
-          if (s === 2 && I >= 0.85)
-            oscVoice("sine", fs[(b + 2) % fs.length] * 4, t, 0.42, 0.02 * V, { wet: 0.35, echo: 0.2, attack: 0.02 });
-          /* bass groove in the gaps: octave pops and fifth slides */
-          if (s === 2 && b === 1) bassNote(root * 2, t, 0.24 * V, curSpb * 0.45, "warm");
-          if (s === 3 && b === 3) bassNote(root * 1.498, t, 0.22 * V, curSpb * 0.4, "warm");
-          if (s === 2 && b === 4) bassNote(root * 2, t, 0.22 * V, curSpb * 0.45, "warm");
-          if (s === 2 && I >= 0.80 && (b === 2 || b === 5)) mutedChuck(t, 0.07 * V);
+          /* 16th hats keep it driving and clean */
+          if (I >= 0.45) hatHit(t, (s === 2 ? 0.05 : 0.03) * V, s === 2 && b === 6 && I >= 0.7);
+          /* bass groove in the gaps: octave pops, fifth and third
+             pickups — present even in the quiet groups, because
+             the bass IS the song's identity */
+          if (s === 2 && b === 1) funkBass(root * 2, t, 0.40 * V, curSpb * 0.42);
+          if (s === 3 && b === 2) funkBass(root, t, 0.36 * V, curSpb * 0.35);
+          if (s === 3 && b === 3) funkBass(root * 2, t, 0.38 * V, curSpb * 0.38);
+          if (s === 2 && b === 4) funkBass(root * 1.26, t, 0.36 * V, curSpb * 0.4);
+          if (s === 3 && b === 5) funkBass(root * 1.498, t, 0.38 * V, curSpb * 0.38);
+          if (s === 2 && b === 6 && I >= 0.6) funkBass(root, t, 0.34 * V, curSpb * 0.35);
+          /* the funky synth riff: syncopated chord tones in the
+             16ths, answering the bass, denser at the peaks */
+          if (I >= 0.50 && (s === 1 || s === 3))
+            funkSynth(fs[(b + s) % fs.length] * 4, t, 0.045 * V, 0.14);
+          if (I >= 0.85 && s === 2)
+            funkSynth(fs[(b + 2) % fs.length] * 4, t, 0.038 * V, 0.13);
+          if (s === 2 && I >= 0.70 && (b === 2 || b === 5)) mutedChuck(t, 0.07 * V);
           if (ctx.fill && b === 5) tomHit(t, (0.26 + s * 0.10) * V, 210 - s * 34);
-          if (s === 2 && b === 3 && ctx.peak) handClap(t, 0.15 * V, 0.25);
+          if (s === 2 && b === 3 && ctx.peak) handClap(t, 0.15 * V, 0.12);
         },
         pickup: function (t0, win, spb, ch, V) {
           V = V == null ? 1 : V;
-          crowdSwell(t0, win * 1.1, 0.09 * V);
-          strumChord(ch, t0 + win * 0.3, 0.09 * V, { dur: 0.95, wet: 0.32, gap: 0.02 });
-          snareHit(t0 + win * 0.6, 0.32 * V, "crack"); snareHit(t0 + win * 0.8, 0.42 * V, "crack");
-          crashHit(t0 + win * 0.92, 0.14 * V);
+          var root = rootOf(ch), fs = chordFreqs(ch);
+          /* the band counts itself in with its identity: bass pop,
+             synth stab, blip, claps — recognisable in half a second */
+          funkBass(root, t0, 0.5 * V, win * 0.4);
+          funkBass(root * 2, t0 + win * 0.32, 0.42 * V, win * 0.3);
+          fs.forEach(function (f) { funkSynth(f * 4, t0 + win * 0.5, 0.05 * V, win * 0.4); });
+          oscVoice("square", fs[3] * 4, t0 + win * 0.68, 0.14, 0.055 * V,
+            { glide: fs[3] * 8, glideDur: 0.1, cutoff: 4200, wet: 0.06 });
+          handClap(t0 + win * 0.8, 0.3 * V, 0.12);
+          kick(t0 + win * 0.92, 0.7 * V, "punch");
+          crashHit(t0 + win * 0.92, 0.12 * V);
         }
       }
     };
