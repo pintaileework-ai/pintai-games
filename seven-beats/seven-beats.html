@@ -524,7 +524,8 @@
       .calib-taps i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); display: block; }
       .calib-taps i.on { background: var(--accent); border-color: var(--accent-deep); }
       .demo-dot.x { color: var(--accent); border-style: dashed; border-color: var(--accent); background: var(--panel); }
-      .research table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 10px 0; }
+      .research table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 0.9rem; margin: 10px 0; }
+      .research td, .research th { overflow-wrap: anywhere; }
       .research th, .research td { border: 1.5px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; line-height: 1.45; }
       .research th { background: var(--panel-2); font-family: "Bricolage Grotesque", sans-serif; }
       .research p, .research li { line-height: 1.55; }
@@ -1163,13 +1164,13 @@
         <p>On desktop press <span class="keys">SPACE</span> · on phone tap the big <strong>TAP</strong> pad (or anywhere on the stage) · mouse click works too. <span class="keys">P</span> or <span class="keys">ESC</span> pauses. Before every song there's a short lesson and three practice groups — nothing counts until you say go.</p>
         <p><strong>The road your ear travels:</strong></p>
         <ol class="skill-road">
-          <li><strong>Level 1 · Counting in Sevens</strong> — the classic 7th beat, over a gentle music box at 90 BPM. Both hearts are on stage from the start: his crimson row beats a little slower, her gold row a little quicker — watch them drift apart and sync back together.</li>
-          <li><strong>Level 2 · The Oneshot</strong> — a fiery tango at 110 BPM. A cue call — “ready…” — then press on the <em>2nd</em> beat.</li>
-          <li><strong>Level 3 · Swing</strong> — festival taiko at 130 BPM, and the off-beats land <em>late</em>: the pulse leans, and some hits hide on the swung 6.</li>
-          <li><strong>Level 4 · Polyrhythm</strong> — lo-fi chillhop at 95 BPM. Two rows at once: his in 7, hers cycling in 5 against it. Same one button.</li>
-          <li><strong>Level 5 · Silent Beats</strong> — sparse piano and strings at 70 BPM. Beats 3 and 5 are muted — red ✕s — and you keep the count in your head.</li>
-          <li><strong>Level 6 · Holds, Freezes &amp; the Ramp</strong> — drum &amp; bass, 140 climbing to 154 BPM: hold the long notes, freeze through the iced ones.</li>
-          <li><strong>Level 7 · Everything, Live</strong> — the Level 1 motif as a full-band duet at 120 BPM, every mechanic in sequence, a key change for the last chorus — and at the end, the two rows merge into one.</li>
+          <li><strong>Level 1 · Counting in Sevens</strong> — the classic 7th beat, over strummed folk-pop and handclaps at 124 BPM. Both hearts are on stage from the start: his crimson row beats a little slower, her gold row a little quicker — watch them drift apart and sync back together.</li>
+          <li><strong>Level 2 · The Oneshot</strong> — flamenco-tango at 138 BPM — palmas, castanets, staccato strings. A cue call — “ready…” — then press on the <em>2nd</em> beat.</li>
+          <li><strong>Level 3 · Swing</strong> — festival taiko at 148 BPM, huge drums front and centre, and the off-beats land <em>late</em>: the pulse leans, and some hits hide on the swung 6.</li>
+          <li><strong>Level 4 · Polyrhythm</strong> — a lo-fi Rhodes groove at 106 BPM — dusty drums, vinyl crackle, a real pulse. Two rows at once: his in 7, hers cycling in 5 against it. Same one button.</li>
+          <li><strong>Level 5 · Silent Beats</strong> — stealth at 116 BPM: ticking clock, muted-bass 16ths, tremolo strings. Beats 3 and 5 are muted — red ✕s — and you keep the count in your head.</li>
+          <li><strong>Level 6 · Holds, Freezes &amp; the Ramp</strong> — drum &amp; bass, 154 climbing to 170 BPM: hold the long notes, freeze through the iced ones.</li>
+          <li><strong>Level 7 · Everything, Live</strong> — the Level 1 melody reprised as a full-band indie-rock anthem at 134 BPM, every mechanic in sequence, a key change for the last chorus — and at the end, the two rows merge into one.</li>
         </ol>
         <p>There is <strong>no score on screen while you play</strong> — just her heartbeat and the next pattern, shown before it arrives. At the end you get a rank, <strong>S to F, counted by misses</strong> (S = none at all). A <strong>B or better</strong> clears the date — and for playtesting, all seven dates are open from the start, so you can jump straight to any song and hear how different each one is. Levels 1–6 never stop mid-song, however rough it gets — only the Level 7 finale has a heart meter that can run out, and even then you retry from the last section, not the start. Made a mess of it? Press <span class="keys">R</span> anywhere to restart the song instantly.</p>
       </section>
@@ -1199,7 +1200,7 @@
         </ul>
         <table>
           <tr><th style="width:26%">Where they stand</th><th style="width:37%">Rhythm Doctor</th><th>Seven Beats (this game)</th></tr>
-          <tr><td><strong>Music</strong></td><td>64-track OST, studio-composed, vocal duets, live-feeling arrangements — the IGF award is deserved.</td><td>Seven short original tracks synthesised live in your browser (music box, tango, taiko, lo-fi, ambient piano, drum &amp; bass, full-band finale). Distinct genres and grooves, one reprised motif — but no vocals, no human players, and each song is ~1 minute, not 2. <em>This is the biggest gap, honestly.</em></td></tr>
+          <tr><td><strong>Music</strong></td><td>64-track OST, studio-composed, vocal duets, live-feeling arrangements — the IGF award is deserved.</td><td>Seven original tracks synthesised live in your browser (folk-pop strum and handclaps, flamenco-tango, festival taiko, lo-fi Rhodes groove, stealth ticking and muted bass, drum &amp; bass, indie-rock anthem finale), each with verse/chorus/breakdown dynamics, 16th-note grooves and its own tempo from 106 to 170 BPM. Distinct bands, one reprised melody — but no vocals, no human players, and each song is under a minute, not 2. <em>This is the biggest gap, honestly.</em></td></tr>
           <tr><td><strong>Mechanics</strong></td><td>A dozen-plus gimmicks layered across 20+ levels, up to four rows at once, plus whole-screen sabotage (moving window, fake freezes).</td><td>Seven mechanics, one per level, two rows at most, one single fake-glitch in Level 6. The teaching ramp and cue-stripping follow the same method, at a fraction of the depth.</td></tr>
           <tr><td><strong>Story</strong></td><td>A hospital ensemble; relationships rendered as rhythms (two shy lovers' heartbeats syncing); humour inside the systems.</td><td>One couple, one arc: two rows that start apart and literally merge into one shared pattern in the finale. Smaller cast, but the same trick — the mechanic is the metaphor.</td></tr>
           <tr><td><strong>Fairness</strong></td><td>Miss-count ranks, B to pass, no mid-song fail outside bosses, Night Shift remixes at A-rank.</td><td>Copied, plus a calibration screen, Gentle windows and a 0.75× Practice mode — assists the original mostly leaves to its settings. Night versions and a Remix medley are here too.</td></tr>
@@ -1442,32 +1443,36 @@
        here and synthesised live — nothing borrowed. */
     var GROUP_BEATS = 7;
     var CHORD_TONES = {
-      C:  ["C3","E3","G3"], G: ["G2","B2","D3"], F: ["F2","A2","C3"],
-      Am: ["A2","C3","E3"], Em: ["E2","G2","B2"], Dm: ["D3","F3","A3"],
-      D:  ["D3","A3","D4"], A: ["A2","E3","A3"], E: ["E2","B2","E3"]
+      C:  ["C3","E3","G3","C4"], G: ["G2","B2","D3","G3"], F: ["F2","A2","C3","F3"],
+      Am: ["A2","C3","E3","A3"], Em: ["E2","G2","B2","E3"], Dm: ["D3","F3","A3","D4"],
+      D:  ["D3","F#3","A3","D4"], A: ["A2","C#3","E3","A3"], E: ["E2","G#2","B2","E3"],
+      Bb: ["Bb2","D3","F3","Bb3"], Gm: ["G2","Bb2","D3","G3"],
+      "F#m": ["F#2","A2","C#3","F#3"], Bm: ["B2","D3","F#3","B3"],
+      Cmaj7: ["C3","E3","G3","B3"], Am7: ["A2","C3","E3","G3"],
+      Fmaj7: ["F2","A2","C3","E3"], G9: ["G2","B2","F3","A3"]
     };
     var LEVELS = [
-      { n: 1, title: "Market Morning", place: "Tokyo Market · Japan", genre: "musicbox",
+      { n: 1, title: "Market Morning", place: "Tokyo Market · Japan", genre: "folkpop",
         story: "Last year in Tokyo: Pintai races through a crowded market, following Kelsey's heartbeat to the Kobe beef stall where she's waiting.",
-        song: "♪ “Market Morning” — music-box folk · 90 BPM", bpm: 90, bg: "market",
-        chords: ["C","C","F","C","G","C","Am","F","C","G","Am","Em","F","C","G","C"],
+        song: "♪ “Market Morning” — folk-pop strum & handclaps · 124 BPM", bpm: 124, bg: "market",
+        chords: ["C","G","Am","F","C","G","Am","F","F","G","C","Am","F","G","C","C"],
         melody: [
-          ["E4",null,"G4",null,"A4",null,"C5"],
-          ["A4",null,"G4","E4",null,"D4","E4"],
-          ["F4",null,"A4",null,"C5",null,"A4"],
-          ["G4",null,"E4","D4","C4",null,"E4"],
-          ["D4",null,"G4",null,"B4",null,"D5"],
-          ["C5",null,"A4","G4","E4",null,"G4"],
-          ["A4",null,"C5",null,"E5",null,"C5"],
-          ["A4",null,"F4","A4",null,"G4","A4"],
-          ["G4",null,"E4",null,"G4",null,"A4"],
-          ["B4",null,"D5",null,"G4",null,"B4"],
-          ["C5",null,"A4","E4",null,"G4","A4"],
-          ["B4",null,"G4","E4","D4",null,"B3"],
-          ["A4",null,"F4",null,"A4",null,"C5"],
-          ["E5",null,"D5","C5","A4",null,"G4"],
-          ["A4",null,"B4",null,"D5",null,"B4"],
-          ["C5",null,"G4","E4",null,null,"C5"]
+          ["E4","G4","A4","C5","B4","A4","C5"],
+          ["D5","B4","G4","B4","A4","B4","D5"],
+          ["C5","B4","A4","E4","A4","B4","C5"],
+          ["A4","F4","A4","C5","B4","A4","G4"],
+          ["E4","G4","A4","C5","D5","C5","E5"],
+          ["D5","B4","G4","B4","D5","B4","G4"],
+          ["A4","C5","E5","D5","C5","B4","A4"],
+          ["F4","A4","C5","A4","G4","A4","C5"],
+          ["F5","E5","C5","A4","C5","D5","F5"],
+          ["G5","F5","D5","B4","D5","E5","G5"],
+          ["E5","D5","C5","G4","A4","B4","C5"],
+          ["A4","B4","C5","E5","D5","B4","A4"],
+          ["A4","C5","F5","E5","D5","C5","A4"],
+          ["B4","D5","G5","F5","E5","D5","B4"],
+          ["C5","E5","G5","E5","D5","B4","C5"],
+          ["E5","D5","C5","A4","G4","E4","C5"]
         ],
         events: { 4: "The crowd thickens — stay on her heartbeat…", 8: "Halfway there. The Kobe beef stall is close…", 12: "You can see the stall lanterns!" },
         resSub: "The crowd, the lanterns, the Kobe beef stall — and Kelsey, right on the seventh beat.",
@@ -1485,27 +1490,27 @@
           { who: "pintai", setting: "THE KOBE BEEF STALL · TOKYO", bg: "market", mood: "grin", text: "“Told you. Your heartbeat is very loud.”" },
           { who: "narrator", setting: "SEVEN BEATS LATER…", bg: "night", text: "Six more dates. One long distance. Next stop: Hong Kong — and a meal with a chef they both hate." }
         ] },
-      { n: 2, title: "The Chef We Hate", place: "Hong Kong", genre: "tango",
+      { n: 2, title: "The Chef We Hate", place: "Hong Kong", genre: "flamenco",
         story: "Back in Hong Kong, one tapas chef stands between them and the perfect meal. Over that meal, Kelsey shares her dream — to watch a Sunset Rollercoaster concert — and Pintai makes a promise: “We'll do that someday.”",
-        song: "♪ “Simmer Down, Chef” — fiery tango · 110 BPM", bpm: 110, bg: "tapas",
-        chords: ["Am","Am","F","E","Am","Am","F","E","Am","Dm","Am","E","F","G","Am","Am"],
+        song: "♪ “Simmer Down, Chef” — flamenco-tango, palmas & castanets · 138 BPM", bpm: 138, bg: "tapas",
+        chords: ["Am","E","Am","Dm","Am","E","F","E","Am","Dm","Am","E","F","G","Am","Am"],
         melody: [
-          ["E4",null,"A4",null,"C5",null,"B4"],
-          ["A4",null,"G4","A4",null,"E4","A4"],
-          ["F4",null,"A4",null,"C5",null,"A4"],
-          ["B4",null,"A4","G4","E4",null,"B4"],
-          ["E4",null,"A4",null,"C5",null,"D5"],
-          ["C5",null,"B4","A4",null,"G4","A4"],
-          ["F4",null,"A4",null,"D5",null,"C5"],
-          ["B4",null,null,"E4",null,null,"B4"],
-          ["A4",null,"C5",null,"E5",null,"D5"],
-          ["C5",null,"A4",null,"G4",null,"E4"],
-          ["D4",null,"F4",null,"A4",null,"C5"],
-          ["B4",null,"G4","E4",null,"D4","B3"],
-          ["A4",null,"C5",null,"B4",null,"A4"],
-          ["G4",null,"E4",null,"F4",null,"G4"],
-          ["A4",null,"B4",null,"C5",null,"D5"],
-          ["E5",null,"C5","A4",null,null,"A4"]
+          ["A4","C5","B4","A4","G#4","A4","B4"],
+          ["B4","G#4","E4","G#4","B4","A4","G#4"],
+          ["A4","E5","D5","C5","B4","A4","C5"],
+          ["D5","C5","A4","F4","A4","G#4","A4"],
+          ["C5","B4","A4","G#4","A4","B4","E5"],
+          ["D5","B4","G#4","B4","E5","D5","B4"],
+          ["C5","A4","F4","A4","C5","B4","A4"],
+          ["G#4","B4","E5","D5","B4","G#4","B4"],
+          ["A4","C5","E5","D5","C5","B4","A4"],
+          ["F5","E5","D5","A4","D5","C5","B4"],
+          ["E5","D5","C5","B4","A4","G#4","A4"],
+          ["B4","D5","E5","D5","B4","G#4","B4"],
+          ["F5","E5","C5","A4","C5","D5","F5"],
+          ["G5","F5","D5","B4","D5","C5","B4"],
+          ["C5","B4","A4","G#4","B4","C5","E5"],
+          ["E5","D5","C5","B4","G#4","B4","A4"]
         ],
         events: { 3: "The chef is shouting orders — keep your cool…", 7: "A pan crashes in the kitchen! Hold the beat…", 11: "He's glaring at your table. Smile. Keep counting…" },
         missTaunts: ["The chef smirks. Don't give him the satisfaction.", "Somewhere, the chef whispers: “amateurs.”", "Kelsey mouths: “ignore him. Eyes on me.”"],
@@ -1514,7 +1519,7 @@
           { who: "narrator", setting: "HONG KONG · THE TAPAS PLACE", bg: "tapas", text: "The food here is legendary. So is the chef — legendary for hating everyone, loudly, in two languages." },
           { who: "kelsey", setting: "HONG KONG · THE TAPAS PLACE", bg: "tapas", mood: "grin", text: "“He's already glared at three tables. I give us ten minutes before he starts on us.”" },
           { who: "pintai", setting: "HONG KONG · THE TAPAS PLACE", bg: "tapas", mood: "determined", text: "“Then we out-last him. Whatever he throws at us — noise, chaos, flying menus — we keep our beat.”" },
-          { who: "narrator", setting: "HONG KONG · THE TAPAS PLACE", bg: "tapas", text: "A tango starts up from the kitchen radio. The chef serves in furious little pairs — a shout, then the plate slams down a beat later. Ready… SLAM. That's the rhythm of this kitchen: the oneshot." }
+          { who: "narrator", setting: "HONG KONG · THE TAPAS PLACE", bg: "tapas", text: "A flamenco-tango starts up from the kitchen radio — palmas, castanets, somebody's pride on the line. The chef serves in furious little pairs — a shout, then the plate slams down a beat later. Ready… SLAM. That's the rhythm of this kitchen: the oneshot." }
         ],
         closing: [
           { who: "narrator", setting: "THE SAME TABLE · DESSERT", bg: "tapas", text: "The chef, defeated by two people who simply refused to be rattled, sends out dessert on the house. The meal is perfect." },
@@ -1524,25 +1529,25 @@
         ] },
       { n: 3, title: "Drum Date", place: "Mall Arcade · Taiwan", genre: "taiko", race: true,
         story: "The drum arcade game at the mall, the one they always battle on. Kelsey challenges; Pintai always wins. Loser buys bubble tea. It is very serious.",
-        song: "♪ “Mall Drums” — festival taiko swing · 130 BPM", bpm: 130, bg: "arcade",
+        song: "♪ “Mall Drums” — festival taiko, loud · 148 BPM", bpm: 148, bg: "arcade",
         chords: ["C","G","Am","F","C","G","Am","F","C","G","Am","F","C","G","F","C"],
         melody: [
-          ["C5",null,"C5",null,"D5",null,"E5"],
-          ["G5",null,"E5","D5",null,"C5","G4"],
-          ["A4",null,"C5",null,"E5",null,"D5"],
-          ["C5",null,null,"G4",null,"A4","C5"],
-          ["E5",null,"E5",null,"G5",null,"A5"],
-          ["G5",null,"E5",null,"D5",null,"C5"],
-          ["D5",null,"F5",null,"E5",null,"D5"],
-          ["C5",null,"G4",null,"A4",null,"B4"],
-          ["C5",null,"D5",null,"E5",null,"G5"],
-          ["A5",null,"G5","E5",null,"D5","C5"],
-          ["E5",null,"C5",null,"D5",null,"E5"],
-          ["G4",null,"A4",null,"B4",null,"D5"],
-          ["C5",null,"E5",null,"A5",null,"G5"],
-          ["E5",null,"D5",null,"C5",null,"D5"],
-          ["E5",null,"G5",null,"E5",null,"D5"],
-          ["C5",null,"E5","G4",null,null,"C5"]
+          ["C5","E5","G5","E5","D5","E5","G5"],
+          ["A5","G5","E5","G5","A5","G5","D5"],
+          ["E5","A5","G5","E5","D5","E5","A5"],
+          ["G5","E5","D5","C5","D5","E5","C5"],
+          ["E5","G5","A5","G5","E5","D5","E5"],
+          ["D5","E5","G5","A5","G5","E5","D5"],
+          ["A4","C5","E5","A5","G5","E5","A5"],
+          ["A5","G5","E5","D5","C5","D5","E5"],
+          ["C5","D5","E5","G5","A5","G5","E5"],
+          ["G5","A5","G5","E5","D5","B4","D5"],
+          ["E5","D5","C5","A4","C5","D5","E5"],
+          ["F5","E5","D5","C5","A4","C5","D5"],
+          ["E5","G5","A5","G5","E5","G5","A5"],
+          ["A5","G5","E5","D5","E5","G5","B4"],
+          ["C5","E5","A5","G5","E5","D5","C5"],
+          ["E5","D5","C5","D5","E5","G4","C5"]
         ],
         events: { 4: "Kelsey's drumsticks are a blur — she's keeping pace…", 8: "Halfway. The crowd around the machine is watching…", 12: "Final stretch — she wants that bubble tea revenge…" },
         missTaunts: ["I thought you were in a band!", "Kelsey: “Ooh. The drummer fumbles.”", "Kelsey: “That miss? Iconic. Tragic, but iconic.”", "Kelsey: “Bubble tea's on you at this rate…”"],
@@ -1565,23 +1570,23 @@
         ] },
       { n: 4, title: "Game Night In", place: "At Home · Indoors", genre: "lofi",
         story: "Couch, snacks, one huge co-op game Kelsey has wanted to play together forever. The last night of the trip.",
-        song: "♪ “Couch Co-op” — lo-fi chillhop · 95 BPM", bpm: 95, bg: "home",
-        chords: ["C","Am","F","G","C","Am","F","G","C","Am","F","G","Am","C"],
+        song: "♪ “Couch Co-op” — lo-fi Rhodes groove · 106 BPM", bpm: 106, bg: "home",
+        chords: ["Cmaj7","Am7","Fmaj7","G9","Cmaj7","Am7","Fmaj7","G9","Cmaj7","Am7","Fmaj7","G9","Am7","Cmaj7"],
         melody: [
-          ["E4",null,null,"G4",null,"A4","G4"],
-          ["G4",null,"E4",null,"D4",null,"E4"],
-          ["F4",null,null,"A4",null,"G4","A4"],
-          ["E4",null,"D4",null,"C4",null,"E4"],
-          ["D4",null,null,"G4",null,"B4","D5"],
-          ["A4",null,"G4",null,"E4",null,"G4"],
-          ["A4",null,null,"C5",null,"B4","A4"],
-          ["G4",null,"A4",null,"G4",null,"E4"],
-          ["F4",null,null,"A4",null,"C5","A4"],
-          ["B4",null,"G4",null,"A4",null,"B4"],
-          ["C5",null,null,"A4",null,"G4","A4"],
-          ["E4",null,"D4",null,"E4",null,"G4"],
-          ["A4",null,null,"G4",null,"E4","G4"],
-          ["C5",null,"G4","E4",null,null,"C5"]
+          ["E4","G4","A4","B4","A4","G4","E4"],
+          ["C5","B4","A4","G4","E4","G4","A4"],
+          ["A4","C5","E5","D5","C5","A4","G4"],
+          ["D5","B4","A4","G4","A4","B4","D5"],
+          ["E5","D5","B4","G4","A4","B4","E5"],
+          ["C5","A4","G4","E4","G4","A4","C5"],
+          ["F4","A4","C5","E5","D5","C5","A4"],
+          ["D5","C5","B4","A4","G4","A4","B4"],
+          ["G4","B4","E5","D5","B4","A4","G4"],
+          ["A4","G4","E4","G4","A4","C5","B4"],
+          ["C5","E5","F5","E5","D5","C5","A4"],
+          ["B4","D5","F5","E5","D5","B4","A4"],
+          ["A4","C5","B4","A4","G4","E4","A4"],
+          ["B4","A4","G4","E4","D4","E4","C5"]
         ],
         events: { 4: "Kelsey's character just drove into a lake. Again…", 8: "Snacks are gone. The mission is not…", 11: "Nearly at the final checkpoint…" },
         resSub: "One couch, two controllers, and a night neither of them wanted to end.",
@@ -1597,23 +1602,23 @@
           { who: "pintai", setting: "AT HOME · VERY LATE", bg: "night", mood: "sad", text: "“I know. …We'll find our way back to the same room. Somehow. Keep the beat until then?”" },
           { who: "kelsey", setting: "AT HOME · VERY LATE", bg: "night", mood: "smile", text: "“Always. Even when it's miserable. Especially then.”" }
         ] },
-      { n: 5, title: "Sneaking Off Work", place: "Taipei ⇄ Hong Kong", genre: "ambient",
+      { n: 5, title: "Sneaking Off Work", place: "Taipei ⇄ Hong Kong", genre: "stealth",
         story: "The trip is over and work is miserable without each other — so they sneak out, one careful beat at a time.",
-        song: "♪ “Out the Fire Exit” — sparse piano & strings · 70 BPM", bpm: 70, bg: "office",
-        chords: ["Am","Am","Dm","E","Am","Am","Dm","E","Am","F","Dm","E"],
+        song: "♪ “Out the Fire Exit” — stealth ticking & muted bass · 116 BPM", bpm: 116, bg: "office",
+        chords: ["Dm","Bb","Gm","A","Dm","Bb","Gm","A","Dm","Bb","A","Dm"],
         melody: [
-          [null,null,"C5",null,null,"B4","A4"],
-          ["A4",null,null,null,"E4",null,"G4"],
-          [null,null,"D5",null,null,"C5","B4"],
-          ["B4",null,null,"G4",null,null,"E4"],
-          [null,"A4",null,"C5",null,null,"B4"],
-          ["B4",null,null,"A4",null,"G4","A4"],
-          ["F4",null,null,"A4",null,null,"D5"],
-          ["C5",null,"B4",null,null,null,"B4"],
-          [null,null,"E5",null,null,"D5","C5"],
-          ["C5",null,null,"A4",null,null,"G4"],
-          [null,"D5",null,null,"C5",null,"B4"],
-          ["A4",null,"G4",null,"E4",null,"E4"]
+          ["A4","D5",null,"C5",null,"Bb4","A4"],
+          ["D5","F5",null,"Eb5",null,"D5","C5"],
+          ["D5","G5",null,"F5",null,"Eb5","D5"],
+          ["E5","C#5",null,"B4",null,"C#5","E5"],
+          ["F5","E5",null,"D5",null,"C#5","D5"],
+          ["D5","C5",null,"Bb4",null,"A4","Bb4"],
+          ["Bb4","D5",null,"G5",null,"F5","Eb5"],
+          ["E5","C#5",null,"A4",null,"B4","C#5"],
+          ["A5","G5",null,"F5",null,"E5","D5"],
+          ["F5","Eb5",null,"D5",null,"C5","Bb4"],
+          ["D5","Eb5",null,"F5",null,"G5","A5"],
+          ["F5","E5",null,"D5",null,"C#5","D5"]
         ],
         events: { 3: "The boss is doing rounds — stay quiet, stay still…", 6: "Taipei side: Pintai is past the meeting room…", 9: "Hong Kong side: Kelsey is at the stairwell door…" },
         missTaunts: ["A stapler drops somewhere. Nobody saw. Keep going.", "The boss glances up… then back down. Close one.", "Kelsey's text: “subtle. very subtle. GO.”"],
@@ -1622,7 +1627,7 @@
           { who: "narrator", setting: "FRIDAY · TWO OFFICES", bg: "office", text: "Friday. Two offices, two bosses, one plan. The offices are quiet in a dangerous way — the kind of quiet where every sound carries." },
           { who: "pintai", setting: "FRIDAY · TWO OFFICES", bg: "office", mood: "determined", text: "“We move on the soft beats. Half this office runs on silence — whole beats where nobody makes a sound. We count through those too.”" },
           { who: "kelsey", setting: "FRIDAY · TWO OFFICES", bg: "office", mood: "determined", text: "“Copy. When the music drops a beat, I count in my head. I've been counting your heartbeat for weeks. It's basically my job now.”" },
-          { who: "narrator", setting: "FRIDAY · TWO OFFICES", bg: "office", text: "This song tiptoes: sparse piano, long silences, beats 3 and 5 missing entirely. Trust the count of seven — especially when you can't hear it." }
+          { who: "narrator", setting: "FRIDAY · TWO OFFICES", bg: "office", text: "This song tiptoes at speed: a ticking clock, muted bass under your feet, tremolo strings — and beats 3 and 5 missing entirely. Trust the count of seven — especially when you can't hear it." }
         ],
         closing: [
           { who: "narrator", setting: "TWO FIRE EXITS · SAME MOMENT", bg: "station", text: "Taipei: a stairwell door clicks shut. Hong Kong: another one does. Two bosses, none the wiser." },
@@ -1631,25 +1636,25 @@
         ] },
       { n: 6, title: "Race to Meet", place: "Somewhere In Between", genre: "dnb",
         story: "Two cities, two mad dashes, one meeting place. Whoever's heart beats faster gets there first.",
-        song: "♪ “Platform Sprint” — drum & bass · 140 → 154 BPM", bpm: 140, bpmLabel: "140 → 154 BPM", bg: "station",
-        chords: ["C","G","Am","F","C","G","Am","F","C","G","Am","F","C","G","F","C"],
+        song: "♪ “Platform Sprint” — drum & bass · 154 → 170 BPM", bpm: 154, bpmLabel: "154 → 170 BPM", bg: "station",
+        chords: ["F#m","D","A","E","F#m","D","A","E","F#m","D","A","E","F#m","D","A","F#m"],
         melody: [
-          ["C5","C5","D5","E5",null,"G5","E5"],
-          ["A5",null,"G5","E5","D5",null,"C5"],
-          ["D5","D5","E5","F5",null,"A5","F5"],
-          ["G5",null,"E5","D5","B4",null,"D5"],
-          ["C5","C5","D5","E5",null,"G5","E5"],
-          ["A5","A5","G5","E5","D5","E5","C5"],
-          ["F5",null,"A5",null,"G5",null,"E5"],
-          ["D5",null,"B4","D5",null,"G4","B4"],
-          ["C5",null,"E5",null,"G5",null,"A5"],
-          ["G5",null,"E5",null,"D5",null,"B4"],
-          ["A4",null,"C5",null,"E5",null,"A5"],
-          ["G5",null,"F5","E5","D5",null,"B4"],
-          ["C5",null,"D5",null,"E5",null,"G5"],
-          ["A5",null,"G5",null,"E5",null,"D5"],
-          ["E5",null,"D5",null,"B4",null,"D5"],
-          ["C5",null,"G4","E4",null,null,"C5"]
+          ["F#5","F#5","E5","C#5","D5","E5","F#5"],
+          ["A5","F#5","D5","F#5","E5","D5","C#5"],
+          ["E5","A5","G#5","E5","F#5","E5","C#5"],
+          ["B4","E5","G#5","B5","A5","G#5","E5"],
+          ["F#5","A5","B5","A5","F#5","E5","F#5"],
+          ["D5","F#5","A5","F#5","E5","D5","A4"],
+          ["C#5","E5","A5","G#5","F#5","E5","A5"],
+          ["G#5","B5","A5","G#5","E5","F#5","G#5"],
+          ["A5","F#5","E5","C#5","E5","F#5","A5"],
+          ["D5","F#5","A5","B5","A5","F#5","D5"],
+          ["E5","C#5","A4","C#5","E5","G#5","A5"],
+          ["B5","A5","G#5","E5","F#5","G#5","B4"],
+          ["F#5","E5","D5","C#5","D5","E5","F#5"],
+          ["A5","B5","A5","F#5","E5","D5","C#5"],
+          ["E5","F#5","G#5","A5","B5","A5","G#5"],
+          ["A5","G#5","F#5","E5","D5","E5","F#5"]
         ],
         events: { 4: "Her train just pulled in — she's running too… and the beat is speeding up…", 8: "Halfway. Somewhere between two cities… faster now…", 12: "The meeting place is in sight. Final sprint — full speed!" },
         missTaunts: ["You trip on nothing. She gains a step — recover!", "Kelsey's text: “was that a stumble I heard?”", "Heart pounding. Don't lose the count now."],
@@ -1657,8 +1662,8 @@
         opening: [
           { who: "narrator", setting: "SOMEWHERE IN BETWEEN", bg: "station", text: "Two cities let go of them at the same moment. Two stations, two sprints, one meeting place in between." },
           { who: "kelsey", setting: "RUNNING · HONG KONG SIDE", bg: "station", mood: "determined", text: "“I'm faster than you and we both know it. See you there — if you ever arrive.”" },
-          { who: "pintai", setting: "RUNNING · TAIPEI SIDE", bg: "station", mood: "determined", text: "“Big talk. My heartbeat does 140 now. Watch.”" },
-          { who: "narrator", setting: "SOMEWHERE IN BETWEEN", bg: "station", text: "A warning: this song does not stay at 140. The closer you get, the faster it runs — 154 by the finish line. Some notes you'll hold like a handrail; some beats arrive frozen, and you slide straight past them. Your counting has to keep up with your feet." }
+          { who: "pintai", setting: "RUNNING · TAIPEI SIDE", bg: "station", mood: "determined", text: "“Big talk. My heartbeat does 154 now. Watch.”" },
+          { who: "narrator", setting: "SOMEWHERE IN BETWEEN", bg: "station", text: "A warning: this song does not stay at 154. The closer you get, the faster it runs — 170 by the finish line. Some notes you'll hold like a handrail; some beats arrive frozen, and you slide straight past them. Your counting has to keep up with your feet." }
         ],
         closing: [
           { who: "narrator", setting: "THE MEETING PLACE", bg: "station", text: "They arrive within a heartbeat of each other. The argument about who won lasts exactly one second — then nobody cares." },
@@ -1666,31 +1671,31 @@
           { who: "pintai", setting: "THE MEETING PLACE", bg: "station", mood: "grin", text: "“Hi. And hey — remember Hong Kong? The meal? I haven't forgotten what I promised you.”" },
           { who: "narrator", setting: "SEVEN BEATS LATER…", bg: "night", text: "One date left. The biggest one. Taipei, a stage, and a promise about to be kept." }
         ] },
-      { n: 7, title: "Reunion Concert", place: "Taipei", genre: "medley",
+      { n: 7, title: "Reunion Concert", place: "Taipei", genre: "anthem",
         story: "The promise from that meal in Hong Kong, kept: a Sunset Rollercoaster concert in Taipei, together at last. The game ends here — happy.",
-        song: "♪ “Someday, Live” — full-band medley of all six songs · 120 BPM", bpm: 120, bg: "concert", keyUpFrom: 14,
-        chords: ["C","C","F","C","G","C","Am","F","C","G","Am","Em","F","G","C","Am","F","C"],
+        song: "♪ “Someday, Live” — indie-rock anthem medley · 134 BPM", bpm: 134, bg: "concert", keyUpFrom: 16,
+        chords: ["C","G","Am","F","C","G","Am","F","F","G","C","Am","F","G","C","C","C","C"],
         melody: [
-          ["E4",null,"G4",null,"A4",null,"C5"],
-          ["A4",null,"G4","E4",null,"D4","E4"],
-          ["F4",null,"A4",null,"C5",null,"A4"],
-          ["G4",null,"E4","D4","C4",null,"E4"],
-          ["D4",null,"G4",null,"B4",null,"D5"],
-          ["C5",null,"A4","G4","E4",null,"G4"],
-          ["A4",null,"C5",null,"E5",null,"C5"],
-          ["A4",null,"F4","A4",null,"G4","A4"],
-          ["G4",null,"E4",null,"G4",null,"A4"],
-          ["B4",null,"D5",null,"G4",null,"B4"],
-          ["C5",null,"A4","E4",null,"G4","A4"],
-          ["B4",null,"G4","E4","D4",null,"B3"],
-          ["A4",null,"F4",null,"A4",null,"C5"],
-          ["E5",null,"D5","C5","A4",null,"G4"],
-          ["A4",null,"B4",null,"D5",null,"B4"],
-          ["C5",null,"G4","E4",null,null,"G4"],
-          ["A4",null,"C5",null,"E5",null,"G5"],
-          ["C5",null,"G4","E4",null,null,"C5"]
+          ["E4","G4","A4","C5","B4","A4","C5"],
+          ["D5","B4","G4","B4","A4","B4","D5"],
+          ["C5","B4","A4","E4","A4","B4","C5"],
+          ["A4","F4","A4","C5","B4","A4","G4"],
+          ["E4","G4","A4","C5","D5","C5","E5"],
+          ["D5","B4","G4","B4","D5","B4","G4"],
+          ["A4","C5","E5","D5","C5","B4","A4"],
+          ["F4","A4","C5","A4","G4","A4","C5"],
+          ["F5","E5","C5","A4","C5","D5","F5"],
+          ["G5","F5","D5","B4","D5","E5","G5"],
+          ["E5","D5","C5","G4","A4","B4","C5"],
+          ["A4","B4","C5","E5","D5","B4","A4"],
+          ["A4","C5","F5","E5","D5","C5","A4"],
+          ["B4","D5","G5","F5","E5","D5","B4"],
+          ["C5","E5","G5","E5","D5","B4","C5"],
+          ["E5","D5","C5","A4","G4","E4","C5"],
+          ["E5","G5","A5","G5","E5","D5","G5"],
+          ["E5","D5","C5","D5","E5","G4","C5"]
         ],
-        events: { 3: "The band slips into a tango — the chef's song, of all things…", 6: "Taiko drums?! The crowd is losing it…", 9: "It softens — the couch, the snacks, that last night…", 12: "Near silence. Two offices. Two fire exits…", 14: "The sprint! Full speed — nearly there…", 16: "THE FINALE — everything at once. End it together: 5, then 7!" },
+        events: { 3: "The band slips into a tango — the chef's song, of all things…", 6: "Taiko drums?! The crowd is losing it…", 9: "It softens — the couch, the snacks, that last night…", 12: "Ticking. Muted bass. Two offices. Two fire exits…", 14: "The sprint! Full speed — nearly there…", 16: "THE FINALE — everything at once. End it together: 5, then 7!" },
         resSub: "A promise made over a meal in Hong Kong, kept under the lights in Taipei. Someday is today.",
         opening: [
           { who: "narrator", setting: "TAIPEI · CONCERT NIGHT", bg: "concert", text: "She came to Taipei for this. The venue is glowing, the crowd is buzzing, and two seats near the front have their names on them." },
@@ -1712,7 +1717,7 @@
        over the lovers' motif, no re-teaching (the Rhythm Heaven trick). */
     var REMIX_LEVEL = { n: 8, title: "Remix — The Whole Story", place: "Encore", genre: "remix",
       story: "Every date, every genre, every way of counting — cut together over one song.",
-      song: "♪ “Seven Beats (Remix)” — the whole story in one track · 126 BPM", bpm: 126, bg: "concert",
+      song: "♪ “Seven Beats (Remix)” — the whole story in one track · 138 BPM", bpm: 138, bg: "concert",
       chords: LEVELS[0].chords.slice(0, 14), melody: LEVELS[0].melody.slice(0, 14),
       events: { 2: "The tango cuts in…", 4: "Swing it…", 6: "Two rows…", 8: "Silence…", 10: "Full speed…", 12: "Together, to the end…" },
       resSub: "The whole story in one track — every beat of it, back to back.",
@@ -1731,7 +1736,7 @@
       3: { theme: "arcade", dark: true, desc: "Swing: the off-beats land late and the pulse leans — some hits hide on the swung 6." },
       4: { theme: "home", dark: false, desc: "Polyrhythm: his row in 7, her row cycling in 5 against it. One button plays both." },
       5: { theme: "office", dark: false, desc: "Silent beats: 3 and 5 are muted (red ✕) — keep the count in your head." },
-      6: { theme: "station", dark: false, desc: "Holds and frozen beats while the tempo ramps 140 → 154 BPM. One fake glitch, late." },
+      6: { theme: "station", dark: false, desc: "Holds and frozen beats while the tempo ramps 154 → 170 BPM. One fake glitch, late." },
       7: { theme: "concert", dark: true, desc: "Every mechanic in sequence over the reprised motif, a key change for the last chorus — and the two rows merge into one." },
       8: { theme: "concert", dark: true, desc: "The Remix: all six patterns cut together over one song, Rhythm Heaven-style." }
     };
@@ -1750,16 +1755,16 @@
     };
     /* Level 7 + Remix section maps: [lastGroup, genre, mech] */
     var L7_SECTIONS = [
-      { to: 2, genre: "musicbox", mech: "classic" }, { to: 5, genre: "tango", mech: "oneshot" },
+      { to: 2, genre: "folkpop", mech: "classic" }, { to: 5, genre: "flamenco", mech: "oneshot" },
       { to: 8, genre: "taiko", mech: "swing" }, { to: 11, genre: "lofi", mech: "poly" },
-      { to: 13, genre: "ambient", mech: "silent" }, { to: 15, genre: "dnb", mech: "holdfreeze" },
-      { to: 17, genre: "rock", mech: "merge" }
+      { to: 13, genre: "stealth", mech: "silent" }, { to: 15, genre: "dnb", mech: "holdfreeze" },
+      { to: 17, genre: "anthem", mech: "merge" }
     ];
     var REMIX_SECTIONS = [
-      { to: 1, genre: "musicbox", mech: "classic" }, { to: 3, genre: "tango", mech: "oneshot" },
+      { to: 1, genre: "folkpop", mech: "classic" }, { to: 3, genre: "flamenco", mech: "oneshot" },
       { to: 5, genre: "taiko", mech: "swing" }, { to: 7, genre: "lofi", mech: "poly" },
-      { to: 9, genre: "ambient", mech: "silent" }, { to: 11, genre: "dnb", mech: "holdfreeze" },
-      { to: 13, genre: "rock", mech: "merge" }
+      { to: 9, genre: "stealth", mech: "silent" }, { to: 11, genre: "dnb", mech: "holdfreeze" },
+      { to: 13, genre: "anthem", mech: "merge" }
     ];
     REMIX_LEVEL.sections = REMIX_SECTIONS; /* assigned here: the config block sits after the level data */
     /* ================= the skill curriculum =================
@@ -1773,7 +1778,7 @@
       2: { name: "The Oneshot — Ready, Go", demo: "oneshot",
            why: "The chef serves in pairs: a shout, then the plate slams down one beat later. That's the oneshot — a two-beat pattern. You hear a cue call (“ready…”), and you press on the 2nd beat. Short fuse, no time to count to seven — the pair is its own little heartbeat.",
            points: ["In oneshot groups there are two pairs: cue on 1, PRESS on 2 — cue on 4, PRESS on 5.", "The cue is a call you can hear with your eyes shut, and the target dots slide in sideways — oneshots move differently from classic beats.", "Other groups stay classic sevens. The pad and the “NEXT” preview always tell you which is coming."],
-           practice: ["Practice — plain sevens first. Feel the tango underneath.", "Still sevens. The chef is watching…", "Now a pair: hear the call, press on the 2nd beat. Twice in this group. Then it counts."] },
+           practice: ["Practice — plain sevens first. Feel the palmas and castanets underneath.", "Still sevens. The chef is watching…", "Now a pair: hear the call, press on the 2nd beat. Twice in this group. Then it counts."] },
       3: { name: "Swing — the Late Beat", demo: "swing",
            why: "Festival drums don't march, they swagger. In swing, the off-beats (2, 4, 6) land late — the pulse leans sideways instead of popping straight up. Your 7 stays honest, but some groups hide an extra hit on the swung 6, a heartbeat before it.",
            points: ["Feel the lean: beats 2, 4 and 6 arrive a fraction late, and their dots tilt.", "Gold-ringed groups add a hit on the swung 6 — late, then 7 right after.", "It's still a race against Kelsey. She swings naturally. Annoyingly."],
@@ -1781,22 +1786,22 @@
       4: { name: "Polyrhythm — Two Rows", demo: "poly",
            why: "Two people, two heartbeats, one room. Your row counts in 7 like always — but Kelsey's row (gold, below yours) cycles in 5s against it, so her beats land in a different place every group. One button plays both rows. Colour tells you whose beat it is; the count tells you when.",
            points: ["Gold row = Kelsey's beats. Tap them too — same button, same you.", "Her pattern repeats every 5 beats, yours every 7: they only line up every 35 beats. That's the whole song's tension.", "Read ahead: the NEXT preview shows both rows' next hits before they arrive."],
-           practice: ["Practice — your row only: tap on 7.", "Again, gently. Feel how slow this one breathes.", "Now her row joins in, cycling in 5s. Tap hers too. Next groups count."] },
+           practice: ["Practice — your row only: tap on 7.", "Again. Feel the Rhodes and the dusty drums breathing together.", "Now her row joins in, cycling in 5s. Tap hers too. Next groups count."] },
       5: { name: "Silent Beats — Count in Your Head", demo: "silent",
-           why: "Stealth is subtraction. In this song, beats 3 and 5 simply don't sound — the piano skips them, the heartbeat skips them, the dots show red ✕s. Nothing is wrong with your speakers: the silence is the instrument. Your job is to keep counting through the holes and land on 7 anyway.",
-           points: ["Beats 3 and 5 are muted in every group — watch for the red ✕, hear the gap, count through it.", "The hit is still on 7. The groups where you hear least are where your inner count matters most.", "It's the shortest song in the story, and the saddest. Play it gently."],
+           why: "Stealth is subtraction. In this song, beats 3 and 5 simply don't sound — the ticking skips them, the bass skips them, the heartbeat skips them, the dots show red ✕s. Nothing is wrong with your speakers: the silence is the instrument. Your job is to keep counting through the holes and land on 7 anyway.",
+           points: ["Beats 3 and 5 are muted in every group — watch for the red ✕, hear the gap, count through it.", "The hit is still on 7. The groups where you hear least are where your inner count matters most.", "The ticking and the muted bass keep driving — the holes are where your nerve is tested."],
            practice: ["Practice — a quiet seven, holes and all. Count the silences too.", "Again. Three is missing. Five is missing. Seven is not.", "Last practice. Trust your head over your ears now — the next groups count."] },
       6: { name: "Holds, Freezes & the Ramp", demo: "holdfreeze",
-           why: "Running changes everything. Some notes are holds — press on 7 and keep holding while the note swells. Some beats arrive frozen in ice: they look like hits but they're delayed past the group — slide past them, tap nothing. And the whole song accelerates, 140 to 154 BPM, like a platform rushing closer.",
+           why: "Running changes everything. Some notes are holds — press on 7 and keep holding while the note swells. Some beats arrive frozen in ice: they look like hits but they're delayed past the group — slide past them, tap nothing. And the whole song accelerates, 154 to 170 BPM, like a platform rushing closer.",
            points: ["Double-ringed 7 = HOLD: press on the beat, hold for two beats, release clean.", "Iced dots = frozen beats: no hit is coming in that group. Tapping gets you caught.", "The RAMP is real: every group is a little faster. And late in the song, expect one glitch — the screen will lie to you once. The beat won't."],
            practice: ["Practice — sevens at starting speed. Easy jog.", "Again. Notice the song leaning forward…", "This group ends on a hold: press 7 and keep holding. Then the race counts."] },
       7: { name: "Everything, Live", demo: "mix",
-           why: "The finale is the whole story in one song: the Level 1 motif, reprised as a full-band duet — music box, tango oneshots, taiko swing, the two-row polyrhythm, the silences, the sprint — and a key change lifting the last chorus. This one has stakes: a shared heart meter. Hits fill it, misses drain it, and if it empties the song stops — but you retry from the last section, not the start.",
+           why: "The finale is the whole story in one song: the Level 1 melody, reprised by a full band — folk-pop strum, flamenco oneshots, taiko swing, the lo-fi two-row polyrhythm, the stealth silences, the drum & bass sprint — then an indie-rock anthem with a key change lifting the merge. This one has stakes: a shared heart meter. Hits fill it, misses drain it, and if it empties the song stops — but you retry from the last section, not the start.",
            points: ["Each section is signposted by its genre and the NEXT preview — nothing ambushes you.", "Watch the ♥ HEART meter, not a score. Keep it alive together.", "The last two groups: the two rows merge into one shared pattern. Hit 5, then 7 — together, the way it should end."],
            practice: ["Practice — one plain seven, where it all started.", "Again. The crowd is listening now.", "Last practice. Then: the concert, the medley, and the promise. Make it count."] },
       8: { name: "The Remix", demo: "mix",
            why: "No new skill — that's the point. Every pattern from all seven dates, cut together over one song with no re-teaching, the way Rhythm Heaven's remixes work. If you can read the NEXT preview, you can play this.",
-           points: ["Sections change every two groups: classic, oneshot, swing, two rows, silence, holds & freezes, merge.", "The genre IS the warning: hear the tango, expect oneshots.", "Finish it for the full set of bragging rights."],
+           points: ["Sections change every two groups: classic, oneshot, swing, two rows, silence, holds & freezes, merge.", "The genre IS the warning: hear the castanets, expect oneshots.", "Finish it for the full set of bragging rights."],
            practice: ["Practice — one plain seven, where it all started.", "Again — the remix wastes no time.", "Last practice. Then the whole story, back to back."] }
     };
     /* lesson demo patterns: steps of { lit:[dotIdx], hit:[dotIdx], label } */
@@ -2147,8 +2152,8 @@
     var SEMIS = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
     var KEYMUL = 1; /* set per group by the scheduler (Level 7's key change) */
     function noteFreq(name) {
-      var m = /^([A-G])(\d)$/.exec(name);
-      var midi = 12 * (parseInt(m[2], 10) + 1) + SEMIS[m[1]];
+      var m = /^([A-G])([#b]?)(\d)$/.exec(name);
+      var midi = 12 * (parseInt(m[3], 10) + 1) + SEMIS[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
       return 440 * Math.pow(2, (midi - 69) / 12) * KEYMUL;
     }
     /* the oneshot cue call: a two-part “ready…” chirp, pitched like a
@@ -2171,7 +2176,7 @@
       var f0 = 110;
       if (game && game.lv) {
         var grp = Math.min(game.lv.chords.length - 1, Math.max(0, Math.floor(beatPosAt(t)) / GROUP_BEATS | 0));
-        f0 = rootOf(game.lv.chords[grp]) / 2;
+        f0 = rootOf(game.lv.chords[grp]);
       }
       var o = AC.createOscillator(), g = AC.createGain();
       o.type = "sine";
@@ -2366,8 +2371,21 @@
       return who === "p" ? pintaiSVG(o) : kelseySVG(o);
     }
 
-    /* ================= audio ================= */
+    /* ================= audio =================
+       Fix #3: the music is the game, so the songs were rebuilt, not
+       relabelled. Seven tracks, seven bands: folk-pop strum and
+       handclaps (124), flamenco-tango palmas and castanets (138),
+       festival taiko (148), lo-fi Rhodes groove (106), stealth
+       ticking and muted bass (116), drum & bass (154→170), and a
+       full-band indie anthem (134) reprising the Level 1 melody.
+       The scheduler now runs 16th-note subdivisions, every track
+       has a verse/chorus/breakdown/final arc with fills, and the
+       mix runs through a compressor with reverb and echo sends so
+       the band sits around the two heartbeats instead of under
+       them. All of it is still synthesised live — nothing borrowed. */
     var AC = null, masterGain = null, soundOn = true;
+    var verbIn = null, delayIn = null, delayNode = null;
+    var noiseBuf = null, noiseBufCtx = null, ksCache = {}, ksCtx = null;
     function ensureAudio() {
       if (!AC) {
         var Ctor = window.AudioContext || window.webkitAudioContext;
@@ -2375,7 +2393,30 @@
         AC = new Ctor();
         masterGain = AC.createGain();
         masterGain.gain.value = soundOn ? 0.9 : 0;
-        masterGain.connect(AC.destination);
+        /* glue: one compressor for band, hearts and sfx alike */
+        var comp = AC.createDynamicsCompressor();
+        comp.threshold.value = -15; comp.knee.value = 18;
+        comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.18;
+        masterGain.connect(comp); comp.connect(AC.destination);
+        /* generated hall reverb */
+        verbIn = AC.createConvolver();
+        var sr = AC.sampleRate, len = Math.floor(sr * 1.7);
+        var imp = AC.createBuffer(2, len, sr);
+        for (var ch = 0; ch < 2; ch++) {
+          var d = imp.getChannelData(ch);
+          for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+        }
+        verbIn.buffer = imp;
+        var verbOut = AC.createGain(); verbOut.gain.value = 0.55;
+        verbIn.connect(verbOut); verbOut.connect(masterGain);
+        /* dotted-eighth echo, retimed per beat by the scheduler */
+        delayIn = AC.createGain();
+        delayNode = AC.createDelay(1.2); delayNode.delayTime.value = 0.34;
+        var fb = AC.createGain(); fb.gain.value = 0.34;
+        var df = AC.createBiquadFilter(); df.type = "lowpass"; df.frequency.value = 2600;
+        var dOut = AC.createGain(); dOut.gain.value = 0.5;
+        delayIn.connect(delayNode); delayNode.connect(df); df.connect(fb); fb.connect(delayNode);
+        df.connect(dOut); dOut.connect(masterGain);
       }
       if (AC.state === "suspended") AC.resume();
       return true;
@@ -2384,6 +2425,64 @@
       soundOn = on;
       if (masterGain && AC) masterGain.gain.setTargetAtTime(on ? 0.9 : 0, AC.currentTime, 0.02);
       renderSoundButtons();
+    }
+    /* one envelope + dry/wet routing for every voice */
+    function envGain(t, vol, attack, dur, wet, echo) {
+      var g = AC.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t + Math.max(0.002, attack));
+      g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(dur, attack + 0.02));
+      g.connect(masterGain);
+      if (wet && verbIn) { var w = AC.createGain(); w.gain.value = wet; g.connect(w); w.connect(verbIn); }
+      if (echo && delayIn) { var e = AC.createGain(); e.gain.value = echo; g.connect(e); e.connect(delayIn); }
+      return g;
+    }
+    function oscVoice(type, freq, t, dur, vol, o) {
+      o = o || {};
+      var osc = AC.createOscillator(), g = envGain(t, vol, o.attack == null ? 0.006 : o.attack, dur, o.wet, o.echo);
+      osc.type = type; osc.frequency.setValueAtTime(freq, t);
+      if (o.glide) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.glide), t + (o.glideDur || dur * 0.7));
+      if (o.detune) osc.detune.value = o.detune;
+      var head = osc;
+      if (o.cutoff) {
+        var f = AC.createBiquadFilter();
+        f.type = o.filterType || "lowpass"; f.Q.value = o.q || 0.9;
+        f.frequency.setValueAtTime(o.cutoff, t);
+        if (o.cutoffEnd) f.frequency.exponentialRampToValueAtTime(Math.max(60, o.cutoffEnd), t + dur * 0.8);
+        osc.connect(f); head = f;
+      }
+      head.connect(g);
+      osc.start(t); osc.stop(t + dur + 0.08);
+      if (o.vib) {
+        var lfo = AC.createOscillator(), lg = AC.createGain(), vg = AC.createGain();
+        lfo.frequency.value = o.vibRate || 5.6; lg.gain.value = freq * (o.vibDepth || 0.007);
+        vg.gain.setValueAtTime(0, t);
+        vg.gain.linearRampToValueAtTime(1, t + Math.min(0.22, dur * 0.6));
+        lfo.connect(lg); lg.connect(vg); vg.connect(osc.frequency);
+        lfo.start(t); lfo.stop(t + dur + 0.08);
+      }
+      return osc;
+    }
+    function getNoiseBuf() {
+      if (!noiseBuf || noiseBufCtx !== AC) {
+        var len = AC.sampleRate;
+        noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
+        var d = noiseBuf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        noiseBufCtx = AC;
+      }
+      return noiseBuf;
+    }
+    function noiseVoice(t, dur, filterType, freq, vol, o) {
+      o = o || {};
+      var src = AC.createBufferSource(); src.buffer = getNoiseBuf(); src.loop = true;
+      var f = AC.createBiquadFilter();
+      f.type = filterType; f.frequency.setValueAtTime(freq, t);
+      if (o.freqEnd) f.frequency.exponentialRampToValueAtTime(Math.max(40, o.freqEnd), t + dur);
+      f.Q.value = o.q || 0.8;
+      var g = envGain(t, vol, o.attack == null ? 0.003 : o.attack, dur, o.wet, o.echo);
+      src.connect(f); f.connect(g);
+      src.start(t, Math.random() * 0.7); src.stop(t + dur + 0.08);
     }
     function tone(freq, t, dur, type, vol, dest) {
       var o = AC.createOscillator(), g = AC.createGain();
@@ -2395,43 +2494,29 @@
       o.start(t); o.stop(t + dur + 0.05);
     }
     function sawTone(freq, t, dur, vol, cutoff) {
-      var o = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain();
-      o.type = "sawtooth"; o.frequency.setValueAtTime(freq, t);
-      var lfo = AC.createOscillator(), lg = AC.createGain();
-      lfo.frequency.value = 5.4; lg.gain.value = freq * 0.006;
-      lfo.connect(lg); lg.connect(o.frequency);
-      f.type = "lowpass"; f.frequency.value = cutoff || 2200; f.Q.value = 1.1;
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      o.connect(f); f.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + dur + 0.05);
-      lfo.start(t); lfo.stop(t + dur + 0.05);
+      oscVoice("sawtooth", freq, t, dur, vol, { cutoff: cutoff || 2200, cutoffEnd: (cutoff || 2200) * 0.45, vib: true, attack: 0.025, wet: 0.18 });
     }
     function padTone(freq, t, dur, vol) {
-      var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
-      o.type = "triangle"; o.frequency.setValueAtTime(freq, t);
-      o2.type = "sine"; o2.frequency.setValueAtTime(freq * 1.005, t);
+      var g = AC.createGain();
       g.gain.setValueAtTime(0, t);
       g.gain.linearRampToValueAtTime(vol, t + dur * 0.3);
       g.gain.linearRampToValueAtTime(0, t + dur);
-      o.connect(g); o2.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + dur + 0.05); o2.start(t); o2.stop(t + dur + 0.05);
+      g.connect(masterGain);
+      if (verbIn) { var w = AC.createGain(); w.gain.value = 0.5; g.connect(w); w.connect(verbIn); }
+      ["triangle", "sine"].forEach(function (ty, i) {
+        var o = AC.createOscillator();
+        o.type = ty; o.frequency.setValueAtTime(freq * (i ? 1.005 : 1), t);
+        o.connect(g); o.start(t); o.stop(t + dur + 0.05);
+      });
     }
     function noiseHit(t, dur, filterType, freq, vol, q) {
-      var len = Math.max(1, Math.floor(AC.sampleRate * dur));
-      var buf = AC.createBuffer(1, len, AC.sampleRate);
-      var d = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-      var src = AC.createBufferSource(); src.buffer = buf;
-      var f = AC.createBiquadFilter(); f.type = filterType; f.frequency.value = freq; if (q) f.Q.value = q;
-      var g = AC.createGain(); g.gain.value = vol;
-      src.connect(f); f.connect(g); g.connect(masterGain);
-      src.start(t);
+      noiseVoice(t, dur, filterType, freq, vol, { q: q });
     }
     /* Two hearts, two sounds. His is deep and round (a low sine drop,
        second thump close behind); hers is brighter and quicker, with a
-       soft tick on top so the ear can tell the rows apart eyes-closed. */
+       soft tick on top so the ear can tell the rows apart eyes-closed.
+       (Fix #1's system — timing, tempos and sync untouched; the band
+       now plays around it.) */
     function heartbeatRow(t, who, strong, volScale) {
       var vs = volScale == null ? 1 : volScale;
       var o = AC.createOscillator(), g = AC.createGain();
@@ -2462,53 +2547,241 @@
         o2.start(t + dt2); o2.stop(t + dt2 + 0.22);
       }
     }
-    /* ---- instrument kit ---- */
-    var curSpb = 60 / 116;
-    function kick(t, v) {
-      var o = AC.createOscillator(), g = AC.createGain();
-      o.type = "sine";
-      o.frequency.setValueAtTime(130, t);
-      o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
-      g.gain.setValueAtTime(v, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-      o.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + 0.28);
+
+    /* ---- the band: one instrument kit, played seven ways ---- */
+    var curSpb = 60 / 124;
+    function tonesOf(ch) { return CHORD_TONES[ch] || CHORD_TONES.C; }
+    function chordFreqs(ch) { return tonesOf(ch).map(noteFreq); }
+    /* bass root of a chord symbol, folded into 55–110 Hz */
+    function rootOf(ch) {
+      var m = /^([A-G])([#b]?)/.exec(ch || "C");
+      var pc = SEMIS[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+      var midi = 36 + ((pc % 12) + 12) % 12; /* C2..B2 */
+      if (midi < 41) midi += 12;             /* keep it chest-felt, not sub-only */
+      return 440 * Math.pow(2, (midi - 69) / 12) * KEYMUL;
     }
-    function snareHit(t, v) { noiseHit(t, 0.14, "bandpass", 1800, v, 0.8); tone(190, t, 0.08, "triangle", v * 0.5); }
-    function hatHit(t, v, open) { noiseHit(t, open ? 0.16 : 0.04, "highpass", 7200, v); }
-    function shakerHit(t, v) { noiseHit(t, 0.06, "bandpass", 6200, v, 1.4); }
-    function claveHit(t, v) { tone(880, t, 0.055, "square", v * 0.5); tone(1318, t, 0.04, "square", v * 0.3); }
-    function pluck(f, t, v) { tone(f, t, curSpb * 0.55, "triangle", v); tone(f * 2, t, curSpb * 0.3, "sine", v * 0.22); }
-    function strum(tonesArr, t, v) { for (var i = 0; i < tonesArr.length; i++) pluck(noteFreq(tonesArr[i]), t + i * 0.013, v); }
-    function bassT(f, t, v, dur) { tone(f, t, dur || curSpb * 0.9, "triangle", v); }
-    function bassS(f, t, v, dur) { tone(f, t, dur || curSpb * 1.6, "sine", v); }
-    function rhodes(f, t, v, dur) { tone(f, t, dur || curSpb * 1.8, "sine", v); tone(f * 2, t, (dur || curSpb * 1.8) * 0.6, "sine", v * 0.28); tone(f * 3, t, curSpb * 0.4, "sine", v * 0.1); }
-    function pianoN(f, t, v) { tone(f, t, curSpb * 2.2, "triangle", v); tone(f * 2, t, curSpb * 1.1, "sine", v * 0.3); tone(f * 3, t, curSpb * 0.5, "sine", v * 0.12); }
-    function fluteN(f, t, v) {
-      var o = AC.createOscillator(), g = AC.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(f, t);
-      var lfo = AC.createOscillator(), lg = AC.createGain();
-      lfo.frequency.value = 5.8; lg.gain.value = f * 0.008;
-      lfo.connect(lg); lg.connect(o.frequency);
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(v, t + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.001, t + curSpb * 0.85);
-      o.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + curSpb);
-      lfo.start(t); lfo.stop(t + curSpb);
+    /* Karplus–Strong plucked string: a real guitar-ish voice, cached
+       per pitch. bright 0 = nylon folk, 1 = shamisen snap. */
+    function ksBuffer(freq, bright) {
+      if (ksCtx !== AC) { ksCache = {}; ksCtx = AC; }
+      var key = Math.round(freq) + ":" + bright;
+      if (ksCache[key]) return ksCache[key];
+      var sr = AC.sampleRate, len = Math.floor(sr * 1.3);
+      var buf = AC.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      var N = Math.max(2, Math.round(sr / freq)), ring = new Float32Array(N);
+      for (var i = 0; i < N; i++) ring[i] = Math.random() * 2 - 1;
+      var damp = bright ? 0.994 : 0.9965, blend = bright ? 0.32 : 0.5, idx = 0, peak = 0.001;
+      for (var n = 0; n < len; n++) {
+        var cur = ring[idx], nxt = ring[(idx + 1) % N];
+        var v = damp * ((1 - blend) * cur + blend * nxt);
+        ring[idx] = v; d[n] = cur;
+        if (Math.abs(cur) > peak) peak = Math.abs(cur);
+        idx = (idx + 1) % N;
+      }
+      var norm = 0.92 / peak;
+      for (var j = 0; j < len; j++) d[j] *= norm;
+      ksCache[key] = buf;
+      return buf;
+    }
+    function ksPluck(freq, t, vol, bright, dur, wet) {
+      var src = AC.createBufferSource();
+      src.buffer = ksBuffer(freq, bright ? 1 : 0);
+      var f = AC.createBiquadFilter();
+      f.type = "lowpass"; f.frequency.value = bright ? 5200 : 3600;
+      var g = envGain(t, vol, 0.002, dur || 0.85, wet == null ? 0.16 : wet);
+      src.connect(f); f.connect(g);
+      src.start(t); src.stop(t + (dur || 0.85) + 0.08);
+    }
+    function strumChord(ch, t, vol, o) {
+      o = o || {};
+      var fs = chordFreqs(ch);
+      if (o.up) fs = fs.slice().reverse();
+      var gap = o.gap || 0.012;
+      for (var i = 0; i < fs.length; i++)
+        ksPluck(fs[i] * (o.octave || 1), t + i * gap, vol, o.bright, o.dur || 0.8, o.wet);
+    }
+    function mutedChuck(t, vol) {
+      noiseVoice(t, 0.07, "bandpass", 950, vol, { q: 1.1 });
+      oscVoice("triangle", 210, t, 0.05, vol * 0.5, {});
+    }
+    function handClap(t, vol, wet) {
+      [0, 0.013, 0.027].forEach(function (dt) {
+        noiseVoice(t + dt, 0.05, "bandpass", 1550, vol * 0.75, { q: 1.3, wet: wet });
+      });
+      noiseVoice(t + 0.04, 0.16, "bandpass", 1400, vol * 0.55, { q: 1.1, wet: wet });
+    }
+    function castanet(t, vol) {
+      noiseVoice(t, 0.035, "bandpass", 3900, vol, { q: 7 });
+      oscVoice("sine", 2150, t, 0.03, vol * 0.45, {});
+      noiseVoice(t + 0.045, 0.03, "bandpass", 4200, vol * 0.8, { q: 7 });
+    }
+    function knock(t, vol) {
+      oscVoice("sine", 190, t, 0.09, vol, { glide: 95, glideDur: 0.07 });
+      noiseVoice(t, 0.04, "lowpass", 900, vol * 0.6, {});
+    }
+    function kick(t, v, kind) {
+      var top = kind === "punch" ? 165 : kind === "dusty" ? 105 : 140;
+      oscVoice("sine", top, t, 0.26, v, { glide: 42, glideDur: 0.11, attack: 0.002 });
+      oscVoice("triangle", top * 1.9, t, 0.05, v * 0.22, {});
+      if (kind === "punch" || kind === "rock") noiseVoice(t, 0.025, "highpass", 2500, v * 0.16, {});
+      if (kind === "dusty") noiseVoice(t, 0.09, "lowpass", 700, v * 0.3, {});
+    }
+    function snareHit(t, v, kind) {
+      if (kind === "brush") {
+        noiseVoice(t, 0.22, "bandpass", 2400, v, { q: 0.7, attack: 0.02, wet: 0.2 });
+        oscVoice("triangle", 175, t, 0.07, v * 0.35, {});
+      } else {
+        noiseVoice(t, kind === "crack" ? 0.11 : 0.15, "bandpass", kind === "crack" ? 2100 : 1750, v, { q: 0.8, wet: 0.14 });
+        oscVoice("triangle", 192, t, 0.08, v * 0.55, {});
+        noiseVoice(t, 0.05, "highpass", 5200, v * 0.35, {});
+      }
+    }
+    function hatHit(t, v, open) {
+      noiseVoice(t, open ? 0.22 : 0.045, "highpass", 7600, v, { q: 0.7 });
+      if (open) oscVoice("square", 9200, t, 0.1, v * 0.12, { cutoff: 12000 });
+    }
+    function shakerHit(t, v) { noiseVoice(t, 0.07, "bandpass", 6400, v, { q: 1.3, attack: 0.018 }); }
+    function tambHit(t, v) {
+      noiseVoice(t, 0.09, "highpass", 6800, v, {});
+      oscVoice("square", 6300, t, 0.05, v * 0.22, {});
+      oscVoice("square", 8450, t + 0.012, 0.04, v * 0.16, {});
+    }
+    function crashHit(t, v) {
+      noiseVoice(t, 1.1, "highpass", 4600, v, { wet: 0.35 });
+      noiseVoice(t, 0.4, "bandpass", 8200, v * 0.6, { q: 0.8 });
+    }
+    function bassNote(freq, t, vol, dur, kind) {
+      if (kind === "reese") {
+        [-9, 9].forEach(function (det) {
+          oscVoice("sawtooth", freq, t, dur, vol * 0.55,
+            { detune: det, cutoff: 900, cutoffEnd: 320, attack: 0.015 });
+        });
+        oscVoice("sine", freq, t, dur, vol * 0.85, { attack: 0.01 });
+      } else if (kind === "muted") {
+        oscVoice("triangle", freq, t, dur, vol, { cutoff: 620, cutoffEnd: 300 });
+        oscVoice("sine", freq, t, dur, vol * 0.8, {});
+        noiseVoice(t, 0.02, "bandpass", 1100, vol * 0.22, { q: 1.4 });
+      } else if (kind === "rock") {
+        oscVoice("square", freq, t, dur, vol * 0.5, { cutoff: 1100, cutoffEnd: 500 });
+        oscVoice("sine", freq, t, dur, vol * 0.85, {});
+        oscVoice("triangle", freq * 2, t, dur * 0.6, vol * 0.3, {});
+      } else { /* warm / bouncy: fundamental + audible harmonics for phone speakers */
+        oscVoice("sine", freq, t, dur, vol, { attack: 0.008 });
+        oscVoice("triangle", freq * 2, t, dur * 0.75, vol * 0.42, {});
+        oscVoice("triangle", freq * 3, t, dur * 0.35, vol * 0.14, {});
+      }
+    }
+    function leadSaw(freq, t, vol, dur, o) {
+      o = o || {};
+      oscVoice("sawtooth", freq, t, dur, vol,
+        { cutoff: o.cutoff || 3000, cutoffEnd: (o.cutoff || 3000) * 0.5, vib: o.vib, wet: o.wet == null ? 0.22 : o.wet, echo: o.echo, attack: 0.012 });
+      oscVoice("sawtooth", freq, t, dur, vol * 0.45,
+        { detune: 8, cutoff: o.cutoff || 3000, wet: 0.22, attack: 0.012 });
+    }
+    function reedLead(freq, t, vol, dur) {
+      /* bandoneon: two reeds through a formant, bellows swell */
+      oscVoice("square", freq, t, dur, vol * 0.62,
+        { cutoff: 1500, cutoffEnd: 900, filterType: "bandpass", q: 0.8, vib: true, vibDepth: 0.005, attack: 0.03, wet: 0.26 });
+      oscVoice("sawtooth", freq * 2, t, dur, vol * 0.3,
+        { cutoff: 2400, vib: true, vibDepth: 0.005, attack: 0.03, wet: 0.26 });
+    }
+    function stringStab(ch, t, vol, dur) {
+      chordFreqs(ch).forEach(function (f) {
+        oscVoice("sawtooth", f * 2, t, dur, vol * 0.5, { cutoff: 3400, cutoffEnd: 1400, attack: 0.008, wet: 0.3 });
+        oscVoice("sawtooth", f * 2, t, dur, vol * 0.32, { detune: 10, cutoff: 3000, attack: 0.008, wet: 0.3 });
+      });
+    }
+    function stringSwell(ch, t, vol, dur) {
+      chordFreqs(ch).forEach(function (f) {
+        [-7, 7].forEach(function (det) {
+          var o = AC.createOscillator(), g = AC.createGain(), trem = AC.createOscillator(), tg = AC.createGain();
+          o.type = "sawtooth"; o.frequency.value = f * 2; o.detune.value = det;
+          var flt = AC.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.value = 2100;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(vol, t + dur * 0.45);
+          g.gain.linearRampToValueAtTime(0, t + dur);
+          trem.frequency.value = 11; tg.gain.value = vol * 0.45;
+          trem.connect(tg); tg.connect(g.gain);
+          o.connect(flt); flt.connect(g); g.connect(masterGain);
+          if (verbIn) { var w = AC.createGain(); w.gain.value = 0.55; g.connect(w); w.connect(verbIn); }
+          o.start(t); o.stop(t + dur + 0.05); trem.start(t); trem.stop(t + dur + 0.05);
+        });
+      });
+    }
+    function rhodesNote(freq, t, vol, dur) {
+      oscVoice("sine", freq, t, dur, vol, { attack: 0.005, wet: 0.2 });
+      oscVoice("sine", freq * 2, t, dur * 0.55, vol * 0.3, {});
+      oscVoice("sine", freq * 3.98, t, Math.min(0.14, dur * 0.3), vol * 0.1, {});
+    }
+    function rhodesChord(ch, t, vol, dur) {
+      var fs = chordFreqs(ch);
+      fs.forEach(function (f, i) { rhodesNote(f, t + i * 0.014, vol, dur); });
+      rhodesNote(fs[0] * 2.996, t + 0.03, vol * 0.5, dur * 0.8); /* the 9th, always */
+    }
+    function pianoNote(freq, t, vol, dur) {
+      dur = dur || curSpb * 1.7;
+      oscVoice("triangle", freq, t, dur, vol, { attack: 0.004, wet: 0.24 });
+      oscVoice("sine", freq * 2, t, dur * 0.6, vol * 0.34, {});
+      oscVoice("sine", freq * 3.01, t, dur * 0.32, vol * 0.13, {});
+      oscVoice("sine", freq * 4.16, t, dur * 0.16, vol * 0.05, {});
+      noiseVoice(t, 0.025, "bandpass", 2800, vol * 0.16, { q: 1.2 });
+    }
+    function pianoChord(ch, t, vol, dur) {
+      chordFreqs(ch).forEach(function (f, i) { pianoNote(f * 2, t + i * 0.016, vol, dur); });
+    }
+    function fluteLead(freq, t, vol, dur) {
+      oscVoice("sine", freq, t, dur, vol, { vib: true, vibRate: 5.9, vibDepth: 0.009, attack: 0.035, wet: 0.34 });
+      oscVoice("sine", freq * 2, t, dur * 0.8, vol * 0.16, { attack: 0.04 });
+      noiseVoice(t, dur * 0.7, "bandpass", freq * 2, vol * 0.14, { q: 2.4, attack: 0.05 });
     }
     function taikoDon(t, big, v) {
-      var o = AC.createOscillator(), g = AC.createGain();
-      o.type = "sine";
-      o.frequency.setValueAtTime(big ? 210 : 170, t);
-      o.frequency.exponentialRampToValueAtTime(62, t + 0.16);
-      g.gain.setValueAtTime(v || (big ? 0.65 : 0.45), t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-      o.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + 0.32);
+      oscVoice("sine", big ? 196 : 164, t, 0.42, v, { glide: 54, glideDur: 0.17, attack: 0.002, wet: 0.3 });
+      oscVoice("triangle", big ? 392 : 330, t, 0.12, v * 0.3, {});
+      noiseVoice(t, 0.05, "lowpass", 1400, v * 0.4, {});
+      noiseVoice(t, 0.16, "bandpass", 620, v * 0.2, { q: 1, wet: 0.4 });
     }
-    function taikoRim(t, v) { noiseHit(t, 0.04, "bandpass", 3200, v || 0.2, 1.2); }
-    function crashHit(t, v) { noiseHit(t, 0.9, "highpass", 4800, v); }
+    function taikoKa(t, v) {
+      oscVoice("sine", 840, t, 0.055, v, { glide: 520, glideDur: 0.04 });
+      noiseVoice(t, 0.04, "bandpass", 3300, v * 0.8, { q: 1.4, wet: 0.25 });
+    }
+    function shimeHit(t, v) {
+      oscVoice("sine", 330, t, 0.11, v, { glide: 150, glideDur: 0.08, wet: 0.2 });
+      noiseVoice(t, 0.035, "bandpass", 2400, v * 0.5, { q: 1.2 });
+    }
+    function kaneBell(t, v) {
+      [1568, 2352, 3136].forEach(function (f, i) {
+        oscVoice("square", f, t, 0.34 - i * 0.07, v * (1 - i * 0.28), { cutoff: 7000, wet: 0.4 });
+      });
+    }
+    function tickHit(t, v, high) {
+      oscVoice("square", high ? 1960 : 1420, t, 0.028, v, { cutoff: 5200 });
+      noiseVoice(t, 0.018, "highpass", 4200, v * 0.7, {});
+    }
+    function crowdSwell(t, dur, vol) {
+      noiseVoice(t, dur, "bandpass", 780, vol, { q: 0.55, attack: dur * 0.35, wet: 0.5 });
+      noiseVoice(t, dur, "bandpass", 1450, vol * 0.55, { q: 0.7, attack: dur * 0.4, wet: 0.5 });
+    }
+    function riser(t, dur, vol) {
+      noiseVoice(t, dur, "bandpass", 420, vol, { q: 2.2, freqEnd: 4200, attack: dur * 0.55, wet: 0.3 });
+    }
+    function icyPad(ch, t, vol, dur) {
+      chordFreqs(ch).forEach(function (f) {
+        oscVoice("sine", f * 4, t, dur, vol, { attack: dur * 0.3, wet: 0.7 });
+        oscVoice("triangle", f * 2, t, dur, vol * 0.7, { attack: dur * 0.35, wet: 0.7, detune: 6 });
+      });
+    }
+    function powerChord(ch, t, vol, dur) {
+      var r = rootOf(ch) * 2;
+      [r, r * 1.498, r * 2, r * 2.996].forEach(function (f) {
+        oscVoice("sawtooth", f, t, dur, vol * 0.55, { cutoff: 2600, cutoffEnd: 1200, attack: 0.006, wet: 0.2 });
+        oscVoice("square", f, t, dur, vol * 0.28, { cutoff: 1700, attack: 0.006 });
+      });
+      noiseVoice(t, 0.05, "bandpass", 1900, vol * 0.4, { q: 0.9 });
+    }
+    function tomHit(t, v, pitch) {
+      oscVoice("sine", pitch || 165, t, 0.24, v, { glide: (pitch || 165) * 0.55, glideDur: 0.14, wet: 0.2 });
+      noiseVoice(t, 0.04, "lowpass", 1600, v * 0.35, {});
+    }
     function sfx(kind, who) {
       if (!AC || !soundOn) return;
       var t = AC.currentTime;
@@ -2543,100 +2816,320 @@
       }
     }
 
+    /* ================= song arc =================
+       Every track breathes: intro → verse → chorus → breakdown →
+       final chorus, with a fill in the group before each lift.
+       Intensity gates layers and scales volume; the genre identity
+       is present from the first group, breakdowns included. */
+    function songArc(g, total, lvN) {
+      if (lvN >= 7) {
+        var fin = (lvN === 7 && g >= 16) || (lvN === 8 && g >= 12);
+        return { inten: fin ? 1.06 : 0.92, phase: fin ? "final" : "chorus",
+                 big: true, breakdown: false, fill: g === 13 || g === 15 || (lvN === 8 && g === 11) };
+      }
+      var chorusAt = Math.max(3, Math.round(total * 0.38));
+      var breakAt = Math.max(chorusAt + 2, Math.round(total * 0.64));
+      var finalAt = Math.max(breakAt + 1, Math.round(total * 0.8));
+      var phase, inten;
+      if (g < 2) { phase = "intro"; inten = 0.66; }
+      else if (g < chorusAt) { phase = "verse"; inten = 0.8; }
+      else if (g < breakAt) { phase = "chorus"; inten = 1; }
+      else if (g < finalAt) { phase = "breakdown"; inten = 0.5; }
+      else { phase = "final"; inten = 1.06; }
+      return { inten: inten, phase: phase, big: inten >= 0.95,
+               breakdown: phase === "breakdown",
+               fill: g === chorusAt - 1 || g === finalAt - 1 || (inten >= 1 && g % 4 === 3) };
+    }
+
     /* ================= genre arrangers =================
-       One arranger per genre. beat(g, b, t, mel, chord): b = beat in
-       group (0-6), mel = melody note name or null. half(g, b, t):
-       the off-beat between b and b+1. Level 7's medley picks an
-       arranger per group, cycling through the whole story. */
-    function tonesOf(ch) { return CHORD_TONES[ch]; }
-    function rootOf(ch) { return noteFreq(CHORD_TONES[ch][0]); }
+       One band per level. beat(g, b, t, mel, chord, ctx) plays the
+       quarter-note grid; sub(g, b, s, t, mel, chord, ctx) plays the
+       16th subdivisions (s = 1..3) between beats; pickup() is the
+       half-second before beat one, so the track is identifiable
+       before the first target. ctx carries the arc, the mechanic,
+       and whether this beat is a target / her target / a freeze. */
     var GENRES = {
-      musicbox: {
-        /* Level 1: a music box over felt piano — no drums at all, so the
-           heartbeat itself is the loudest rhythm in the room */
-        beat: function (g, b, t, mel, ch) {
-          if (b === 0) { var tn = tonesOf(ch); for (var i = 0; i < tn.length; i++) tone(noteFreq(tn[i]), t + i * 0.02, curSpb * 3.4, "triangle", 0.045); }
-          if (b === 0 || b === 4) bassS(rootOf(ch), t, 0.13, curSpb * 1.8);
-          if (b === 3) shakerHit(t, 0.02);
-          if (mel) { var f = noteFreq(mel); tone(f, t, curSpb * 1.9, "sine", 0.16); tone(f * 2, t, curSpb * 0.9, "sine", 0.05); tone(f * 3, t, curSpb * 0.35, "sine", 0.018); }
+      folkpop: {
+        /* L1 Market Morning, 124: strummed guitar, handclaps,
+           tambourine, bouncy bass — butterflies, not a music box */
+        beat: function (g, b, t, mel, ch, ctx) {
+          var V = ctx.vol, root = rootOf(ch);
+          if (b === 0 || b === 2 || b === 4) kick(t, (ctx.breakdown ? 0.5 : 0.78) * V, "round");
+          if (b === 1 || b === 3 || b === 5) handClap(t, (ctx.breakdown ? 0.24 : 0.36) * V, 0.22);
+          if (b === 6) { kick(t, 0.85 * V, "round"); handClap(t, 0.4 * V, 0.25); if (ctx.big) crashHit(t, 0.13 * V); }
+          tambHit(t, 0.055 * V);
+          var bassPat = [1, 0, 1.498, 2, 1, 1.498, 1];
+          if (bassPat[b] && !(ctx.breakdown && b !== 0 && b !== 4))
+            bassNote(root * bassPat[b], t, 0.36 * V, curSpb * 0.82, "warm");
+          if (b === 0 || b === 2 || b === 4 || b === 6) strumChord(ch, t, 0.135 * V, { dur: 0.85 });
+          else if (!ctx.breakdown) strumChord(ch, t, 0.085 * V, { up: true, dur: 0.6 });
+          if (mel) {
+            var f = noteFreq(mel);
+            ksPluck(f, t, 0.27 * V, false, 0.95, 0.2);
+            oscVoice("sine", f * 2, t, 0.3, 0.05 * V, { wet: 0.25 });
+            if (ctx.big) ksPluck(f * 1.498, t, 0.09 * V, false, 0.7, 0.2);
+          }
         },
-        half: function (g, b, t) { if (b === 5) shakerHit(t, 0.014); }
+        sub: function (g, b, s, t, mel, ch, ctx) {
+          var V = ctx.vol, fs = chordFreqs(ch);
+          shakerHit(t, (s === 2 ? 0.05 : 0.03) * V);
+          if (s === 2) tambHit(t, 0.04 * V);
+          if (ctx.fill && b === 5) handClap(t, (0.16 + s * 0.09) * V, 0.22);
+          if (ctx.breakdown) {
+            if (s === 2) ksPluck(fs[(b + 1) % fs.length] * 2, t, 0.07 * V, false, 0.6, 0.2);
+            return;
+          }
+          if (s === 2 && (b === 1 || b === 3 || b === 5)) mutedChuck(t, 0.11 * V);
+          if (ctx.big && (s === 1 || s === 3))
+            ksPluck(fs[(b * 2 + s) % fs.length] * 2, t, 0.065 * V, false, 0.5, 0.18);
+          if (s === 2 && (b === 0 || b === 4)) bassNote(rootOf(ch) * 2, t, 0.17 * V, curSpb * 0.4, "warm");
+          if (ctx.phase === "final" && s === 2 && b === 3) handClap(t, 0.2 * V, 0.22);
+        },
+        pickup: function (t0, win, spb, ch) {
+          handClap(t0, 0.3, 0.2); handClap(t0 + win * 0.45, 0.36, 0.2);
+          strumChord(ch, t0 + win * 0.62, 0.13, { dur: 0.7 });
+          tambHit(t0 + win * 0.8, 0.07);
+        }
       },
-      folk: {
-        beat: function (g, b, t, mel, ch) {
-          if (b === 0 || b === 4) kick(t, 0.45);
-          if (b === 2 || b === 5) snareHit(t, 0.13);
-          shakerHit(t, 0.045);
-          if (b === 0 || b === 2 || b === 4) strum(tonesOf(ch), t, 0.085);
-          if (b === 0 || b === 3) bassT(rootOf(ch), t, 0.24);
-          if (mel) pluck(noteFreq(mel), t, 0.19);
+      flamenco: {
+        /* L2 Simmer Down, Chef, 138: palmas, castanets, rasgueado,
+           staccato strings, bandoneon lead, bass with attitude */
+        beat: function (g, b, t, mel, ch, ctx) {
+          var V = ctx.vol, root = rootOf(ch);
+          if (b === 0 || b === 3) kick(t, 0.72 * V, "round"); /* cajón low */
+          if (b === 2 || b === 3 || b === 5) handClap(t, 0.34 * V, 0.18); /* palmas */
+          if (b === 1 || b === 4) castanet(t, 0.3 * V);
+          if (b === 2 || b === 5) knock(t, 0.3 * V); /* golpe on the guitar body */
+          var bassPat = [1, 1, 1.498, 1, 0.944, 2, 1];
+          bassNote(root * bassPat[b], t, 0.38 * V, Math.min(0.2, curSpb * 0.55), "muted");
+          if (!ctx.breakdown && (b === 0 || b === 3)) stringStab(ch, t, 0.15 * V, 0.24);
+          if (b === 0 || b === 4) strumChord(ch, t, 0.115 * V, { gap: 0.007, bright: true, dur: 0.55 });
+          if (ctx.isTarget) { /* the plate slams */
+            handClap(t, 0.42 * V, 0.2); stringStab(ch, t, 0.17 * V, 0.3);
+            crashHit(t, 0.1 * V); knock(t, 0.36 * V);
+          }
+          if (mel) {
+            var f = noteFreq(mel);
+            reedLead(f, t, 0.25 * V, curSpb * (b % 2 ? 0.62 : 0.85));
+            if (ctx.big) reedLead(f * 2, t, 0.07 * V, curSpb * 0.6);
+          }
         },
-        half: function (g, b, t) { shakerHit(t, 0.03); }
-      },
-      tango: {
-        beat: function (g, b, t, mel, ch) {
-          if (b < 4) bassT(rootOf(ch), t, 0.2, curSpb * 0.34);
-          if (b === 0 || b === 4) { var tn = tonesOf(ch); for (var i = 0; i < tn.length; i++) sawTone(noteFreq(tn[i]), t, curSpb * 0.3, 0.05, 1800); }
-          if (b === 0 || b === 3) claveHit(t, 0.32);
-          if (b === 5) return; /* the held breath before the hit */
-          if (mel) sawTone(noteFreq(mel), t, curSpb * 0.8, 0.13, 2400);
+        sub: function (g, b, s, t, mel, ch, ctx) {
+          var V = ctx.vol, fs = chordFreqs(ch);
+          if ((s === 1 || s === 3) && (b === 0 || b === 2 || b === 4)) castanet(t, 0.2 * V);
+          if (s === 2 && b === 3) castanet(t, 0.24 * V);
+          if (s === 2 && (b === 1 || b === 3)) mutedChuck(t, 0.12 * V);
+          if (s === 2 && b === 4) bassNote(rootOf(ch) * 2, t, 0.2 * V, 0.14, "muted");
+          if (ctx.fill && b === 5) { castanet(t, (0.18 + s * 0.07) * V); if (s === 3) handClap(t, 0.34 * V, 0.2); }
+          if (b === 6 && s >= 2 && !ctx.breakdown)
+            ksPluck(fs[s - 1] * 2, t, 0.09 * V, true, 0.4, 0.2); /* flourish after the slam */
+          if (ctx.big && s === 3 && b === 5) stringStab(ch, t, 0.11 * V, 0.18);
         },
-        half: function (g, b, t) { if (b === 1) claveHit(t, 0.26); }
+        pickup: function (t0, win, spb, ch) {
+          castanet(t0, 0.26); castanet(t0 + win * 0.3, 0.3); castanet(t0 + win * 0.55, 0.34);
+          handClap(t0 + win * 0.72, 0.38, 0.18);
+          strumChord(ch, t0 + win * 0.8, 0.12, { gap: 0.006, bright: true, dur: 0.5 });
+        }
       },
       taiko: {
-        beat: function (g, b, t, mel, ch) {
-          if (mel) { taikoDon(t, b === 6); fluteN(noteFreq(mel) * 2, t, 0.035); }
-          else if (b % 2 === 1) taikoRim(t, 0.18);
-          if (b === 0) taikoDon(t, true, 0.3);
-          if (b === 3) taikoRim(t, 0.12);
+        /* L3 Mall Drums, 148: huge don drums front and centre,
+           ka rim clicks, shime 16ths, shinobue + shamisen, crowd */
+        beat: function (g, b, t, mel, ch, ctx) {
+          var V = ctx.vol;
+          if (b === 0) taikoDon(t, true, 0.98 * V);
+          if (b === 2 || b === 4) taikoDon(t, false, (ctx.breakdown ? 0.45 : 0.74) * V);
+          if (b === 1 || b === 3 || b === 5) taikoKa(t, 0.34 * V);
+          if (b === 6) { taikoDon(t, true, 1.05 * V); if (ctx.big) crashHit(t, 0.12 * V); }
+          if (b === 1 || b === 4) kaneBell(t, 0.11 * V);
+          if (b === 0 || b === 4) bassNote(rootOf(ch), t, 0.26 * V, curSpb * 1.4, "warm");
+          if (b === 0 && ctx.big) crowdSwell(t, curSpb * 5, 0.075 * V);
+          if (mel) {
+            var f = noteFreq(mel);
+            fluteLead(f, t, 0.21 * V, curSpb * 0.92);
+            ksPluck(f / 2, t, 0.13 * V, true, 0.4, 0.22); /* shamisen under the flute */
+          }
         },
-        half: function (g, b, t) { if (b % 2 === 0) taikoRim(t, 0.07); }
+        sub: function (g, b, s, t, mel, ch, ctx) {
+          var V = ctx.vol;
+          if (ctx.fill && b === 5) { taikoDon(t, false, (0.34 + s * 0.16) * V); return; }
+          if (ctx.breakdown) { if (s === 2) shimeHit(t, 0.16 * V); return; }
+          if (s === 1 || s === 3) shimeHit(t, (ctx.big ? 0.2 : 0.15) * V);
+          if (s === 2 && (b === 1 || b === 5)) taikoKa(t, 0.22 * V);
+          if (s === 2 && ctx.big) ksPluck(chordFreqs(ch)[b % 3] * 2, t, 0.06 * V, true, 0.35, 0.2);
+          if (b === 6 && s >= 2) taikoKa(t, 0.26 * V);
+        },
+        pickup: function (t0, win, spb, ch) {
+          taikoKa(t0, 0.3); shimeHit(t0 + win * 0.35, 0.22);
+          taikoDon(t0 + win * 0.62, false, 0.55); taikoKa(t0 + win * 0.85, 0.34);
+        }
       },
       lofi: {
-        beat: function (g, b, t, mel, ch) {
-          if (b === 0) { var tn = tonesOf(ch); for (var i = 0; i < tn.length; i++) rhodes(noteFreq(tn[i]), t, 0.055, curSpb * 6.4); }
-          if (b === 0 || b === 3) { kick(t, 0.3); bassS(rootOf(ch), t, 0.17, curSpb * 1.7); }
-          hatHit(t, 0.035);
-          if (mel) rhodes(noteFreq(mel), t, 0.13, curSpb * 1.6);
-        },
-        half: function (g, b, t) { hatHit(t, 0.022); if (Math.random() < 0.45) noiseHit(t, 0.015, "highpass", 3000, 0.012); }
-      },
-      ambient: {
-        beat: function (g, b, t, mel, ch) {
-          if (b === 0) {
-            var tn = tonesOf(ch);
-            for (var i = 0; i < tn.length; i++) padTone(noteFreq(tn[i]) * 2, t, curSpb * 7.2, 0.028);
-            bassS(rootOf(ch), t, 0.06, curSpb * 7);
+        /* L4 Couch Co-op, 106: Rhodes 9ths, dusty boom-bap, swung
+           hats, vinyl crackle, a duet harmony — warm, with a pulse */
+        beat: function (g, b, t, mel, ch, ctx) {
+          var V = ctx.vol, root = rootOf(ch), lay = curSpb * 0.03;
+          if (b === 0 || b === 4) kick(t, 0.68 * V, "dusty");
+          if (b === 2 || b === 5) snareHit(t + lay, 0.34 * V, "brush");
+          if (b === 6) { kick(t, 0.6 * V, "dusty"); rhodesChord(ch, t, 0.09 * V, curSpb * 2.4); }
+          hatHit(t + lay, 0.075 * V, b === 3);
+          if (b === 0) rhodesChord(ch, t, 0.105 * V, curSpb * 6.2);
+          if (b === 4 && !ctx.breakdown) rhodesChord(ch, t + curSpb * 0.5, 0.07 * V, curSpb * 2.6);
+          if (b === 0) bassNote(root, t, 0.36 * V, curSpb * 1.7, "warm");
+          if (b === 3) bassNote(root * 1.498, t, 0.28 * V, curSpb * 1.1, "warm");
+          if (b === 5) bassNote(root * 2, t, 0.2 * V, curSpb * 0.7, "warm");
+          if (ctx.big && (b === 2 || b === 5)) strumChord(ch, t, 0.05 * V, { up: true, dur: 0.7, wet: 0.3 });
+          if (Math.random() < 0.55) noiseVoice(t + Math.random() * curSpb * 0.7, 0.012, "highpass", 3400, 0.028 * V, {});
+          if (ctx.herTarget) { /* her beat sparkles on the Rhodes */
+            rhodesNote(chordFreqs(ch)[1] * 4, t, 0.13 * V, curSpb * 1.2);
+            oscVoice("sine", chordFreqs(ch)[2] * 4, t, 0.24, 0.05 * V, { wet: 0.35 });
           }
-          if (mel) pianoN(noteFreq(mel), t, 0.1);
-          if (b === 0 || b === 6) tone(1560, t, 0.03, "sine", 0.016);
+          if (mel) {
+            var f = noteFreq(mel);
+            rhodesNote(f, t, 0.23 * V, curSpb * 1.55);
+            rhodesNote(f / 1.498, t, 0.075 * V, curSpb * 1.3); /* the duet line under his */
+          }
         },
-        half: function () {}
+        sub: function (g, b, s, t, mel, ch, ctx) {
+          var V = ctx.vol, swing = (s % 2 === 1) ? curSpb * 0.055 : 0;
+          hatHit(t + swing, (s === 2 ? 0.085 : 0.05) * V, false);
+          if (ctx.breakdown) return;
+          if (s === 2 && b === 2) kick(t, 0.52 * V, "dusty"); /* syncopated boom */
+          if (s === 3 && (b === 1 || b === 4)) snareHit(t + swing, 0.09 * V, "brush"); /* ghost */
+          if (s === 2 && b === 0) bassNote(rootOf(ch) * 2, t, 0.16 * V, curSpb * 0.5, "warm");
+          if (s === 2 && ctx.big) rhodesNote(chordFreqs(ch)[(b + 2) % 4] * 2, t, 0.055 * V, curSpb * 0.9);
+          if (Math.random() < 0.3) noiseVoice(t, 0.01, "highpass", 3000, 0.02 * V, {});
+        },
+        pickup: function (t0, win, spb, ch) {
+          rhodesChord(ch, t0, 0.09, win * 1.6);
+          hatHit(t0 + win * 0.4, 0.07, false); hatHit(t0 + win * 0.7, 0.08, true);
+          noiseVoice(t0 + win * 0.2, 0.012, "highpass", 3400, 0.03, {});
+        }
+      },
+      stealth: {
+        /* L5 Out the Fire Exit, 116: ticking clock, muted-bass
+           16ths, piano stabs, tremolo strings — and beats 3 & 5
+           still vanish completely (the scheduler mutes them) */
+        beat: function (g, b, t, mel, ch, ctx) {
+          var V = ctx.vol, root = rootOf(ch);
+          tickHit(t, (b === 0 || b === 6 ? 0.16 : 0.1) * V, b === 6);
+          if (b === 0) { tomHit(t, 0.55 * V, 118); pianoChord(ch, t, 0.11 * V, curSpb * 2.2); }
+          if (b === 6) { tomHit(t, 0.72 * V, 132); pianoChord(ch, t, 0.13 * V, curSpb * 2.4); }
+          if (b === 5) pianoChord(ch, t, 0.1 * V, curSpb * 1.1); /* the held breath */
+          var bassPat = [1, 1, 0, 1.498, 0, 0.944, 1];
+          if (bassPat[b]) bassNote(root * bassPat[b], t, 0.4 * V, 0.17, "muted");
+          if (b === 1 || b === 3) noiseVoice(t, 0.16, "bandpass", 2600, 0.045 * V, { q: 0.7, attack: 0.05 });
+          hatHit(t, 0.04 * V, false);
+          if (b === 0 && !ctx.breakdown) stringSwell(ch, t, (ctx.big ? 0.042 : 0.03) * V, curSpb * 6.6);
+          if (b === 5 && ctx.big) stringSwell(ch, t, 0.05 * V, curSpb * 1.9);
+          if (mel) pianoNote(noteFreq(mel), t, 0.25 * V, curSpb * 1.6);
+        },
+        sub: function (g, b, s, t, mel, ch, ctx) {
+          var V = ctx.vol, root = rootOf(ch);
+          /* ticking never stops — except inside the silent beats,
+             which the scheduler never calls us for */
+          tickHit(t, (s === 2 ? 0.11 : 0.055) * V * (b === 5 ? 1.35 : 1), s === 2);
+          if (ctx.breakdown && s !== 2) return;
+          var pat = [1, 2, 1];
+          bassNote(root * pat[s - 1] * (b === 5 && s === 3 ? 0.944 : 1), t, 0.24 * V, 0.12, "muted");
+          if (s === 2 && (b === 0 || b === 3))
+            ksPluck(chordFreqs(ch)[1] * 2, t, 0.07 * V, true, 0.32, 0.25); /* pizzicato tiptoe */
+          if (s === 3 && ctx.big) pianoNote(chordFreqs(ch)[2] * 2, t, 0.05 * V, curSpb * 0.7);
+        },
+        pickup: function (t0, win, spb, ch) {
+          tickHit(t0, 0.12, false); tickHit(t0 + win * 0.32, 0.13, false);
+          tickHit(t0 + win * 0.58, 0.15, true); tickHit(t0 + win * 0.8, 0.17, true);
+          bassNote(rootOf(ch), t0 + win * 0.8, 0.34, 0.15, "muted");
+        }
       },
       dnb: {
-        beat: function (g, b, t, mel, ch) {
-          hatHit(t, 0.05);
-          if (b === 0) kick(t, 0.75);
-          if (b === 2 || b === 5) snareHit(t, 0.4);
-          if (b === 0 || b === 4) bassS(rootOf(ch), t, 0.3, curSpb * 1.9);
-          if (b === 1 || b === 4) { var tn = tonesOf(ch); for (var i = 0; i < tn.length; i++) sawTone(noteFreq(tn[i]), t, curSpb * 0.22, 0.035, 2600); }
-          if (mel) sawTone(noteFreq(mel), t, curSpb * 0.5, 0.085, 3000);
+        /* L6 Platform Sprint, 154→170: two-step breaks, Reese bass,
+           rave stabs, 16th hats and arps — no let-up. Frozen groups
+           drop the whole beat into ice. */
+        beat: function (g, b, t, mel, ch, ctx) {
+          var V = ctx.vol, root = rootOf(ch);
+          if (ctx.freeze) {
+            if (b === 0) icyPad(ch, t, 0.07 * V, curSpb * 6.8);
+            if (b === 0 || b === 3 || b === 6) tickHit(t, 0.09 * V, true);
+            return;
+          }
+          if (b === 0 || b === 4) kick(t, 0.92 * V, "punch");
+          if (b === 1 || b === 3 || b === 5) snareHit(t, 0.52 * V, "crack");
+          if (b === 6) { kick(t, 0.95 * V, "punch"); snareHit(t, 0.5 * V, "crack"); if (ctx.big) crashHit(t, 0.14 * V); }
+          hatHit(t, 0.085 * V, b === 2);
+          if (b === 0) bassNote(root, t, 0.34 * V, curSpb * (ctx.breakdown ? 1.6 : 3.4), "reese");
+          if (b === 4 && !ctx.breakdown) bassNote(root * (g % 2 ? 0.891 : 1), t, 0.32 * V, curSpb * 2.4, "reese");
+          if (ctx.big && (b === 0 || b === 4)) stringStab(ch, t, 0.1 * V, 0.2); /* rave stab */
+          if (ctx.fill && b === 0) riser(t, curSpb * 6.4, 0.07 * V);
+          if (mel) {
+            var hold = ctx.isTarget && ctx.mech === "holdfreeze";
+            leadSaw(noteFreq(mel), t, 0.21 * V, hold ? curSpb * 2.1 : curSpb * 0.55,
+              { cutoff: 3400, vib: hold, echo: 0.22 });
+          }
         },
-        half: function (g, b, t) { hatHit(t, 0.085); if (b === 3) kick(t, 0.65); }
+        sub: function (g, b, s, t, mel, ch, ctx) {
+          var V = ctx.vol, fs = chordFreqs(ch);
+          if (ctx.freeze) {
+            if (s === 2) oscVoice("sine", fs[b % fs.length] * 4, t, 0.3, 0.045 * V, { wet: 0.7 });
+            return;
+          }
+          hatHit(t, (s === 2 ? 0.11 : 0.06) * V, s === 2 && b % 2 === 0);
+          if (ctx.fill && b === 5) { snareHit(t, (0.2 + s * 0.13) * V, "crack"); return; }
+          if (s === 2 && b === 2) kick(t, 0.8 * V, "punch"); /* the two-step skip */
+          if (s === 3 && b === 4) snareHit(t, 0.16 * V, "crack"); /* ghost */
+          if (ctx.big && (s === 1 || s === 3))
+            leadSaw(fs[(b * 2 + s) % fs.length] * 2, t, 0.065 * V, curSpb * 0.32, { cutoff: 3800, echo: 0.3 });
+          if (s === 2 && b === 1 && !ctx.breakdown)
+            bassNote(rootOf(ch) * 2, t, 0.18 * V, 0.13, "muted");
+        },
+        pickup: function (t0, win, spb, ch) {
+          riser(t0, win * 0.95, 0.09);
+          snareHit(t0 + win * 0.45, 0.3, "crack"); snareHit(t0 + win * 0.68, 0.42, "crack");
+          hatHit(t0 + win * 0.85, 0.1, true);
+        }
       },
-      rock: {
-        beat: function (g, b, t, mel, ch) {
-          if (b === 0 || b === 3) kick(t, 0.7);
-          if (b === 2 || b === 5) snareHit(t, 0.45);
-          hatHit(t, 0.06);
-          if (b === 0 || b === 2 || b === 4) { var tn = tonesOf(ch); for (var i = 0; i < tn.length; i++) { sawTone(noteFreq(tn[i]), t, curSpb * 0.5, 0.05, 1900); tone(noteFreq(tn[i]), t, curSpb * 0.4, "square", 0.02); } }
-          if (b === 0 || b === 3 || b === 5) tone(rootOf(ch), t, curSpb * 0.6, "square", 0.13);
-          if (mel) sawTone(noteFreq(mel), t, curSpb * 0.8, 0.11, 2800);
-          if (g === 16 && b === 0) crashHit(t, 0.25);
+      anthem: {
+        /* L7 finale, 134: driving indie-rock — power chords, gang
+           claps, crowd, the Level 1 melody an octave up with the
+           whole room singing it back */
+        beat: function (g, b, t, mel, ch, ctx) {
+          var V = ctx.vol, root = rootOf(ch);
+          if (b === 0 || b === 2 || b === 4 || b === 6) kick(t, 0.88 * V, "rock");
+          if (b === 1 || b === 3 || b === 5) { snareHit(t, 0.56 * V, "crack"); handClap(t, 0.3 * V, 0.4); }
+          if (b === 0) { crashHit(t, 0.2 * V); crowdSwell(t, curSpb * 6, 0.09 * V); }
+          if (ctx.isTarget) { crashHit(t, 0.16 * V); handClap(t, 0.4 * V, 0.45); }
+          hatHit(t, 0.07 * V, b % 2 === 0);
+          if (b === 0 || b === 2 || b === 4 || b === 6) powerChord(ch, t, 0.17 * V, curSpb * 0.92);
+          bassNote(root, t, 0.38 * V, curSpb * 0.85, "rock");
+          if (mel) {
+            var f = noteFreq(mel);
+            leadSaw(f, t, 0.24 * V, curSpb * 0.9, { cutoff: 3200, vib: true, echo: 0.2, wet: 0.3 });
+            leadSaw(f * 1.498, t, 0.09 * V, curSpb * 0.8, { cutoff: 2800, wet: 0.3 });
+            ksPluck(f, t, 0.12 * V, false, 0.7, 0.25);
+          }
+          if (ctx.last && b === 6) { /* the last hit of the story */
+            crashHit(t, 0.34); crowdSwell(t, 2.6, 0.16);
+            powerChord(ch, t, 0.2, 2.2);
+            [1, 1.26, 1.498, 2].forEach(function (r, i) {
+              padTone(root * 4 * r, t + i * 0.05, 2.4, 0.055);
+            });
+          }
         },
-        half: function (g, b, t) { hatHit(t, 0.04); }
+        sub: function (g, b, s, t, mel, ch, ctx) {
+          var V = ctx.vol;
+          hatHit(t, (s === 2 ? 0.09 : 0.055) * V, s === 2);
+          bassNote(rootOf(ch), t, 0.2 * V, curSpb * 0.34, "rock"); /* driving 8ths/16ths */
+          if (s !== 2) powerChord(ch, t, 0.07 * V, curSpb * 0.3); /* palm-muted chug */
+          if (ctx.fill && b === 5) tomHit(t, (0.34 + s * 0.12) * V, 210 - s * 34);
+          if (s === 2 && b === 3) handClap(t, 0.22 * V, 0.45);
+        },
+        pickup: function (t0, win, spb, ch) {
+          crowdSwell(t0, win * 1.1, 0.13);
+          snareHit(t0 + win * 0.5, 0.4, "crack"); snareHit(t0 + win * 0.75, 0.5, "crack");
+          crashHit(t0 + win * 0.9, 0.16);
+        }
       }
     };
+
     function sectionForGroup(lv, grp) {
       var secs = lv.n === 7 ? L7_SECTIONS : lv.sections;
       if (!secs) return null;
@@ -3195,7 +3688,7 @@
       };
       /* beat-time map: tempo (Level 6 ramps), practice slow-down, Night
          hurry-up — then swing offsets push the off-beats late */
-      var ramp = lv.n === 6 ? { from: 140, to: 154 } : null;
+      var ramp = lv.n === 6 ? { from: 154, to: 170 } : null;
       var spb0 = 60 / (ramp ? ramp.from : lv.bpm);
       var spb1 = 60 / (ramp ? ramp.to : lv.bpm);
       var tScale = (settings.practice ? 1 / 0.75 : 1) * (lv._night ? 1 / 1.05 : 1);
@@ -3296,6 +3789,7 @@
       $("tapPad").classList.remove("armed");
       clearDots();
       clearHerDots();
+      schedulePickup(lv, fromGroup, game.startAt, spb0);
       game.schedTimer = setInterval(schedule, 25);
       schedule();
       game.raf = requestAnimationFrame(tick);
@@ -3314,7 +3808,7 @@
     function schedule() {
       if (!game || game.paused || game.finished) return;
       var lv = game.lv;
-      var ahead = AC.currentTime + 0.14;
+      var ahead = AC.currentTime + 0.16;
       /* both hearts thump on their own phases — deep his, bright hers.
          Silent beats silence both hearts too: count through the hole. */
       while (game.nextHeart < game.heartEvents.length && game.heartEvents[game.nextHeart].t <= ahead) {
@@ -3323,29 +3817,71 @@
         heartbeatRow(he.t, he.who, he.strong, he.group < game.practiceCount ? 0.8 : 1);
         (he.who === "her" ? game.pulseHer : game.pulseMe).push({ t: he.t, strong: he.strong });
       }
+      /* the band: 16th-note subdivisions interpolated between the
+         (possibly swung) beat times, so grooves lean with the chart.
+         Silent beats mute their subdivisions too — the hole is total. */
       var totalBeats = (game.groups - game.grpOffset) * GROUP_BEATS;
-      while (game.nextEvent < totalBeats * 2) {
+      while (game.nextEvent < totalBeats * 4) {
         var evIdx = game.nextEvent;
-        var isHalf = evIdx % 2 === 1;
-        var b = Math.floor(evIdx / 2);
-        var t = beatTime(b) + (isHalf ? game.spbAt(b) / 2 : 0);
+        var b = Math.floor(evIdx / 4), sub = evIdx % 4;
+        var t0 = beatTime(b), t1 = beatTime(b + 1);
+        var t = t0 + (t1 - t0) * sub / 4;
         if (t > ahead) break;
         game.nextEvent++;
         if (b >= totalBeats) continue;
         curSpb = game.spbAt(b);
+        if (delayNode) delayNode.delayTime.setTargetAtTime(curSpb * 0.75, t, 0.05);
         var grp = game.grpOffset + Math.floor(b / GROUP_BEATS), inGroup = b % GROUP_BEATS;
         KEYMUL = (lv.keyUpFrom != null && grp >= lv.keyUpFrom) ? Math.pow(2, 2 / 12) : 1;
-        var genre = GENRES[genreForGroup(lv, grp)];
-        if (isHalf) { genre.half(grp, inGroup, t); continue; }
-        /* silent beats: the music itself drops beats 3 and 5 — no
-           heartbeat, no melody, nothing. Count through the hole. */
+        var genreName = genreForGroup(lv, grp);
+        var genre = GENRES[genreName];
         var muted = game.silentGroups[grp] && (inGroup === 2 || inGroup === 4);
-        if (game.cueBeats[b]) cueCall(t);
-        if (game.practiceMode) tone(1900, t, 0.03, "square", 0.03);
         if (muted) continue;
-        genre.beat(grp, inGroup, t, lv.melody[grp][inGroup], lv.chords[grp]);
-        if (game.herBeats[b]) pianoN(noteFreq(tonesOf(lv.chords[grp])[1]) * 2, t, 0.06);
+        var spec = game.specs[grp] || { targets: [], mech: "classic", freeze: false };
+        var arc = songArc(grp, game.groups, lv.n);
+        var isTarget = false, herTarget = false;
+        for (var ti = 0; ti < spec.targets.length; ti++) {
+          if (spec.targets[ti].beatIdx === inGroup) {
+            isTarget = true;
+            if (spec.targets[ti].row === "her") herTarget = true;
+          }
+        }
+        var ctx = {
+          g: grp, b: inGroup, sub: sub, spb: curSpb, total: game.groups,
+          inten: arc.inten, phase: arc.phase, big: arc.big,
+          breakdown: arc.breakdown, fill: arc.fill,
+          vol: 0.78 + 0.34 * arc.inten,
+          mech: spec.mech, freeze: !!spec.freeze,
+          isTarget: isTarget, herTarget: herTarget,
+          last: grp === game.groups - 1, genre: genreName, levelN: lv.n
+        };
+        if (sub === 0) {
+          if (game.cueBeats[b]) cueCall(t);
+          if (game.practiceMode) tone(1900, t, 0.03, "square", 0.03);
+          genre.beat(grp, inGroup, t, lv.melody[grp][inGroup], lv.chords[grp], ctx);
+          /* concert crowd: the room claps along through every section
+             of the finale and the remix (the anthem section already
+             has gang claps, so it is skipped there) */
+          if (lv.n >= 7 && genreName !== "anthem" && !spec.freeze) {
+            if (inGroup === 1 || inGroup === 3 || inGroup === 5) handClap(t, 0.11, 0.5);
+            var secStarts = lv.n === 7 ? [0, 3, 6, 9, 12, 14, 16] : [0, 2, 4, 6, 8, 10, 12];
+            if (inGroup === 0 && secStarts.indexOf(grp) >= 0) crowdSwell(t, curSpb * 4, 0.06);
+          }
+        } else {
+          genre.sub(grp, inGroup, sub, t, lv.melody[grp][inGroup], lv.chords[grp], ctx);
+        }
       }
+    }
+
+    /* the half-second before beat one: each band counts itself in,
+       so the level is identifiable before the first target lands */
+    function schedulePickup(lv, fromGroup, startAt, spb) {
+      var genre = GENRES[genreForGroup(lv, fromGroup)];
+      if (!genre || !genre.pickup) return;
+      KEYMUL = (lv.keyUpFrom != null && fromGroup >= lv.keyUpFrom) ? Math.pow(2, 2 / 12) : 1;
+      curSpb = spb;
+      var win = Math.min(0.58, spb * 0.95);
+      genre.pickup(startAt - win, win, spb, lv.chords[fromGroup]);
     }
 
     function clearDots() {
@@ -4335,6 +4871,8 @@
       gradeFor: gradeFor,
       chars: { pintai: pintaiSVG, kelsey: kelseySVG },
       levels: LEVELS.map(function (lv) { return { n: lv.n, title: lv.title, genre: lv.genre, bpm: lv.bpm, groups: lv.melody.length }; }),
+      music: { genres: Object.keys(GENRES), arc: songArc,
+               sections7: L7_SECTIONS, sectionsRemix: REMIX_SECTIONS },
       state: function () {
         if (!game) return { playing: false, level: currentLevel.n, bestGrades: bestGrades, completed: completedLevels, nightGrades: nightGrades, keepsakes: keepsakesEarned, calib: calib, settings: settings };
         return {
