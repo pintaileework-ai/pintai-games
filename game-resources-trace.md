@@ -6,7 +6,8 @@ Every resource used in Market Heroes (`video-game`) and Seven Beats (`seven-beat
 
 ## GitHub / Canva status
 
-- GitHub: OAuth connected (11 Dec 2026, identity `pintaileework-ai`). No repository chosen yet. Pintai chose "Create a new repo for the games" (11 Dec 2026), but creating `pintai-games` failed with a 403 — the GitHub App connection cannot create repositories, it can only work in repos selected for it. Pintai to create the repo himself on GitHub (private, name `pintai-games`), then select it in the app installation. Until then, GitHub saves are pending.
+- GitHub: OAuth connected (11 Dec 2026, identity `pintaileework-ai`). Repo `pintaileework-ai/pintai-games` created by Pintai 11 Dec 2026 (public — he created it public, not private). First push 11 Dec 2026: README.md + this trace, commit `0d998b6a00340f58159a8c8941480247f1ec627f`, verified by reading README back from GitHub. Repo: https://github.com/pintaileework-ai/pintai-games
+- Note: the GitHub connector's snapshot push only handles UTF-8 text files — the hero drawing PNG (binary) cannot be pushed this way. It will need a GitHub web upload or a Canva copy instead.
 - Canva: connected (11 Dec 2026). No game designs made in Canva yet.
 
 ## Resources so far
