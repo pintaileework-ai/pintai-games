@@ -130,7 +130,7 @@
         display: flex; align-items: center; justify-content: center;
         font-family: "IBM Plex Mono", monospace; font-weight: 700; background: var(--panel-2);
       }
-      .beat-demo .dot.seven { background: #eef6f9; border: 2.5px solid #6aa9c4; color: #23404f; width: 50px; height: 50px; font-size: 1.1rem; box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 3.5px rgba(106,169,196,0.6), 0 0 10px rgba(106,169,196,0.3); margin: 4px; }
+      .beat-demo .dot.seven { background: #eef6f9; border: 2.5px solid #6aa9c4; color: #23404f; width: 50px; height: 50px; font-size: 1.1rem; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.9); margin: 4px; }
       .keys { font-family: "IBM Plex Mono", monospace; background: var(--panel-2); border: 1.5px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; font-size: 0.85em; white-space: nowrap; }
       .skill-road { margin: 12px 0 2px; padding-left: 20px; line-height: 1.65; }
       .skill-road li { margin: 2px 0; }
@@ -1120,30 +1120,30 @@
       }
 
       /* ---------- the press point, the hold, her harmony ----------
-         Tuned down at Pintai's request: the shouting cyan ring and
-         NOW! tag are gone. A small, soft blue ring sits on the dot
-         to press and a faint approach ring drifts in and settles on
-         it on the beat — a little clearer than the original cue,
-         much quieter than the aggressive one. No tag on ordinary
-         hits; holds keep a small "hold" label plus the hold bar
-         (empty before, filling while held, marked RELEASE). */
+         A clean, crisp blue ring marks the dot to press and a
+         thin approach ring drifts in and settles on it on the
+         beat. No outer aura, no blurred glow bleeding outside
+         the ring — sharp edges, even line; any highlight sits
+         tight inside the ring. No tag on ordinary hits; holds
+         keep a small "hold" label plus the hold bar (empty
+         before, filling while held, marked RELEASE). */
       :root { --press: #6aa9c4; --press-deep: #4a7f99; --press-ink: #23404f; }
       .beat-dot.target {
         border-color: var(--press); background: #eef6f9; color: var(--press-ink);
-        box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 3.5px rgba(106,169,196,0.75), 0 0 10px rgba(106,169,196,0.35);
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.9);
       }
       .stage.dark-ui .beat-dot.target { background: rgba(106,169,196,0.22); color: #fff; }
-      .beat-row.her-row .beat-dot.target { box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 3.5px rgba(106,169,196,0.75), 0 0 10px rgba(106,169,196,0.35); }
+      .beat-row.her-row .beat-dot.target { box-shadow: inset 0 0 0 2px rgba(255,255,255,0.9); }
       .beat-dot.target.hold {
         border-style: solid;
         background: repeating-linear-gradient(45deg, #eef6f9 0 6px, #cfe4ee 6px 12px);
       }
       .stage.dark-ui .beat-dot.target.hold { background: repeating-linear-gradient(45deg, rgba(106,169,196,0.35) 0 6px, rgba(106,169,196,0.12) 6px 12px); }
-      .beat-dot.holding-now { background: var(--press) !important; border-color: #fff !important; color: #fff !important; box-shadow: 0 0 0 3px rgba(106,169,196,0.7), 0 0 14px rgba(106,169,196,0.5) !important; }
+      .beat-dot.holding-now { background: var(--press) !important; border-color: #fff !important; color: #fff !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.65) !important; }
       .stage .press-cue {
         position: absolute; z-index: 9; pointer-events: none;
-        border: 2.5px solid rgba(106,169,196,0.9); border-radius: 50%;
-        box-shadow: 0 0 0 1.5px rgba(255,255,255,0.55), 0 0 12px rgba(106,169,196,0.30);
+        border: 2.5px solid rgba(106,169,196,0.95); border-radius: 50%;
+        box-shadow: none;
         transform: translate(-50%, -50%);
       }
       .press-cue .approach {
@@ -1152,8 +1152,8 @@
       .press-cue.hold-cue::after {
         content: ""; position: absolute; inset: 4px; border: 2px solid rgba(106,169,196,0.65); border-radius: 50%;
       }
-      .press-cue.now { border-color: rgba(138,192,216,1); box-shadow: 0 0 0 2px rgba(255,255,255,0.7), 0 0 16px rgba(106,169,196,0.45); }
-      .press-cue.holding-cue { border-color: rgba(255,255,255,0.9); box-shadow: 0 0 0 3px rgba(106,169,196,0.55), 0 0 16px rgba(106,169,196,0.45); }
+      .press-cue.now { border-color: rgba(138,192,216,1); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55); }
+      .press-cue.holding-cue { border-color: rgba(255,255,255,0.95); box-shadow: inset 0 0 0 2.5px rgba(106,169,196,0.85); }
       .press-tag { display: none; }
       .press-cue.hold-cue .press-tag, .press-cue.holding-cue .press-tag {
         display: block; position: absolute; left: 50%; top: -22px; transform: translateX(-50%);
@@ -1163,9 +1163,9 @@
       }
       .press-cue.tag-left .press-tag { left: auto; right: -6px; transform: none; }
       .press-cue.tag-right .press-tag { left: -6px; transform: none; }
-      .tap-pad.press-soon { box-shadow: 0 10px 26px rgba(230,57,80,0.4), 0 0 0 3px rgba(106,169,196,0.45); }
-      .tap-pad.press-now { box-shadow: 0 10px 26px rgba(230,57,80,0.45), 0 0 0 3px rgba(255,255,255,0.75), 0 0 18px rgba(106,169,196,0.45); }
-      .tap-pad.holding { box-shadow: 0 10px 26px rgba(230,57,80,0.4), 0 0 0 3px rgba(106,169,196,0.4); }
+      .tap-pad.press-soon { box-shadow: 0 10px 26px rgba(230,57,80,0.4), 0 0 0 3px var(--press); }
+      .tap-pad.press-now { box-shadow: 0 10px 26px rgba(230,57,80,0.45), 0 0 0 3px rgba(255,255,255,0.9), 0 0 0 6px var(--press); }
+      .tap-pad.holding { box-shadow: 0 10px 26px rgba(230,57,80,0.4), 0 0 0 3px var(--press); }
       /* redrawn duo portraits (menu + journal) */
       .duo { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 6px auto 2px; }
       .duo figure { margin: 0; text-align: center; }
@@ -1192,12 +1192,12 @@
       }
       .hold-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: var(--press); border-radius: 999px; }
       .hold-end { position: absolute; right: 12px; top: 0; bottom: 0; width: 5px; background: var(--press-ink); opacity: 0.75; }
-      .hold-bar.ready { border-color: var(--press); box-shadow: 0 0 0 3px rgba(106,169,196,0.35), 0 0 24px rgba(106,169,196,0.3); }
+      .hold-bar.ready { border-color: var(--press); box-shadow: 0 0 0 3px rgba(106,169,196,0.4); }
       .hold-bar.ready .hold-track { border-color: var(--press); }
       .hold-bar.holding { border-color: var(--press); }
-      .hold-bar.holding .hold-fill { box-shadow: 0 0 22px rgba(106,169,196,0.55), inset 0 0 10px rgba(255,255,255,0.65); }
+      .hold-bar.holding .hold-fill { box-shadow: inset 0 0 10px rgba(255,255,255,0.65); }
       .hold-bar.done { border-color: var(--good); }
-      .hold-bar.done .hold-fill { background: var(--good); box-shadow: 0 0 20px rgba(29,158,117,0.7); }
+      .hold-bar.done .hold-fill { background: var(--good); }
       .hold-bar.early { border-color: var(--gold); }
       .hold-bar.early .hold-fill { background: var(--gold); }
       .hold-bar.dropped { border-color: var(--accent); animation: shake 0.32s ease-in-out; }
@@ -2301,15 +2301,19 @@
 
     /* ================= drawn characters =================
        Pintai and Kelsey redrawn from their own photos (Tokyo market,
-       close selfie, Hong Kong harbour, the concert): him — short
-       textured black hair, round gold-rimmed glasses, vertical
+       close selfie, Hong Kong harbour, the concert). Hair matched
+       to the photos: him — SHORT black hair, textured and slightly
+       spiky/messy on top, short faded sides, fringe coming forward;
+       her — LONG dark hair, centre part, straight, worn down past
+       her shoulders framing her face (low bun only for the harbour/
+       couch outfit). Him also: round gold-rimmed glasses, vertical
        pink-and-white striped shirt, black crossbody strap, thin gold
-       chain, small hoop earring; her — long dark centre-parted hair,
-       black cat-eye sunglasses (or tortoiseshell rounds at the
-       concert), black open-knit cardigan over a grey collared shirt,
-       cactus-print jeans, black shoulder bag. Illustrated figures,
-       never photo faces. Outfits/expressions change with the scene;
-       the hero drawing on the title screen stays as it was. */
+       chain, small hoop earring; her also: black cat-eye sunglasses
+       (or tortoiseshell rounds at the concert), black open-knit
+       cardigan over a grey collared shirt, cactus-print jeans,
+       black shoulder bag. Illustrated figures, never photo faces.
+       Outfits/expressions change with the scene; the hero drawing
+       on the title screen stays as it was. */
     var svgUid = 0;
     var SKIN_P = "#f2c297", SKIN_K = "#f6c9a0", HAIRK = "#2b2231", INK_D = "#26202a";
 
@@ -2406,9 +2410,19 @@
       s += '<circle cx="63" cy="62" r="8" fill="' + SKIN_P + '"/><circle cx="137" cy="62" r="8" fill="' + SKIN_P + '"/>';
       s += '<circle cx="138" cy="72" r="4" fill="none" stroke="#d99a16" stroke-width="2.2"/>'; /* small hoop earring */
       s += '<path d="M64,40 Q64,94 82,104 Q100,112 118,104 Q136,94 136,40 Q136,14 100,14 Q64,14 64,40 Z" fill="' + SKIN_P + '"/>';
-      /* short textured black hair, spiky on top, faded sides */
-      s += '<path d="M61,54 Q56,20 76,11 L73,2 L87,10 L91,0 L101,9 L111,1 L115,11 L127,4 L127,14 Q143,22 139,54 Q135,34 123,30 Q127,20 111,24 Q99,16 85,24 Q69,26 65,39 Q62,45 61,54 Z" fill="#17141c"/>';
-      s += '<path d="M61,54 L65,39 L68,58 Q64,62 61,54 Z M139,54 L135,39 L132,58 Q136,62 139,54 Z" fill="#241f2c"/>';
+      /* his hair, from the photos: SHORT black hair — textured,
+         slightly spiky and messy on top (small irregular tufts,
+         rounded silhouette, not a tall anime crown), short faded
+         sides close to the head, fringe coming forward over the
+         forehead in soft points, small sideburns */
+      s += '<path d="M63,58 Q59,30 74,15 L70,8 L84,12 L88,4 L98,11 L108,3 L112,12 L124,6 L124,15 Q140,22 137,58 L133,44 Q126,33 114,34 L115,40 L103,35 L102,41 L90,36 L89,42 L78,37 Q68,39 66,48 Z" fill="#17141c"/>';
+      /* faded sides: a shade lighter, hugging the head */
+      s += '<path d="M63,58 Q60,36 66,23 L70,37 Q68,49 68,58 Z M137,58 Q140,36 134,23 L130,37 Q132,49 132,58 Z" fill="#2e2838"/>';
+      /* sideburns in front of the ears */
+      s += '<path d="M64,50 L69,50 L68,63 L64,61 Z M136,50 L131,50 L132,63 L136,61 Z" fill="#17141c"/>';
+      /* texture: short strokes sweeping forward through the top
+         and fringe, the way his hair actually sits */
+      s += '<path d="M78,19 Q88,14 97,18 M97,12 Q107,10 115,15 M74,27 Q84,22 93,26 M106,22 Q116,20 124,25 M84,30 L86,37 M100,29 L101,36 M113,30 L112,37" stroke="#3d3549" stroke-width="2.3" fill="none" stroke-linecap="round" opacity="0.85"/>';
       if (o.head === "band") s += '<path d="M60,34 Q100,20 140,34 L140,46 Q100,32 60,46 Z" fill="#e63950"/>';
       s += browsPintai(expr);
       /* round gold-rimmed glasses — his signature */
@@ -2448,15 +2462,20 @@
       var expr = o.expr || "smile";
       var top = o.top || "knit";
       var s = '<svg viewBox="0 0 200 360" role="img" aria-label="Kelsey — long dark hair, black cat-eye sunglasses, black open-knit cardigan over a grey shirt, cactus-print jeans and a black shoulder bag">';
-      /* hair behind everything: long and wavy, a ponytail, or a low bun */
+      /* hair behind everything, from the photos: LONG, straight,
+         centre-parted, worn down past her shoulders and framing
+         her face — a low bun at the nape only for the harbour/
+         couch outfit, a ponytail only for taiko/racing */
       if (o.hair === "bun") {
-        s += '<circle cx="100" cy="16" r="15" fill="' + HAIRK + '"/><path d="M58,52 Q56,10 100,8 Q144,10 142,52 Q140,30 100,28 Q60,30 58,52 Z" fill="' + HAIRK + '"/>';
+        s += '<ellipse cx="100" cy="100" rx="21" ry="13" fill="' + HAIRK + '"/>';
+        s += '<path d="M58,52 Q57,10 100,9 Q143,10 142,52 Q139,30 100,28 Q61,30 58,52 Z" fill="' + HAIRK + '"/>';
       } else if (o.hair === "ponytail") {
-        s += '<path d="M56,48 Q56,8 100,8 Q144,8 144,48 Q142,86 132,96 L68,96 Q58,86 56,48 Z" fill="' + HAIRK + '"/>';
-        s += '<path d="M136,24 Q170,58 162,132 Q158,164 144,172 Q150,112 126,50 Z" fill="' + HAIRK + '"/>';
+        s += '<path d="M58,50 Q57,9 100,9 Q143,9 142,50 Q140,84 131,94 L69,94 Q60,84 58,50 Z" fill="' + HAIRK + '"/>';
+        s += '<path d="M134,22 Q164,52 158,128 Q155,158 143,166 Q148,106 124,44 Z" fill="' + HAIRK + '"/>';
+        s += '<path d="M146,60 Q154,104 150,148" stroke="#453a52" stroke-width="2.6" fill="none" opacity="0.55"/>';
       } else {
-        s += '<path d="M50,44 Q52,6 100,6 Q148,6 150,44 Q156,124 148,212 Q142,240 128,226 Q136,158 132,108 L68,108 Q64,158 72,226 Q58,240 52,212 Q44,124 50,44 Z" fill="' + HAIRK + '"/>';
-        s += '<path d="M60,60 Q56,140 62,204 M140,60 Q144,140 138,204" stroke="#453a52" stroke-width="3" fill="none" opacity="0.7"/>';
+        s += '<path d="M56,46 Q56,8 100,8 Q144,8 144,46 Q147,120 144,196 Q143,212 134,208 Q138,150 134,104 L66,104 Q62,150 66,208 Q57,212 56,196 Q53,120 56,46 Z" fill="' + HAIRK + '"/>';
+        s += '<path d="M62,60 Q60,130 63,192 M138,60 Q140,130 137,192" stroke="#453a52" stroke-width="2.6" fill="none" opacity="0.55"/>';
       }
       /* legs: light cactus-print jeans */
       if (o.bottom === "shorts") {
@@ -2516,10 +2535,14 @@
       var er = o.jewel ? 5 : 4;
       s += '<circle cx="64" cy="74" r="' + er + '" fill="none" stroke="#d99a16" stroke-width="2.4"/><circle cx="136" cy="74" r="' + er + '" fill="none" stroke="#d99a16" stroke-width="2.4"/>';
       s += '<path d="M66,38 Q66,92 84,103 Q100,110 116,103 Q134,92 134,38 Q134,13 100,13 Q66,13 66,38 Z" fill="' + SKIN_K + '"/>';
-      /* centre-parted front hair + framing strands */
-      s += '<path d="M64,56 Q60,12 100,10 Q140,12 136,56 Q132,30 112,24 Q102,20 100,28 Q98,20 88,24 Q68,30 64,56 Z" fill="' + HAIRK + '"/>';
-      if (o.hair !== "ponytail" && o.hair !== "bun") s += '<path d="M58,44 Q52,110 58,176 Q64,186 68,174 Q64,104 68,52 Z" fill="' + HAIRK + '"/><path d="M142,44 Q148,110 142,176 Q136,186 132,174 Q136,104 132,52 Z" fill="' + HAIRK + '"/>';
-      else s += '<path d="M60,44 Q56,84 60,112 Q66,118 68,108 Q65,74 68,52 Z" fill="' + HAIRK + '"/><path d="M140,44 Q144,84 140,112 Q134,118 132,108 Q135,74 132,52 Z" fill="' + HAIRK + '"/>';
+      /* centre-parted front hair: the part dips at the middle of
+         the hairline with a fine scalp line, hair sweeping down
+         both sides of her face; slim straight framing strands
+         fall in front of her shoulders past chest level */
+      s += '<path d="M63,58 Q59,10 100,9 Q141,10 137,58 Q134,34 118,27 Q106,22 100,30 Q94,22 82,27 Q66,34 63,58 Z" fill="' + HAIRK + '"/>';
+      s += '<path d="M100,12 L100,29" stroke="' + SKIN_K + '" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>';
+      if (o.hair !== "ponytail" && o.hair !== "bun") s += '<path d="M60,46 Q55,112 59,178 Q61,190 66,182 Q63,110 67,54 Z" fill="' + HAIRK + '"/><path d="M140,46 Q145,112 141,178 Q139,190 134,182 Q137,110 133,54 Z" fill="' + HAIRK + '"/>';
+      else s += '<path d="M61,46 Q57,82 60,110 Q64,116 67,107 Q64,74 67,54 Z" fill="' + HAIRK + '"/><path d="M139,46 Q143,82 140,110 Q136,116 133,107 Q136,74 133,54 Z" fill="' + HAIRK + '"/>';
       s += '<ellipse cx="77" cy="80" rx="6" ry="3.2" fill="#f28bab" opacity="0.45"/><ellipse cx="123" cy="80" rx="6" ry="3.2" fill="#f28bab" opacity="0.45"/>';
       /* arched brows */
       s += '<path d="M71,47 Q82,42 93,46 M107,46 Q118,42 129,47" stroke="' + INK_D + '" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
@@ -2577,7 +2600,12 @@
        hazy guitar, smooth groovy bass, warm pads — in the feeling
        of the promised concert (style reference only, nothing
        copied), with all six levels' mechanics mixed through it
-       and a key change into the merge. All synthesised live. */
+       and a key change into the merge. All synthesised live.
+       Clean-mix pass: short quiet band-limited reverb, one faint
+       echo repeat, sends scaled down centrally, mud-cut master
+       EQ, gentler compression, tighter bass/kick/heartbeat,
+       shorter note tails and thinned peak layers — every
+       instrument individually audible, melody upfront. */
     var AC = null, masterGain = null, soundOn = true;
     var verbIn = null, delayIn = null, delayNode = null;
     var noiseBuf = null, noiseBufCtx = null, ksCache = {}, ksCtx = null;
@@ -2588,28 +2616,40 @@
         AC = new Ctor();
         masterGain = AC.createGain();
         masterGain.gain.value = soundOn ? 0.9 : 0;
-        /* glue: one compressor for band, hearts and sfx alike */
+        /* clean-mix master EQ: sub rumble out, a dip where mud
+           builds up (low mids), a touch of air on top so melody
+           and drum attacks read clearly */
+        var hpF = AC.createBiquadFilter(); hpF.type = "highpass"; hpF.frequency.value = 30; hpF.Q.value = 0.6;
+        var mudF = AC.createBiquadFilter(); mudF.type = "peaking"; mudF.frequency.value = 320; mudF.Q.value = 0.7; mudF.gain.value = -2.6;
+        var airF = AC.createBiquadFilter(); airF.type = "highshelf"; airF.frequency.value = 7500; airF.gain.value = 1.6;
+        /* glue: one gentle compressor for band, hearts and sfx —
+           slow enough attack to let drum transients through, low
+           ratio so it stops squashing the songs flat */
         var comp = AC.createDynamicsCompressor();
-        comp.threshold.value = -12; comp.knee.value = 22;
-        comp.ratio.value = 3; /* gentle glue only — the songs' highs and lows must survive it */ comp.attack.value = 0.004; comp.release.value = 0.18;
-        masterGain.connect(comp); comp.connect(AC.destination);
-        /* generated hall reverb */
+        comp.threshold.value = -10; comp.knee.value = 14;
+        comp.ratio.value = 2.2; comp.attack.value = 0.009; comp.release.value = 0.22;
+        masterGain.connect(hpF); hpF.connect(mudF); mudF.connect(airF); airF.connect(comp); comp.connect(AC.destination);
+        /* short room reverb, kept quiet and band-limited: notes
+           end cleanly instead of trailing into each other, and
+           the tail stays out of the bass so the low end is tight */
         verbIn = AC.createConvolver();
-        var sr = AC.sampleRate, len = Math.floor(sr * 1.7);
+        var sr = AC.sampleRate, len = Math.floor(sr * 0.85);
         var imp = AC.createBuffer(2, len, sr);
         for (var ch = 0; ch < 2; ch++) {
           var d = imp.getChannelData(ch);
-          for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+          for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
         }
         verbIn.buffer = imp;
-        var verbOut = AC.createGain(); verbOut.gain.value = 0.55;
-        verbIn.connect(verbOut); verbOut.connect(masterGain);
+        var verbHP = AC.createBiquadFilter(); verbHP.type = "highpass"; verbHP.frequency.value = 240;
+        var verbLP = AC.createBiquadFilter(); verbLP.type = "lowpass"; verbLP.frequency.value = 5200;
+        var verbOut = AC.createGain(); verbOut.gain.value = 0.30;
+        verbIn.connect(verbHP); verbHP.connect(verbLP); verbLP.connect(verbOut); verbOut.connect(masterGain);
         /* dotted-eighth echo, retimed per beat by the scheduler */
         delayIn = AC.createGain();
         delayNode = AC.createDelay(1.2); delayNode.delayTime.value = 0.34;
-        var fb = AC.createGain(); fb.gain.value = 0.34;
-        var df = AC.createBiquadFilter(); df.type = "lowpass"; df.frequency.value = 2600;
-        var dOut = AC.createGain(); dOut.gain.value = 0.5;
+        var fb = AC.createGain(); fb.gain.value = 0.16;
+        var df = AC.createBiquadFilter(); df.type = "lowpass"; df.frequency.value = 1800;
+        var dOut = AC.createGain(); dOut.gain.value = 0.28;
         delayIn.connect(delayNode); delayNode.connect(df); df.connect(fb); fb.connect(delayNode);
         df.connect(dOut); dOut.connect(masterGain);
       }
@@ -2628,8 +2668,10 @@
       g.gain.linearRampToValueAtTime(vol, t + Math.max(0.002, attack));
       g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(dur, attack + 0.02));
       g.connect(masterGain);
-      if (wet && verbIn) { var w = AC.createGain(); w.gain.value = wet; g.connect(w); w.connect(verbIn); }
-      if (echo && delayIn) { var e = AC.createGain(); e.gain.value = echo; g.connect(e); e.connect(delayIn); }
+      /* clean mix: all reverb/echo sends scaled down centrally —
+         a hint of space, never a fog over the band */
+      if (wet && verbIn) { var w = AC.createGain(); w.gain.value = wet * 0.45; g.connect(w); w.connect(verbIn); }
+      if (echo && delayIn) { var e = AC.createGain(); e.gain.value = echo * 0.5; g.connect(e); e.connect(delayIn); }
       return g;
     }
     function oscVoice(type, freq, t, dur, vol, o) {
@@ -2689,7 +2731,7 @@
       o.start(t); o.stop(t + dur + 0.05);
     }
     function sawTone(freq, t, dur, vol, cutoff) {
-      oscVoice("sawtooth", freq, t, dur, vol, { cutoff: cutoff || 2200, cutoffEnd: (cutoff || 2200) * 0.45, vib: true, attack: 0.025, wet: 0.18 });
+      oscVoice("sawtooth", freq, t, dur, vol, { cutoff: cutoff || 2200, cutoffEnd: (cutoff || 2200) * 0.45, vib: true, attack: 0.025, wet: 0.1 });
     }
     function padTone(freq, t, dur, vol) {
       var g = AC.createGain();
@@ -2697,7 +2739,7 @@
       g.gain.linearRampToValueAtTime(vol, t + dur * 0.3);
       g.gain.linearRampToValueAtTime(0, t + dur);
       g.connect(masterGain);
-      if (verbIn) { var w = AC.createGain(); w.gain.value = 0.5; g.connect(w); w.connect(verbIn); }
+      if (verbIn) { var w = AC.createGain(); w.gain.value = 0.2; g.connect(w); w.connect(verbIn); }
       ["triangle", "sine"].forEach(function (ty, i) {
         var o = AC.createOscillator();
         o.type = ty; o.frequency.setValueAtTime(freq * (i ? 1.005 : 1), t);
@@ -2754,18 +2796,18 @@
       var vs = volScale == null ? 1 : volScale;
       if (who === "her") {
         var hf = harmFreq || 329.63;
-        oscVoice("triangle", hf, t, strong ? 0.6 : 0.45, (strong ? 0.125 : 0.08) * vs,
-          { attack: 0.038, wet: 0.55, cutoff: 1700 });
-        oscVoice("sine", hf * 2, t, strong ? 0.5 : 0.38, (strong ? 0.032 : 0.02) * vs,
-          { attack: 0.055, wet: 0.65 });
+        oscVoice("triangle", hf, t, strong ? 0.55 : 0.42, (strong ? 0.125 : 0.08) * vs,
+          { attack: 0.038, wet: 0.3, cutoff: 1700 });
+        oscVoice("sine", hf * 2, t, strong ? 0.45 : 0.34, (strong ? 0.032 : 0.02) * vs,
+          { attack: 0.055, wet: 0.35 });
         return;
       }
       var o = AC.createOscillator(), g = AC.createGain();
       o.type = "sine";
       o.frequency.setValueAtTime(strong ? 128 : 112, t);
-      o.frequency.exponentialRampToValueAtTime(38, t + 0.15);
-      g.gain.setValueAtTime((strong ? 0.62 : 0.4) * vs, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+      o.frequency.exponentialRampToValueAtTime(40, t + 0.13);
+      g.gain.setValueAtTime((strong ? 0.52 : 0.34) * vs, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
       o.connect(g); g.connect(masterGain);
       o.start(t); o.stop(t + 0.26);
       if (strong) {
@@ -2773,8 +2815,8 @@
         o2.type = "sine";
         o2.frequency.setValueAtTime(98, t + 0.145);
         o2.frequency.exponentialRampToValueAtTime(36, t + 0.145 + 0.12);
-        g2.gain.setValueAtTime(0.3 * vs, t + 0.145);
-        g2.gain.exponentialRampToValueAtTime(0.001, t + 0.145 + 0.16);
+        g2.gain.setValueAtTime(0.22 * vs, t + 0.145);
+        g2.gain.exponentialRampToValueAtTime(0.001, t + 0.145 + 0.13);
         o2.connect(g2); g2.connect(masterGain);
         o2.start(t + 0.145); o2.stop(t + 0.145 + 0.22);
       }
@@ -2798,11 +2840,11 @@
       if (ksCtx !== AC) { ksCache = {}; ksCtx = AC; }
       var key = Math.round(freq) + ":" + bright;
       if (ksCache[key]) return ksCache[key];
-      var sr = AC.sampleRate, len = Math.floor(sr * 1.3);
+      var sr = AC.sampleRate, len = Math.floor(sr * 0.9);
       var buf = AC.createBuffer(1, len, sr), d = buf.getChannelData(0);
       var N = Math.max(2, Math.round(sr / freq)), ring = new Float32Array(N);
       for (var i = 0; i < N; i++) ring[i] = Math.random() * 2 - 1;
-      var damp = bright ? 0.994 : 0.9965, blend = bright ? 0.32 : 0.5, idx = 0, peak = 0.001;
+      var damp = bright ? 0.990 : 0.9935, blend = bright ? 0.36 : 0.55, idx = 0, peak = 0.001;
       for (var n = 0; n < len; n++) {
         var cur = ring[idx], nxt = ring[(idx + 1) % N];
         var v = damp * ((1 - blend) * cur + blend * nxt);
@@ -2820,9 +2862,9 @@
       src.buffer = ksBuffer(freq, bright ? 1 : 0);
       var f = AC.createBiquadFilter();
       f.type = "lowpass"; f.frequency.value = bright ? 5200 : 3600;
-      var g = envGain(t, vol, 0.002, dur || 0.85, wet == null ? 0.16 : wet);
+      var g = envGain(t, vol, 0.002, dur || 0.6, wet == null ? 0.1 : wet);
       src.connect(f); f.connect(g);
-      src.start(t); src.stop(t + (dur || 0.85) + 0.08);
+      src.start(t); src.stop(t + (dur || 0.6) + 0.08);
     }
     function strumChord(ch, t, vol, o) {
       o = o || {};
@@ -2830,7 +2872,7 @@
       if (o.up) fs = fs.slice().reverse();
       var gap = o.gap || 0.012;
       for (var i = 0; i < fs.length; i++)
-        ksPluck(fs[i] * (o.octave || 1), t + i * gap, vol, o.bright, o.dur || 0.8, o.wet);
+        ksPluck(fs[i] * (o.octave || 1), t + i * gap, vol, o.bright, o.dur || 0.6, o.wet);
     }
     function mutedChuck(t, vol) {
       noiseVoice(t, 0.07, "bandpass", 950, vol, { q: 1.1 });
@@ -2840,7 +2882,7 @@
       [0, 0.013, 0.027].forEach(function (dt) {
         noiseVoice(t + dt, 0.05, "bandpass", 1550, vol * 0.75, { q: 1.3, wet: wet });
       });
-      noiseVoice(t + 0.04, 0.16, "bandpass", 1400, vol * 0.55, { q: 1.1, wet: wet });
+      noiseVoice(t + 0.04, 0.11, "bandpass", 1400, vol * 0.5, { q: 1.1, wet: wet });
     }
     function castanet(t, vol) {
       noiseVoice(t, 0.035, "bandpass", 3900, vol, { q: 7 });
@@ -2853,17 +2895,17 @@
     }
     function kick(t, v, kind) {
       var top = kind === "punch" ? 165 : kind === "dusty" ? 105 : 140;
-      oscVoice("sine", top, t, 0.26, v, { glide: 42, glideDur: 0.11, attack: 0.002 });
+      oscVoice("sine", top, t, 0.2, v, { glide: 44, glideDur: 0.09, attack: 0.002 });
       oscVoice("triangle", top * 1.9, t, 0.05, v * 0.22, {});
       if (kind === "punch" || kind === "rock") noiseVoice(t, 0.025, "highpass", 2500, v * 0.16, {});
       if (kind === "dusty") noiseVoice(t, 0.09, "lowpass", 700, v * 0.3, {});
     }
     function snareHit(t, v, kind) {
       if (kind === "brush") {
-        noiseVoice(t, 0.22, "bandpass", 2400, v, { q: 0.7, attack: 0.02, wet: 0.2 });
+        noiseVoice(t, 0.18, "bandpass", 2400, v, { q: 0.7, attack: 0.02, wet: 0.1 });
         oscVoice("triangle", 175, t, 0.07, v * 0.35, {});
       } else {
-        noiseVoice(t, kind === "crack" ? 0.11 : 0.15, "bandpass", kind === "crack" ? 2100 : 1750, v, { q: 0.8, wet: 0.14 });
+        noiseVoice(t, kind === "crack" ? 0.1 : 0.13, "bandpass", kind === "crack" ? 2100 : 1750, v, { q: 0.8, wet: 0.07 });
         oscVoice("triangle", 192, t, 0.08, v * 0.55, {});
         noiseVoice(t, 0.05, "highpass", 5200, v * 0.35, {});
       }
@@ -2879,22 +2921,22 @@
       oscVoice("square", 8450, t + 0.012, 0.04, v * 0.16, {});
     }
     function crashHit(t, v) {
-      noiseVoice(t, 1.1, "highpass", 4600, v, { wet: 0.35 });
+      noiseVoice(t, 0.8, "highpass", 4600, v, { wet: 0.18 });
       noiseVoice(t, 0.4, "bandpass", 8200, v * 0.6, { q: 0.8 });
     }
     function bassNote(freq, t, vol, dur, kind) {
       if (kind === "reese") {
         /* deep Reese: detuned saws growling through a closing
            filter over a full-weight sub sine — bass you feel */
-        [-11, 11].forEach(function (det) {
-          oscVoice("sawtooth", freq, t, dur, vol * 0.52,
-            { detune: det, cutoff: 760, cutoffEnd: 230, attack: 0.02 });
+        [-6, 6].forEach(function (det) {
+          oscVoice("sawtooth", freq, t, dur, vol * 0.38,
+            { detune: det, cutoff: 620, cutoffEnd: 200, attack: 0.02 });
         });
-        oscVoice("sine", freq, t, dur, vol * 1.05, { attack: 0.012 });
-        oscVoice("triangle", freq * 2, t, dur * 0.5, vol * 0.16, { attack: 0.015 });
+        oscVoice("sine", freq, t, dur, vol * 0.92, { attack: 0.012 });
+        oscVoice("triangle", freq * 2, t, dur * 0.5, vol * 0.1, { attack: 0.015 });
       } else if (kind === "muted") {
         oscVoice("triangle", freq, t, dur, vol, { cutoff: 620, cutoffEnd: 300 });
-        oscVoice("sine", freq, t, dur, vol * 0.8, {});
+        oscVoice("sine", freq, t, dur, vol * 0.7, {});
         noiseVoice(t, 0.02, "bandpass", 1100, vol * 0.22, { q: 1.4 });
       } else if (kind === "rock") {
         oscVoice("square", freq, t, dur, vol * 0.5, { cutoff: 1100, cutoffEnd: 500 });
@@ -2902,28 +2944,28 @@
         oscVoice("triangle", freq * 2, t, dur * 0.6, vol * 0.3, {});
       } else { /* warm / bouncy: fundamental + audible harmonics for phone speakers */
         oscVoice("sine", freq, t, dur, vol, { attack: 0.008 });
-        oscVoice("triangle", freq * 2, t, dur * 0.75, vol * 0.42, {});
-        oscVoice("triangle", freq * 3, t, dur * 0.35, vol * 0.14, {});
+        oscVoice("triangle", freq * 2, t, dur * 0.65, vol * 0.3, {});
+        oscVoice("triangle", freq * 3, t, dur * 0.3, vol * 0.08, {});
       }
     }
     function leadSaw(freq, t, vol, dur, o) {
       o = o || {};
       oscVoice("sawtooth", freq, t, dur, vol,
-        { cutoff: o.cutoff || 3000, cutoffEnd: (o.cutoff || 3000) * 0.5, vib: o.vib, wet: o.wet == null ? 0.22 : o.wet, echo: o.echo, attack: 0.012 });
-      oscVoice("sawtooth", freq, t, dur, vol * 0.45,
-        { detune: 8, cutoff: o.cutoff || 3000, wet: 0.22, attack: 0.012 });
+        { cutoff: o.cutoff || 3000, cutoffEnd: (o.cutoff || 3000) * 0.5, vib: o.vib, wet: o.wet == null ? 0.12 : o.wet, echo: o.echo, attack: 0.012 });
+      oscVoice("sawtooth", freq, t, dur, vol * 0.3,
+        { detune: 8, cutoff: o.cutoff || 3000, wet: 0.1, attack: 0.012 });
     }
     function reedLead(freq, t, vol, dur) {
       /* bandoneon: two reeds through a formant, bellows swell */
       oscVoice("square", freq, t, dur, vol * 0.62,
-        { cutoff: 1500, cutoffEnd: 900, filterType: "bandpass", q: 0.8, vib: true, vibDepth: 0.005, attack: 0.03, wet: 0.26 });
+        { cutoff: 1500, cutoffEnd: 900, filterType: "bandpass", q: 0.8, vib: true, vibDepth: 0.005, attack: 0.03, wet: 0.14 });
       oscVoice("sawtooth", freq * 2, t, dur, vol * 0.3,
-        { cutoff: 2400, vib: true, vibDepth: 0.005, attack: 0.03, wet: 0.26 });
+        { cutoff: 2400, vib: true, vibDepth: 0.005, attack: 0.03, wet: 0.14 });
     }
     function stringStab(ch, t, vol, dur) {
       chordFreqs(ch).forEach(function (f) {
-        oscVoice("sawtooth", f * 2, t, dur, vol * 0.5, { cutoff: 3400, cutoffEnd: 1400, attack: 0.008, wet: 0.3 });
-        oscVoice("sawtooth", f * 2, t, dur, vol * 0.32, { detune: 10, cutoff: 3000, attack: 0.008, wet: 0.3 });
+        oscVoice("sawtooth", f * 2, t, dur, vol * 0.5, { cutoff: 3400, cutoffEnd: 1400, attack: 0.008, wet: 0.15 });
+        oscVoice("sawtooth", f * 2, t, dur, vol * 0.22, { detune: 10, cutoff: 3000, attack: 0.008, wet: 0.15 });
       });
     }
     function stringSwell(ch, t, vol, dur) {
@@ -2938,13 +2980,13 @@
           trem.frequency.value = 11; tg.gain.value = vol * 0.45;
           trem.connect(tg); tg.connect(g.gain);
           o.connect(flt); flt.connect(g); g.connect(masterGain);
-          if (verbIn) { var w = AC.createGain(); w.gain.value = 0.55; g.connect(w); w.connect(verbIn); }
+          if (verbIn) { var w = AC.createGain(); w.gain.value = 0.22; g.connect(w); w.connect(verbIn); }
           o.start(t); o.stop(t + dur + 0.05); trem.start(t); trem.stop(t + dur + 0.05);
         });
       });
     }
     function rhodesNote(freq, t, vol, dur) {
-      oscVoice("sine", freq, t, dur, vol, { attack: 0.005, wet: 0.2 });
+      oscVoice("sine", freq, t, dur, vol, { attack: 0.005, wet: 0.1 });
       oscVoice("sine", freq * 2, t, dur * 0.55, vol * 0.3, {});
       oscVoice("sine", freq * 3.98, t, Math.min(0.14, dur * 0.3), vol * 0.1, {});
     }
@@ -2955,7 +2997,7 @@
     }
     function pianoNote(freq, t, vol, dur) {
       dur = dur || curSpb * 1.7;
-      oscVoice("triangle", freq, t, dur, vol, { attack: 0.004, wet: 0.24 });
+      oscVoice("triangle", freq, t, dur, vol, { attack: 0.004, wet: 0.12 });
       oscVoice("sine", freq * 2, t, dur * 0.6, vol * 0.34, {});
       oscVoice("sine", freq * 3.01, t, dur * 0.32, vol * 0.13, {});
       oscVoice("sine", freq * 4.16, t, dur * 0.16, vol * 0.05, {});
@@ -2965,27 +3007,27 @@
       chordFreqs(ch).forEach(function (f, i) { pianoNote(f * 2, t + i * 0.016, vol, dur); });
     }
     function fluteLead(freq, t, vol, dur) {
-      oscVoice("sine", freq, t, dur, vol, { vib: true, vibRate: 5.9, vibDepth: 0.009, attack: 0.035, wet: 0.34 });
+      oscVoice("sine", freq, t, dur, vol, { vib: true, vibRate: 5.9, vibDepth: 0.009, attack: 0.035, wet: 0.18 });
       oscVoice("sine", freq * 2, t, dur * 0.8, vol * 0.16, { attack: 0.04 });
       noiseVoice(t, dur * 0.7, "bandpass", freq * 2, vol * 0.14, { q: 2.4, attack: 0.05 });
     }
     function taikoDon(t, big, v) {
-      oscVoice("sine", big ? 196 : 164, t, 0.42, v, { glide: 54, glideDur: 0.17, attack: 0.002, wet: 0.3 });
+      oscVoice("sine", big ? 196 : 164, t, 0.34, v, { glide: 54, glideDur: 0.15, attack: 0.002, wet: 0.15 });
       oscVoice("triangle", big ? 392 : 330, t, 0.12, v * 0.3, {});
       noiseVoice(t, 0.05, "lowpass", 1400, v * 0.4, {});
-      noiseVoice(t, 0.16, "bandpass", 620, v * 0.2, { q: 1, wet: 0.4 });
+      noiseVoice(t, 0.12, "bandpass", 620, v * 0.16, { q: 1, wet: 0.2 });
     }
     function taikoKa(t, v) {
       oscVoice("sine", 840, t, 0.055, v, { glide: 520, glideDur: 0.04 });
-      noiseVoice(t, 0.04, "bandpass", 3300, v * 0.8, { q: 1.4, wet: 0.25 });
+      noiseVoice(t, 0.04, "bandpass", 3300, v * 0.8, { q: 1.4, wet: 0.12 });
     }
     function shimeHit(t, v) {
-      oscVoice("sine", 330, t, 0.11, v, { glide: 150, glideDur: 0.08, wet: 0.2 });
+      oscVoice("sine", 330, t, 0.1, v, { glide: 150, glideDur: 0.08, wet: 0.1 });
       noiseVoice(t, 0.035, "bandpass", 2400, v * 0.5, { q: 1.2 });
     }
     function kaneBell(t, v) {
       [1568, 2352, 3136].forEach(function (f, i) {
-        oscVoice("square", f, t, 0.34 - i * 0.07, v * (1 - i * 0.28), { cutoff: 7000, wet: 0.4 });
+        oscVoice("square", f, t, 0.28 - i * 0.06, v * (1 - i * 0.28), { cutoff: 7000, wet: 0.2 });
       });
     }
     function tickHit(t, v, high) {
@@ -2993,28 +3035,28 @@
       noiseVoice(t, 0.018, "highpass", 4200, v * 0.7, {});
     }
     function crowdSwell(t, dur, vol) {
-      noiseVoice(t, dur, "bandpass", 780, vol, { q: 0.55, attack: dur * 0.35, wet: 0.5 });
-      noiseVoice(t, dur, "bandpass", 1450, vol * 0.55, { q: 0.7, attack: dur * 0.4, wet: 0.5 });
+      noiseVoice(t, dur, "bandpass", 780, vol, { q: 0.55, attack: dur * 0.35, wet: 0.25 });
+      noiseVoice(t, dur, "bandpass", 1450, vol * 0.55, { q: 0.7, attack: dur * 0.4, wet: 0.25 });
     }
     function riser(t, dur, vol) {
-      noiseVoice(t, dur, "bandpass", 420, vol, { q: 2.2, freqEnd: 4200, attack: dur * 0.55, wet: 0.3 });
+      noiseVoice(t, dur, "bandpass", 420, vol, { q: 2.2, freqEnd: 4200, attack: dur * 0.55, wet: 0.15 });
     }
     function icyPad(ch, t, vol, dur) {
       chordFreqs(ch).forEach(function (f) {
-        oscVoice("sine", f * 4, t, dur, vol, { attack: dur * 0.3, wet: 0.7 });
-        oscVoice("triangle", f * 2, t, dur, vol * 0.7, { attack: dur * 0.35, wet: 0.7, detune: 6 });
+        oscVoice("sine", f * 4, t, dur, vol, { attack: dur * 0.3, wet: 0.35 });
+        oscVoice("triangle", f * 2, t, dur, vol * 0.7, { attack: dur * 0.35, wet: 0.35, detune: 6 });
       });
     }
     function powerChord(ch, t, vol, dur) {
       var r = rootOf(ch) * 2;
       [r, r * 1.498, r * 2, r * 2.996].forEach(function (f) {
-        oscVoice("sawtooth", f, t, dur, vol * 0.55, { cutoff: 2600, cutoffEnd: 1200, attack: 0.006, wet: 0.2 });
+        oscVoice("sawtooth", f, t, dur, vol * 0.55, { cutoff: 2600, cutoffEnd: 1200, attack: 0.006, wet: 0.1 });
         oscVoice("square", f, t, dur, vol * 0.28, { cutoff: 1700, attack: 0.006 });
       });
       noiseVoice(t, 0.05, "bandpass", 1900, vol * 0.4, { q: 0.9 });
     }
     function tomHit(t, v, pitch) {
-      oscVoice("sine", pitch || 165, t, 0.24, v, { glide: (pitch || 165) * 0.55, glideDur: 0.14, wet: 0.2 });
+      oscVoice("sine", pitch || 165, t, 0.2, v, { glide: (pitch || 165) * 0.55, glideDur: 0.12, wet: 0.1 });
       noiseVoice(t, 0.04, "lowpass", 1600, v * 0.35, {});
     }
     function sfx(kind, who) {
@@ -3027,14 +3069,14 @@
            top of it */
         if (who === "her") {
           var hf = currentHarmonyFreq();
-          oscVoice("triangle", hf * 2, t, 0.42, 0.11, { attack: 0.02, wet: 0.55, cutoff: 2400 });
-          oscVoice("sine", hf * 3, t + 0.05, 0.36, 0.045, { attack: 0.03, wet: 0.65 });
+          oscVoice("triangle", hf * 2, t, 0.38, 0.11, { attack: 0.02, wet: 0.3, cutoff: 2400 });
+          oscVoice("sine", hf * 3, t + 0.05, 0.32, 0.045, { attack: 0.03, wet: 0.35 });
         }
         else { tone(880, t, 0.2, "triangle", 0.26); tone(1318.5, t + 0.045, 0.26, "sine", 0.22); tone(1760, t + 0.09, 0.2, "sine", 0.1); }
         noiseHit(t, 0.03, "bandpass", who === "her" ? 3000 : 2600, who === "her" ? 0.03 : 0.06, 1.2);
       }
       else if (kind === "good") {
-        if (who === "her") oscVoice("triangle", currentHarmonyFreq() * 2, t, 0.32, 0.09, { attack: 0.02, wet: 0.55, cutoff: 2200 });
+        if (who === "her") oscVoice("triangle", currentHarmonyFreq() * 2, t, 0.3, 0.09, { attack: 0.02, wet: 0.3, cutoff: 2200 });
         else tone(1046.5, t, 0.16, "triangle", 0.22);
         noiseHit(t, 0.025, "bandpass", 3000, who === "her" ? 0.02 : 0.04, 1.2);
       }
@@ -3177,43 +3219,43 @@
         beat: function (g, b, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, root = rootOf(ch);
           if (I >= 0.40 && (b === 0 || b === 2 || b === 4)) kick(t, 0.78 * V, "round");
-          if (I >= 0.48 && (b === 1 || b === 3 || b === 5)) handClap(t, 0.36 * V, 0.22);
+          if (I >= 0.48 && (b === 1 || b === 3 || b === 5)) handClap(t, 0.36 * V, 0.14);
           if (b === 6) {
             if (I >= 0.40) kick(t, 0.85 * V, "round");
-            if (I >= 0.48) handClap(t, 0.4 * V, 0.25);
+            if (I >= 0.48) handClap(t, 0.4 * V, 0.16);
             if (ctx.peak) crashHit(t, 0.13 * V);
           }
-          if (I >= 0.55) tambHit(t, 0.055 * V);
+          if (I >= 0.55 && b % 2 === 0) tambHit(t, 0.05 * V);
           var bassPat = [1, 0, 1.498, 2, 1, 1.498, 1];
           if (I >= 0.32 && bassPat[b] && (I >= 0.55 || b === 0 || b === 4))
             bassNote(root * bassPat[b], t, 0.36 * V, curSpb * 0.82, "warm");
-          if (b === 0 || b === 2 || b === 4 || b === 6) strumChord(ch, t, 0.135 * V, { dur: 0.85, wet: 0.16 });
-          else if (I >= 0.50) strumChord(ch, t, 0.085 * V, { up: true, dur: 0.6 });
+          if (b === 0 || b === 2 || b === 4 || b === 6) strumChord(ch, t, 0.13 * V, { dur: 0.62, wet: 0.1 });
+          else if (I >= 0.68) strumChord(ch, t, 0.08 * V, { up: true, dur: 0.45 });
           if (mel) {
             var f = noteFreq(mel);
-            ksPluck(f, t, 0.27 * V, false, 0.95, 0.2);
-            if (I >= 0.65) oscVoice("sine", f * 2, t, 0.3, 0.05 * V, { wet: 0.25 });
-            if (ctx.big) ksPluck(f * 1.498, t, 0.09 * V, false, 0.7, 0.2);
+            ksPluck(f, t, 0.3 * V, false, 0.72, 0.12);
+            if (I >= 0.75) oscVoice("sine", f * 2, t, 0.26, 0.035 * V, { wet: 0.15 });
+            if (ctx.peak) ksPluck(f * 1.498, t, 0.08 * V, false, 0.55, 0.12);
           }
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, fs = chordFreqs(ch);
-          if (I >= 0.60) shakerHit(t, (s === 2 ? 0.05 : 0.03) * V);
+          if (s === 2 ? I >= 0.60 : I >= 0.85) shakerHit(t, (s === 2 ? 0.045 : 0.026) * V);
           if (s === 2 && I >= 0.70) tambHit(t, 0.04 * V);
-          if (ctx.fill && b === 5) handClap(t, (0.16 + s * 0.09) * V, 0.22);
+          if (ctx.fill && b === 5) handClap(t, (0.16 + s * 0.09) * V, 0.14);
           if (ctx.breakdown) {
-            if (s === 2) ksPluck(fs[(b + 1) % fs.length] * 2, t, 0.07 * V, false, 0.6, 0.2);
+            if (s === 2) ksPluck(fs[(b + 1) % fs.length] * 2, t, 0.065 * V, false, 0.45, 0.12);
             return;
           }
           if (s === 2 && I >= 0.60 && (b === 1 || b === 3 || b === 5)) mutedChuck(t, 0.11 * V);
-          if (ctx.big && (s === 1 || s === 3))
-            ksPluck(fs[(b * 2 + s) % fs.length] * 2, t, 0.065 * V, false, 0.5, 0.18);
+          if (ctx.peak && (s === 1 || s === 3))
+            ksPluck(fs[(b * 2 + s) % fs.length] * 2, t, 0.055 * V, false, 0.4, 0.1);
           if (s === 2 && I >= 0.70 && (b === 0 || b === 4)) bassNote(rootOf(ch) * 2, t, 0.17 * V, curSpb * 0.4, "warm");
-          if (ctx.phase === "final" && s === 2 && b === 3) handClap(t, 0.2 * V, 0.22);
+          if (ctx.phase === "final" && s === 2 && b === 3) handClap(t, 0.2 * V, 0.14);
         },
         pickup: function (t0, win, spb, ch, V) {
           V = V == null ? 1 : V;
-          handClap(t0, 0.3 * V, 0.2); handClap(t0 + win * 0.45, 0.36 * V, 0.2);
+          handClap(t0, 0.3 * V, 0.13); handClap(t0 + win * 0.45, 0.36 * V, 0.13);
           strumChord(ch, t0 + win * 0.62, 0.13 * V, { dur: 0.7 });
           tambHit(t0 + win * 0.8, 0.07 * V);
         }
@@ -3226,23 +3268,23 @@
         beat: function (g, b, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, root = rootOf(ch);
           if (I >= 0.45 && (b === 0 || b === 3)) kick(t, 0.72 * V, "round"); /* cajón low */
-          if (I >= 0.50 && (b === 2 || b === 3 || b === 5)) handClap(t, 0.34 * V, 0.18); /* palmas */
+          if (I >= 0.50 && (b === 2 || b === 3 || b === 5)) handClap(t, 0.34 * V, 0.12); /* palmas */
           if (b === 1 || b === 4) castanet(t, 0.3 * V);
           if (I >= 0.55 && (b === 2 || b === 5)) knock(t, 0.3 * V); /* golpe on the guitar body */
           var bassPat = [1, 1, 1.498, 1, 0.944, 2, 1];
           bassNote(root * bassPat[b], t, 0.38 * V, Math.min(0.2, curSpb * 0.55), "muted");
-          if (I >= 0.60 && (b === 0 || b === 3)) stringStab(ch, t, 0.15 * V, 0.24);
+          if (I >= 0.60 && (b === 0 || b === 3)) stringStab(ch, t, 0.12 * V, 0.22);
           if (b === 0 || b === 4) strumChord(ch, t, 0.115 * V, { gap: 0.007, bright: true, dur: 0.55 });
           if (ctx.isTarget) { /* the plate slams — harder as it heats up */
-            handClap(t, 0.42 * V, 0.2);
-            if (I >= 0.55) stringStab(ch, t, 0.17 * V, 0.3);
-            if (ctx.peak) crashHit(t, 0.1 * V);
-            if (I >= 0.50) knock(t, 0.36 * V);
+            handClap(t, 0.3 * V, 0.14);
+            if (I >= 0.65) stringStab(ch, t, 0.12 * V, 0.26);
+            if (ctx.peak) crashHit(t, 0.09 * V);
+            if (I >= 0.60) knock(t, 0.26 * V);
           }
           if (mel) {
             var f = noteFreq(mel);
-            reedLead(f, t, 0.25 * V, curSpb * (b % 2 ? 0.62 : 0.85));
-            if (ctx.big) reedLead(f * 2, t, 0.07 * V, curSpb * 0.6);
+            reedLead(f, t, 0.27 * V, curSpb * (b % 2 ? 0.58 : 0.8));
+            if (ctx.peak) reedLead(f * 2, t, 0.05 * V, curSpb * 0.55);
           }
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
@@ -3251,15 +3293,15 @@
           if (s === 2 && b === 3) castanet(t, 0.24 * V);
           if (s === 2 && I >= 0.60 && (b === 1 || b === 3)) mutedChuck(t, 0.12 * V);
           if (s === 2 && I >= 0.60 && b === 4) bassNote(rootOf(ch) * 2, t, 0.2 * V, 0.14, "muted");
-          if (ctx.fill && b === 5) { castanet(t, (0.18 + s * 0.07) * V); if (s === 3) handClap(t, 0.34 * V, 0.2); }
+          if (ctx.fill && b === 5) { castanet(t, (0.18 + s * 0.07) * V); if (s === 3) handClap(t, 0.34 * V, 0.13); }
           if (b === 6 && s >= 2 && I >= 0.65)
-            ksPluck(fs[s - 1] * 2, t, 0.09 * V, true, 0.4, 0.2); /* flourish after the slam */
-          if (ctx.big && s === 3 && b === 5) stringStab(ch, t, 0.11 * V, 0.18);
+            ksPluck(fs[s - 1] * 2, t, 0.08 * V, true, 0.32, 0.12); /* flourish after the slam */
+          if (ctx.peak && s === 3 && b === 5) stringStab(ch, t, 0.09 * V, 0.16);
         },
         pickup: function (t0, win, spb, ch, V) {
           V = V == null ? 1 : V;
           castanet(t0, 0.26 * V); castanet(t0 + win * 0.3, 0.3 * V); castanet(t0 + win * 0.55, 0.34 * V);
-          handClap(t0 + win * 0.72, 0.38 * V, 0.18);
+          handClap(t0 + win * 0.72, 0.38 * V, 0.12);
           strumChord(ch, t0 + win * 0.8, 0.12 * V, { gap: 0.006, bright: true, dur: 0.5 });
         }
       },
@@ -3277,13 +3319,13 @@
           }
           if (b === 1 || b === 3 || b === 5) taikoKa(t, 0.34 * V);
           if (b === 6) { taikoDon(t, true, 1.05 * V); if (ctx.peak) crashHit(t, 0.12 * V); }
-          if (I >= 0.60 && (b === 1 || b === 4)) kaneBell(t, 0.11 * V);
+          if (I >= 0.65 && (b === 1 || b === 4)) kaneBell(t, 0.08 * V);
           if (I >= 0.65 && (b === 0 || b === 4)) bassNote(rootOf(ch), t, 0.26 * V, curSpb * 1.4, "warm");
-          if (b === 0 && ctx.peak) crowdSwell(t, curSpb * 5, 0.075 * V);
+          if (b === 0 && ctx.peak) crowdSwell(t, curSpb * 4, 0.05 * V);
           if (mel) {
             var f = noteFreq(mel);
-            fluteLead(f, t, 0.21 * V, curSpb * 0.92);
-            if (I >= 0.45) ksPluck(f / 2, t, 0.13 * V, true, 0.4, 0.22); /* shamisen under the flute */
+            fluteLead(f, t, 0.23 * V, curSpb * 0.88);
+            if (I >= 0.55) ksPluck(f / 2, t, 0.09 * V, true, 0.32, 0.12); /* shamisen under the flute */
           }
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
@@ -3292,7 +3334,7 @@
           if (ctx.breakdown) { if (s === 2) shimeHit(t, 0.16 * V); return; }
           if (I >= 0.55 && (s === 1 || s === 3)) shimeHit(t, (ctx.big ? 0.2 : 0.15) * V);
           if (s === 2 && I >= 0.65 && (b === 1 || b === 5)) taikoKa(t, 0.22 * V);
-          if (s === 2 && ctx.big) ksPluck(chordFreqs(ch)[b % 3] * 2, t, 0.06 * V, true, 0.35, 0.2);
+          if (s === 2 && ctx.peak) ksPluck(chordFreqs(ch)[b % 3] * 2, t, 0.05 * V, true, 0.28, 0.12);
           if (b === 6 && s >= 2 && I >= 0.60) taikoKa(t, 0.26 * V);
         },
         pickup: function (t0, win, spb, ch, V) {
@@ -3316,25 +3358,25 @@
             rhodesChord(ch, t, 0.09 * V, curSpb * 2.4);
           }
           if (I >= 0.42) hatHit(t + lay, 0.075 * V, b === 3);
-          if (b === 0) rhodesChord(ch, t, 0.105 * V, curSpb * 6.2);
-          if (b === 4 && I >= 0.55) rhodesChord(ch, t + curSpb * 0.5, 0.07 * V, curSpb * 2.6);
+          if (b === 0) rhodesChord(ch, t, 0.09 * V, curSpb * 4.2);
+          if (b === 4 && I >= 0.55) rhodesChord(ch, t + curSpb * 0.5, 0.06 * V, curSpb * 2.0);
           /* bittersweet undercurrent: a soft pad blooms under the
              quiet groups, gone again when the groove swells */
           if (b === 0 && I < 0.55)
-            chordFreqs(ch).forEach(function (f) { padTone(f * 2, t, curSpb * 6.5, 0.02 * V); });
-          if (I >= 0.34 && b === 0) bassNote(root, t, 0.36 * V, curSpb * 1.7, "warm");
+            chordFreqs(ch).forEach(function (f) { padTone(f * 2, t, curSpb * 5, 0.013 * V); });
+          if (I >= 0.34 && b === 0) bassNote(root, t, 0.36 * V, curSpb * 1.25, "warm");
           if (I >= 0.50 && b === 3) bassNote(root * 1.498, t, 0.28 * V, curSpb * 1.1, "warm");
           if (I >= 0.65 && b === 5) bassNote(root * 2, t, 0.2 * V, curSpb * 0.7, "warm");
-          if (ctx.big && (b === 2 || b === 5)) strumChord(ch, t, 0.05 * V, { up: true, dur: 0.7, wet: 0.3 });
-          if (Math.random() < 0.55) noiseVoice(t + Math.random() * curSpb * 0.7, 0.012, "highpass", 3400, 0.028 * V, {});
+          if (ctx.peak && (b === 2 || b === 5)) strumChord(ch, t, 0.045 * V, { up: true, dur: 0.55, wet: 0.18 });
+          if (Math.random() < 0.3) noiseVoice(t + Math.random() * curSpb * 0.7, 0.012, "highpass", 3400, 0.018 * V, {});
           if (ctx.herTarget) { /* her beat harmonizes on the Rhodes, tucked in */
             rhodesNote(chordFreqs(ch)[1] * 4, t, 0.08 * V, curSpb * 1.2);
-            oscVoice("sine", chordFreqs(ch)[2] * 4, t, 0.24, 0.03 * V, { wet: 0.45, attack: 0.03 });
+            oscVoice("sine", chordFreqs(ch)[2] * 4, t, 0.22, 0.026 * V, { wet: 0.25, attack: 0.03 });
           }
           if (mel) {
             var f = noteFreq(mel);
-            rhodesNote(f, t, 0.23 * V, curSpb * 1.55);
-            if (I >= 0.45) rhodesNote(f / 1.498, t, 0.075 * V, curSpb * 1.3); /* the duet line under his */
+            rhodesNote(f, t, 0.25 * V, curSpb * 1.35);
+            if (I >= 0.55) rhodesNote(f / 1.498, t, 0.055 * V, curSpb * 1.1); /* the duet line under his */
           }
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
@@ -3345,8 +3387,8 @@
           if (s === 2 && I >= 0.60 && b === 2) kick(t, 0.52 * V, "dusty"); /* syncopated boom */
           if (s === 3 && I >= 0.65 && (b === 1 || b === 4)) snareHit(t + swing, 0.09 * V, "brush"); /* ghost */
           if (s === 2 && I >= 0.60 && b === 0) bassNote(rootOf(ch) * 2, t, 0.16 * V, curSpb * 0.5, "warm");
-          if (s === 2 && ctx.big) rhodesNote(chordFreqs(ch)[(b + 2) % 4] * 2, t, 0.055 * V, curSpb * 0.9);
-          if (Math.random() < 0.3) noiseVoice(t, 0.01, "highpass", 3000, 0.02 * V, {});
+          if (s === 2 && ctx.peak) rhodesNote(chordFreqs(ch)[(b + 2) % 4] * 2, t, 0.05 * V, curSpb * 0.75);
+          if (Math.random() < 0.15) noiseVoice(t, 0.01, "highpass", 3000, 0.014 * V, {});
         },
         pickup: function (t0, win, spb, ch, V) {
           V = V == null ? 1 : V;
@@ -3366,20 +3408,20 @@
           tickHit(t, (b === 0 || b === 6 ? 0.16 : 0.1) * V, b === 6);
           if (b === 0) {
             if (I >= 0.55) tomHit(t, 0.55 * V, 118);
-            if (I >= 0.40) pianoChord(ch, t, 0.11 * V, curSpb * 2.2);
+            if (I >= 0.40) pianoChord(ch, t, 0.1 * V, curSpb * 1.6);
           }
           if (b === 6) {
             if (I >= 0.55) tomHit(t, 0.72 * V, 132);
-            pianoChord(ch, t, 0.13 * V, curSpb * 2.4);
+            pianoChord(ch, t, 0.12 * V, curSpb * 1.8);
           }
           if (b === 5 && I >= 0.50) pianoChord(ch, t, 0.1 * V, curSpb * 1.1); /* the held breath */
           var bassPat = [1, 1, 0, 1.498, 0, 0.944, 1];
           if (bassPat[b]) bassNote(root * bassPat[b], t, 0.4 * V, 0.17, "muted");
           if (I >= 0.60 && (b === 1 || b === 3)) noiseVoice(t, 0.16, "bandpass", 2600, 0.045 * V, { q: 0.7, attack: 0.05 });
           if (I >= 0.55) hatHit(t, 0.04 * V, false);
-          if (b === 0 && I >= 0.60) stringSwell(ch, t, (ctx.big ? 0.042 : 0.03) * V, curSpb * 6.6);
-          if (b === 5 && ctx.big) stringSwell(ch, t, 0.05 * V, curSpb * 1.9);
-          if (mel) pianoNote(noteFreq(mel), t, 0.25 * V, curSpb * 1.6);
+          if (b === 0 && I >= 0.60) stringSwell(ch, t, (ctx.big ? 0.028 : 0.02) * V, curSpb * 5);
+          if (b === 5 && ctx.big) stringSwell(ch, t, 0.034 * V, curSpb * 1.7);
+          if (mel) pianoNote(noteFreq(mel), t, 0.27 * V, curSpb * 1.35);
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, root = rootOf(ch);
@@ -3388,10 +3430,10 @@
           tickHit(t, (s === 2 ? 0.11 : 0.055) * V * (b === 5 ? 1.35 : 1), s === 2);
           if (I < 0.45 && s !== 2) return; /* tiptoe: 8ths only while sneaking */
           var pat = [1, 2, 1];
-          bassNote(root * pat[s - 1] * (b === 5 && s === 3 ? 0.944 : 1), t, 0.24 * V, 0.12, "muted");
+          bassNote(root * pat[s - 1] * (b === 5 && s === 3 ? 0.944 : 1), t, 0.2 * V, 0.11, "muted");
           if (s === 2 && I >= 0.55 && (b === 0 || b === 3))
-            ksPluck(chordFreqs(ch)[1] * 2, t, 0.07 * V, true, 0.32, 0.25); /* pizzicato tiptoe */
-          if (s === 3 && ctx.big) pianoNote(chordFreqs(ch)[2] * 2, t, 0.05 * V, curSpb * 0.7);
+            ksPluck(chordFreqs(ch)[1] * 2, t, 0.06 * V, true, 0.26, 0.14); /* pizzicato tiptoe */
+          if (s === 3 && ctx.peak) pianoNote(chordFreqs(ch)[2] * 2, t, 0.045 * V, curSpb * 0.6);
         },
         pickup: function (t0, win, spb, ch, V) {
           V = V == null ? 1 : V;
@@ -3434,28 +3476,28 @@
           hatHit(t, 0.085 * V, b === 2);
           /* Reese bass, front and centre: long root swells, a fifth
              lift mid-group, an octave stab into the target */
-          if (b === 0) bassNote(root, t, 0.44 * V, curSpb * (ctx.breakdown ? 1.8 : 3.3), "reese");
+          if (b === 0) bassNote(root, t, 0.44 * V, curSpb * (ctx.breakdown ? 1.6 : 2.6), "reese");
           if (b === 3 && I >= 0.60) bassNote(root * 1.498, t, 0.36 * V, curSpb * 1.1, "reese");
-          if (b === 4 && !ctx.breakdown) bassNote(root * (g % 2 ? 0.891 : 1), t, 0.42 * V, curSpb * 2.5, "reese");
+          if (b === 4 && !ctx.breakdown) bassNote(root * (g % 2 ? 0.891 : 1), t, 0.42 * V, curSpb * 2.0, "reese");
           if (b === 6 && I >= 0.65) bassNote(root * 2, t, 0.30 * V, curSpb * 0.9, "reese");
-          if (ctx.big && (b === 0 || b === 4)) stringStab(ch, t, 0.1 * V, 0.2); /* rave stab */
-          if (ctx.fill && b === 0) riser(t, curSpb * 6.4, 0.07 * V);
+          if (ctx.big && (b === 0 || b === 4)) stringStab(ch, t, 0.08 * V, 0.18); /* rave stab */
+          if (ctx.fill && b === 0) riser(t, curSpb * 6.4, 0.05 * V);
           if (mel) {
             var hold = ctx.isTarget && ctx.mech === "holdfreeze";
-            leadSaw(noteFreq(mel), t, 0.17 * V, hold ? curSpb * 2.1 : curSpb * 0.55,
-              { cutoff: 3200, vib: hold, echo: 0.22 });
+            leadSaw(noteFreq(mel), t, 0.19 * V, hold ? curSpb * 2.1 : curSpb * 0.5,
+              { cutoff: 3200, vib: hold, echo: 0.14 });
           }
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, fs = chordFreqs(ch), root = rootOf(ch);
           if (ctx.freeze) {
-            if (s === 2) oscVoice("sine", fs[b % fs.length] * 4, t, 0.3, 0.045 * V, { wet: 0.7 });
+            if (s === 2) oscVoice("sine", fs[b % fs.length] * 4, t, 0.28, 0.04 * V, { wet: 0.35 });
             return;
           }
           /* 16th hats with accents and open offbeats once driving;
              8ths only in the intro so the drop has somewhere to go */
           if (I >= 0.55 || s === 2)
-            hatHit(t, (s === 2 ? 0.11 : 0.06) * V, s === 2 && b % 2 === 0);
+            hatHit(t, (s === 2 ? 0.1 : 0.045) * V, s === 2 && b % 2 === 0);
           if (ctx.fill && b === 5) { /* amen roll into the lift */
             snareHit(t, (0.2 + s * 0.13) * V, "crack");
             if (s === 2) kick(t, 0.7 * V, "punch");
@@ -3464,13 +3506,13 @@
           if (s === 2 && b === 2) kick(t, 0.86 * V, "punch"); /* the two-step skip */
           if (s === 2 && I >= 0.80 && b === 5) kick(t, 0.78 * V, "punch");
           if (I >= 0.65 && ((s === 3 && b === 0) || (s === 1 && b === 3) || (s === 3 && b === 4)))
-            snareHit(t, 0.15 * V, "crack"); /* amen ghost snares */
+            snareHit(t, 0.12 * V, "crack"); /* amen ghost snares */
           if (s === 2 && b === 1 && !ctx.breakdown)
             bassNote(root * 2, t, 0.22 * V, 0.13, "reese"); /* Reese octave chop */
           if (s === 3 && I >= 0.75 && b === 5)
             bassNote(root * 1.498, t, 0.20 * V, 0.12, "reese");
           if (ctx.big && (s === 1 || s === 3))
-            leadSaw(fs[(b * 2 + s) % fs.length] * 2, t, 0.05 * V, curSpb * 0.32, { cutoff: 3800, echo: 0.3 });
+            leadSaw(fs[(b * 2 + s) % fs.length] * 2, t, 0.045 * V, curSpb * 0.3, { cutoff: 3800, echo: 0.18 });
         },
         pickup: function (t0, win, spb, ch, V) {
           V = V == null ? 1 : V;
@@ -3493,22 +3535,22 @@
           var V = ctx.vol, I = ctx.inten, root = rootOf(ch);
           /* warm sunset pad, the whole group glowing */
           if (b === 0) {
-            chordFreqs(ch).forEach(function (f) { padTone(f * 2, t, curSpb * 6.8, 0.030 * V); });
-            if (ctx.peak) { crowdSwell(t, curSpb * 6, 0.09 * V); crashHit(t, 0.16 * V); }
+            chordFreqs(ch).forEach(function (f) { padTone(f * 2, t, curSpb * 5.5, 0.02 * V); });
+            if (ctx.peak) { crowdSwell(t, curSpb * 5, 0.06 * V); crashHit(t, 0.14 * V); }
           }
           /* hazy guitar: long wet strums, not power chords */
-          if (b === 0 || b === 4) strumChord(ch, t, 0.085 * V, { dur: 1.5, wet: 0.5, gap: 0.02 });
-          if (b === 2 && I >= 0.70) strumChord(ch, t, 0.055 * V, { up: true, dur: 1.1, wet: 0.5, gap: 0.018 });
+          if (b === 0 || b === 4) strumChord(ch, t, 0.085 * V, { dur: 1.1, wet: 0.32, gap: 0.02 });
+          if (b === 2 && I >= 0.70) strumChord(ch, t, 0.05 * V, { up: true, dur: 0.85, wet: 0.32, gap: 0.018 });
           /* laid-back drums, layered in with the arc: the quiet
              reunion is guitar, pad, bass and heartbeat alone */
           if (I >= 0.45 && (b === 0 || b === 4)) kick(t, 0.62 * V, "round");
-          if (I >= 0.55 && (b === 2 || b === 5)) { snareHit(t, 0.36 * V, "crack"); if (ctx.peak) handClap(t, 0.22 * V, 0.45); }
+          if (I >= 0.55 && (b === 2 || b === 5)) { snareHit(t, 0.36 * V, "crack"); if (ctx.peak) handClap(t, 0.18 * V, 0.25); }
           if (I >= 0.80 && (b === 1 || b === 3)) tambHit(t, 0.05 * V);
           if (b === 6 && I >= 0.45) {
             kick(t, 0.74 * V, "round");
-            if (ctx.isTarget && ctx.peak) { crashHit(t, 0.16 * V); handClap(t, 0.34 * V, 0.45); }
+            if (ctx.isTarget && ctx.peak) { crashHit(t, 0.14 * V); handClap(t, 0.28 * V, 0.25); }
           }
-          if (ctx.isTarget && b === 4 && ctx.peak) { crashHit(t, 0.12 * V); handClap(t, 0.3 * V, 0.45); }
+          if (ctx.isTarget && b === 4 && ctx.peak) { crashHit(t, 0.11 * V); handClap(t, 0.25 * V, 0.25); }
           if (I >= 0.50) hatHit(t, 0.05 * V, b % 2 === 0);
           /* smooth groovy bass: round, syncopated, always moving */
           if (b === 0) bassNote(root, t, 0.42 * V, curSpb * 1.6, "warm");
@@ -3521,15 +3563,15 @@
             var f = noteFreq(mel);
             /* the tune floats: hazy guitar first, a soft voice-like
                sine over it, saw only joining at the peaks */
-            ksPluck(f, t, 0.17 * V, false, 1.0, 0.5);
-            oscVoice("sine", f, t, curSpb * 0.95, 0.09 * V, { wet: 0.55, attack: 0.035, echo: 0.3 });
-            oscVoice("sine", f * 2, t, 0.4, 0.035 * V, { wet: 0.6, attack: 0.04 });
-            if (I >= 0.75) leadSaw(f, t, 0.10 * V, curSpb * 0.9, { cutoff: 2000, vib: true, echo: 0.3, wet: 0.45 });
-            if (ctx.peak) leadSaw(f * 1.498, t, 0.055 * V, curSpb * 0.8, { cutoff: 2000, wet: 0.45 });
+            ksPluck(f, t, 0.19 * V, false, 0.8, 0.3);
+            oscVoice("sine", f, t, curSpb * 0.9, 0.1 * V, { wet: 0.3, attack: 0.035, echo: 0.18 });
+            oscVoice("sine", f * 2, t, 0.34, 0.025 * V, { wet: 0.3, attack: 0.04 });
+            if (I >= 0.75) leadSaw(f, t, 0.09 * V, curSpb * 0.85, { cutoff: 2000, vib: true, echo: 0.18, wet: 0.25 });
+            if (ctx.peak) leadSaw(f * 1.498, t, 0.045 * V, curSpb * 0.75, { cutoff: 2000, wet: 0.25 });
           }
           if (ctx.last && b === 6) { /* the last hit of the story */
-            crashHit(t, 0.34); crowdSwell(t, 2.6, 0.16);
-            strumChord(ch, t, 0.14, { dur: 2.4, wet: 0.55, gap: 0.025 });
+            crashHit(t, 0.3); crowdSwell(t, 2.2, 0.11);
+            strumChord(ch, t, 0.14, { dur: 1.9, wet: 0.35, gap: 0.025 });
             [1, 1.26, 1.498, 2].forEach(function (r, i) {
               padTone(root * 4 * r, t + i * 0.05, 2.4, 0.055);
             });
@@ -3537,23 +3579,25 @@
         },
         sub: function (g, b, s, t, mel, ch, ctx) {
           var V = ctx.vol, I = ctx.inten, fs = chordFreqs(ch), root = rootOf(ch);
-          if (I >= 0.50) shakerHit(t, (s === 2 ? 0.05 : 0.032) * V);
-          /* hazy arpeggio: chord tones ringing through reverb */
-          ksPluck(fs[(b * 2 + s) % fs.length] * 2, t, 0.05 * V, false, 0.9, 0.55);
+          if (s === 2 ? I >= 0.50 : I >= 0.85) shakerHit(t, (s === 2 ? 0.045 : 0.026) * V);
+          /* guitar arpeggio: 8ths normally, full 16ths only at the
+             peaks, short and mostly dry so each note is distinct */
+          if (s === 2 || I >= 0.85)
+            ksPluck(fs[(b * 2 + s) % fs.length] * 2, t, 0.042 * V, false, 0.6, 0.32);
           if (s === 2 && I >= 0.85)
-            oscVoice("sine", fs[(b + 2) % fs.length] * 4, t, 0.5, 0.025 * V, { wet: 0.65, echo: 0.35, attack: 0.02 });
+            oscVoice("sine", fs[(b + 2) % fs.length] * 4, t, 0.42, 0.02 * V, { wet: 0.35, echo: 0.2, attack: 0.02 });
           /* bass groove in the gaps: octave pops and fifth slides */
           if (s === 2 && b === 1) bassNote(root * 2, t, 0.24 * V, curSpb * 0.45, "warm");
           if (s === 3 && b === 3) bassNote(root * 1.498, t, 0.22 * V, curSpb * 0.4, "warm");
           if (s === 2 && b === 4) bassNote(root * 2, t, 0.22 * V, curSpb * 0.45, "warm");
           if (s === 2 && I >= 0.80 && (b === 2 || b === 5)) mutedChuck(t, 0.07 * V);
           if (ctx.fill && b === 5) tomHit(t, (0.26 + s * 0.10) * V, 210 - s * 34);
-          if (s === 2 && b === 3 && ctx.peak) handClap(t, 0.18 * V, 0.45);
+          if (s === 2 && b === 3 && ctx.peak) handClap(t, 0.15 * V, 0.25);
         },
         pickup: function (t0, win, spb, ch, V) {
           V = V == null ? 1 : V;
-          crowdSwell(t0, win * 1.1, 0.13 * V);
-          strumChord(ch, t0 + win * 0.3, 0.09 * V, { dur: 1.2, wet: 0.5, gap: 0.02 });
+          crowdSwell(t0, win * 1.1, 0.09 * V);
+          strumChord(ch, t0 + win * 0.3, 0.09 * V, { dur: 0.95, wet: 0.32, gap: 0.02 });
           snareHit(t0 + win * 0.6, 0.32 * V, "crack"); snareHit(t0 + win * 0.8, 0.42 * V, "crack");
           crashHit(t0 + win * 0.92, 0.14 * V);
         }
@@ -4800,11 +4844,11 @@
       }
     }
     /* ---- press cue + hold bar ----
-       A small soft ring marks the dot to press; a faint approach
-       ring drifts in and settles on it on the beat. Deliberately
-       gentle — Pintai found the big cyan NOW! version aggressive.
-       Holds add a small "hold" label and the bar: empty before,
-       filling while held, ending at a marked RELEASE. */
+       A clean crisp ring marks the dot to press — sharp edges,
+       no outer aura or blurred halo — and a thin approach ring
+       drifts in and settles on it on the beat. Holds add a
+       small "hold" label and the bar: empty before, filling
+       while held, ending at a marked RELEASE. */
     function approachDurFor(tg) {
       var lb = (tg.group - game.grpOffset) * GROUP_BEATS + tg.beatIdx;
       return Math.max(0.55, Math.min(1.25, 2 * game.spbAt(lb)));
@@ -5219,12 +5263,10 @@
           if (nowAdj - tg.time > game.winHit) continue;
           var laneY = tg.row === "her" ? laneHer : laneMe;
           var rr = Math.max(7, H * 0.085) * (Math.abs(tg.time - nowAdj) <= game.winHit ? 1.15 : 1);
-          ctx2d.strokeStyle = "rgba(106,169,196,0.9)";
+          ctx2d.strokeStyle = "rgba(106,169,196,0.95)";
           ctx2d.lineWidth = Math.max(2, W / 360);
-          ctx2d.shadowColor = "rgba(106,169,196,0.5)";
-          ctx2d.shadowBlur = 6;
+          ctx2d.shadowBlur = 0; /* crisp ring, no aura */
           ctx2d.beginPath(); ctx2d.arc(pressX, laneY, rr, 0, Math.PI * 2); ctx2d.stroke();
-          ctx2d.shadowBlur = 0;
           break;
         }
       }
