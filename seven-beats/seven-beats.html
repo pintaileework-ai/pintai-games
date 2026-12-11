@@ -1998,10 +1998,10 @@
     var OUTFITS = {
       1: { p: {}, k: {} },
       2: { p: { top: "vest" }, k: { jewel: true } },
-      3: { p: { head: "band" }, k: { hair: "ponytail", acc: "sticks" } },
+      3: { p: { head: "band" }, k: { acc: "sticks" } },
       4: { p: { top: "hoodie", acc: "controller", bag: false }, k: { top: "sweater", acc: "controller" } },
       5: { p: { top: "blazer", lanyard: true }, k: { top: "blazer" } },
-      6: { p: { head: "band", bottom: "shorts", bag: false }, k: { hair: "ponytail", bottom: "shorts" } },
+      6: { p: { head: "band", bottom: "shorts", bag: false }, k: { bottom: "shorts" } },
       7: { p: { top: "jacket", acc: "glow", bag: false }, k: { top: "sparkle", shades: "up", acc: "glow" } }
     };
     /* mid-song speech bubbles: { levelN: { groupIdx: { who, text } } } */
@@ -2309,8 +2309,12 @@
        reference — no photos. Pintai asked to go back to these.
        Pintai and Kelsey as proper game characters in one illustrated
        style, drawn from the hero drawing as reference: his pink-striped
-       shirt, gold-rimmed glasses and crossbody bag; her long dark hair,
-       black sunglasses, black knit over grey and cactus-print jeans.
+       BUTTON-UP shirt (collar, button placket, short sleeves — not a
+       t-shirt), gold-rimmed glasses, thin gold chain, hoop earring and
+       black crossbody bag; her long dark hair worn DOWN past her
+       shoulders with a centre part in every outfit (no ponytail, ever),
+       black sunglasses, gold hoops, black knit cardigan over a grey
+       shirt, black shoulder bag and cactus-print wide jeans.
        Outfits and expressions change with the scene. */
     var svgUid = 0;
     var SKIN_P = "#f2c297", SKIN_K = "#f6c9a0", HAIRK = "#2b2231", INK_D = "#26202a";
@@ -2343,33 +2347,75 @@
         s += '<rect x="71" y="278" width="20" height="48" fill="' + SKIN_P + '"/><rect x="109" y="278" width="20" height="48" fill="' + SKIN_P + '"/>';
       } else {
         s += '<rect x="68" y="238" width="26" height="90" rx="7" fill="#33507a"/><rect x="106" y="238" width="26" height="90" rx="7" fill="#2c4568"/>';
+        /* jeans detail: pocket stitching, seams, cargo pocket, cuffs */
+        s += '<path d="M70,248 Q82,256 92,250 M108,250 Q118,256 130,248" stroke="#7fa3c9" stroke-width="2" fill="none"/>';
+        s += '<path d="M81,262 L81,318 M119,262 L119,318" stroke="#28415f" stroke-width="2" fill="none" opacity="0.7"/>';
+        s += '<rect x="108" y="272" width="21" height="27" rx="3" fill="#2c4568" stroke="#7fa3c9" stroke-width="1.6"/><path d="M108,280 L129,280" stroke="#7fa3c9" stroke-width="1.6"/>';
+        s += '<rect x="68" y="316" width="26" height="10" fill="#2c4568"/><rect x="106" y="316" width="26" height="10" fill="#243a57"/>';
       }
-      s += '<rect x="62" y="324" width="34" height="13" rx="6" fill="#33313d"/><rect x="104" y="324" width="34" height="13" rx="6" fill="#33313d"/>';
-      /* torso base: white shirt with pink stripes */
+      /* black sneakers, white soles and laces */
+      s += '<rect x="62" y="322" width="34" height="15" rx="6" fill="#26232e"/><rect x="104" y="322" width="34" height="15" rx="6" fill="#26232e"/>';
+      s += '<rect x="62" y="333" width="34" height="5" rx="2.5" fill="#f4f1fa"/><rect x="104" y="333" width="34" height="5" rx="2.5" fill="#f4f1fa"/>';
+      s += '<path d="M72,326 L86,326 M72,330 L86,330 M114,326 L128,326 M114,330 L128,330" stroke="#f4f1fa" stroke-width="1.8" stroke-linecap="round"/>';
+      /* torso base: his pink-and-white VERTICAL striped button-up shirt */
       s += '<clipPath id="' + uid + '"><rect x="56" y="116" width="88" height="128" rx="20"/></clipPath>';
       s += '<rect x="56" y="116" width="88" height="128" rx="20" fill="#fff7f9"/>';
       s += '<g clip-path="url(#' + uid + ')">';
-      for (var y = 126; y < 244; y += 17) s += '<rect x="56" y="' + y + '" width="88" height="8.5" fill="#f28bab"/>';
+      for (var sx = 60; sx < 144; sx += 13) {
+        s += '<rect x="' + sx + '" y="116" width="5.5" height="128" fill="#f28bab" opacity="0.85"/>';
+        s += '<rect x="' + (sx + 8) + '" y="116" width="1.6" height="128" fill="#b9c6dd" opacity="0.8"/>';
+      }
       if (top === "vest" || top === "blazer" || top === "jacket") {
         var panel = top === "vest" ? "#3a3348" : top === "blazer" ? "#2f2b3d" : "#1f1b2c";
         s += '<rect x="56" y="116" width="27" height="128" fill="' + panel + '"/><rect x="117" y="116" width="27" height="128" fill="' + panel + '"/>';
         s += '<path d="M83,116 L100,150 L117,116 L117,132 L100,164 L83,132 Z" fill="' + panel + '" opacity="0.92"/>';
+        s += '<path d="M83,132 L100,164 L117,132" stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none"/>';
       }
       if (top === "hoodie") {
-        s += '<rect x="56" y="116" width="88" height="66" fill="#707a88"/>';
-        s += '<rect x="86" y="182" width="28" height="40" rx="6" fill="#646e7c"/>';
+        s += '<rect x="56" y="116" width="88" height="128" fill="#707a88"/>';
+        s += '<rect x="74" y="196" width="52" height="38" rx="8" fill="#646e7c"/>';
+        s += '<path d="M82,196 L74,234 M118,196 L126,234" stroke="#59636f" stroke-width="2.4"/>';
       }
       s += "</g>";
+      if (top === "hoodie") {
+        s += '<path d="M90,120 L88,146 M110,120 L112,146" stroke="#e8ecf2" stroke-width="3" stroke-linecap="round"/><circle cx="88" cy="149" r="2.6" fill="#c9ccd6"/><circle cx="112" cy="149" r="2.6" fill="#c9ccd6"/>';
+      } else {
+        /* button-up details: grey undershirt V, collar points, placket
+           with buttons down the front, chest pocket, thin gold chain */
+        var placketY = top === "stripes" ? 132 : 162;
+        if (top === "stripes") s += '<path d="M89,114 L111,114 L100,134 Z" fill="#9aa3ad"/>';
+        s += '<rect x="96.5" y="' + placketY + '" width="7" height="' + (244 - placketY) + '" fill="rgba(255,255,255,0.65)" stroke="#e8a7bd" stroke-width="1.2"/>';
+        var btnYs = top === "stripes" ? [146, 168, 192, 214, 234] : [176, 198, 220, 236];
+        for (var bi = 0; bi < btnYs.length; bi++)
+          s += '<circle cx="100" cy="' + btnYs[bi] + '" r="2.7" fill="#ffffff" stroke="#d97b9c" stroke-width="1.3"/>';
+        if (top === "stripes") s += '<rect x="113" y="150" width="21" height="23" rx="2" fill="rgba(255,255,255,0.35)" stroke="#e8a7bd" stroke-width="1.6"/><path d="M113,157 L134,157" stroke="#e8a7bd" stroke-width="1.4"/>';
+        if (top !== "jacket") {
+          s += '<path d="M82,112 L100,134 L85,143 L71,118 Z" fill="#fff7f9" stroke="#e8a7bd" stroke-width="1.6"/>';
+          s += '<path d="M118,112 L100,134 L115,143 L129,118 Z" fill="#fff7f9" stroke="#e8a7bd" stroke-width="1.6"/>';
+          s += '<path d="M78,118 L88,136 M122,118 L112,136" stroke="#f28bab" stroke-width="2.4" opacity="0.8"/>';
+        }
+        if (top === "stripes" || top === "vest")
+          s += '<path d="M85,124 Q100,143 115,124" stroke="#d99a16" stroke-width="2.2" fill="none"/><circle cx="100" cy="140" r="2.4" fill="#d99a16"/>';
+      }
       if (o.lanyard) s += '<path d="M88,118 L100,152 L112,118" stroke="#374151" stroke-width="4" fill="none"/><rect x="92" y="150" width="16" height="22" rx="3" fill="#f2b63c" stroke="#b97f0e" stroke-width="1.5"/>';
-      /* arms */
-      var sleeve = top === "hoodie" ? "#707a88" : (top === "vest" || top === "blazer" || top === "jacket") ? "#3a3348" : "#f7a8bc";
+      /* arms: SHORT striped sleeves with a cuff hem on the button-up,
+         longer sleeves on the other outfits */
+      var sleeve = top === "hoodie" ? "#707a88" : (top === "vest" || top === "blazer" || top === "jacket") ? "#3a3348" : "#fff7f9";
       if (top === "jacket") sleeve = "#1f1b2c";
-      s += '<g transform="rotate(7 60 128)"><rect x="42" y="122" width="21" height="54" rx="10" fill="' + sleeve + '"/><rect x="45" y="170" width="16" height="46" rx="8" fill="' + SKIN_P + '"/></g>';
-      s += '<g transform="rotate(-7 140 128)"><rect x="137" y="122" width="21" height="54" rx="10" fill="' + sleeve + '"/><rect x="139" y="170" width="16" height="46" rx="8" fill="' + SKIN_P + '"/></g>';
-      /* crossbody bag */
+      var sleeveH = top === "stripes" ? 38 : 54;
+      var foreY = 122 + sleeveH - 6, foreH = 216 - foreY;
+      var sleeveStripesL = "", sleeveStripesR = "";
+      if (top === "stripes") {
+        sleeveStripesL = '<rect x="48" y="122" width="4.5" height="38" fill="#f28bab" opacity="0.85"/><rect x="56" y="122" width="4.5" height="38" fill="#f28bab" opacity="0.85"/><rect x="42" y="152" width="21" height="7" fill="#fbd3df"/>';
+        sleeveStripesR = '<rect x="143" y="122" width="4.5" height="38" fill="#f28bab" opacity="0.85"/><rect x="151" y="122" width="4.5" height="38" fill="#f28bab" opacity="0.85"/><rect x="137" y="152" width="21" height="7" fill="#fbd3df"/>';
+      }
+      s += '<g transform="rotate(7 60 128)"><rect x="42" y="122" width="21" height="' + sleeveH + '" rx="10" fill="' + sleeve + '"/>' + sleeveStripesL + '<rect x="45" y="' + foreY + '" width="16" height="' + foreH + '" rx="8" fill="' + SKIN_P + '"/></g>';
+      s += '<g transform="rotate(-7 140 128)"><rect x="137" y="122" width="21" height="' + sleeveH + '" rx="10" fill="' + sleeve + '"/>' + sleeveStripesR + '<rect x="139" y="' + foreY + '" width="16" height="' + foreH + '" rx="8" fill="' + SKIN_P + '"/></g>';
+      /* black crossbody bag: wide strap with a buckle, flap and clasp */
       if (o.bag !== false) {
-        s += '<path d="M64,124 L132,214" stroke="#8a6844" stroke-width="7" stroke-linecap="round"/>';
-        s += '<rect x="114" y="202" width="47" height="37" rx="7" fill="#9c774e"/><rect x="114" y="202" width="47" height="15" rx="7" fill="#85643f"/><circle cx="137" cy="209" r="3" fill="#f2b63c"/>';
+        s += '<path d="M64,124 L132,214" stroke="#211d28" stroke-width="8" stroke-linecap="round"/>';
+        s += '<g transform="rotate(53 98 169)"><rect x="90" y="162" width="16" height="13" rx="2" fill="none" stroke="#c9ccd6" stroke-width="3"/></g>';
+        s += '<rect x="112" y="200" width="50" height="40" rx="8" fill="#26222e"/><rect x="112" y="200" width="50" height="16" rx="8" fill="#17141f"/><path d="M112,216 L162,216" stroke="#454052" stroke-width="2"/><circle cx="137" cy="209" r="3" fill="#f2b63c"/>';
       }
       /* accessories held */
       if (o.acc === "controller") s += '<rect x="76" y="196" width="48" height="21" rx="10" fill="#26232e"/><circle cx="88" cy="206" r="3" fill="#e63950"/><circle cx="112" cy="206" r="3" fill="#3ecf9a"/><rect x="97" y="202" width="6" height="8" fill="#4b4657"/>';
@@ -2379,15 +2425,22 @@
       s += '<circle cx="59" cy="60" r="7.5" fill="' + SKIN_P + '"/><circle cx="141" cy="60" r="7.5" fill="' + SKIN_P + '"/>';
       s += '<rect x="59" y="14" width="82" height="88" rx="32" fill="' + SKIN_P + '"/>';
       s += '<path d="M57,62 L57,36 Q59,4 100,4 Q141,4 143,36 L143,62 Q134,38 118,40 Q124,26 100,25 Q76,26 70,42 Q60,44 57,62 Z" fill="' + INK_D + '"/>';
-      if (o.head === "band") s += '<rect x="57" y="26" width="86" height="11" fill="#e63950"/>';
+      /* hair texture: a few strand strokes and sideburns */
+      s += '<path d="M72,22 Q86,13 102,14 M84,30 Q100,22 118,27 M66,34 Q74,26 86,24" stroke="#4a4258" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+      s += '<rect x="58" y="56" width="6" height="16" rx="3" fill="' + INK_D + '"/><rect x="136" y="56" width="6" height="16" rx="3" fill="' + INK_D + '"/>';
+      if (o.head === "band") s += '<rect x="57" y="26" width="86" height="11" fill="#e63950"/><circle cx="100" cy="31.5" r="3.4" fill="#fff"/>';
+      s += '<ellipse cx="74" cy="81" rx="6" ry="3.4" fill="#f28bab" opacity="0.35"/><ellipse cx="126" cy="81" rx="6" ry="3.4" fill="#f28bab" opacity="0.35"/>';
       s += browsPintai(expr);
       /* gold-rimmed glasses */
       s += '<rect x="65" y="51" width="33" height="27" rx="9" fill="rgba(255,255,255,0.10)" stroke="#d99a16" stroke-width="3.5"/>';
       s += '<rect x="102" y="51" width="33" height="27" rx="9" fill="rgba(255,255,255,0.10)" stroke="#d99a16" stroke-width="3.5"/>';
       s += '<path d="M98,60 L102,60 M65,58 L59,57 M135,58 L141,57" stroke="#d99a16" stroke-width="3.5" stroke-linecap="round"/>';
       s += '<circle cx="81" cy="65" r="3.4" fill="' + INK_D + '"/><circle cx="118" cy="65" r="3.4" fill="' + INK_D + '"/>';
+      s += '<path d="M70,56 L84,56 M107,56 L121,56" stroke="#ffffff" stroke-width="2.4" opacity="0.4" stroke-linecap="round"/>';
       s += '<path d="M100,70 Q104,76 100,80" stroke="#d99a5f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
       s += mouthPintai(expr);
+      /* small gold hoop earring */
+      s += '<circle cx="59" cy="70" r="3.6" fill="none" stroke="#d99a16" stroke-width="2.2"/>';
       s += "</svg>";
       return s;
     }
@@ -2413,50 +2466,79 @@
       var expr = o.expr || "smile";
       var top = o.top || "knit";
       var s = '<svg viewBox="0 0 200 360" role="img" aria-label="Kelsey">';
-      /* long hair behind everything (down) or a ponytail */
-      if (o.hair === "ponytail") {
-        s += '<rect x="52" y="6" width="96" height="120" rx="46" fill="' + HAIRK + '"/>';
-        s += '<path d="M138,26 Q172,60 162,128 Q158,158 146,166 Q152,110 128,52 Z" fill="' + HAIRK + '"/>';
-      } else {
-        s += '<rect x="42" y="6" width="116" height="256" rx="54" fill="' + HAIRK + '"/>';
-      }
+      /* long hair behind everything, worn DOWN past her shoulders in
+         every outfit — centre part, straight, framing her face.
+         No ponytail anywhere. */
+      s += '<rect x="42" y="6" width="116" height="256" rx="54" fill="' + HAIRK + '"/>';
+      s += '<path d="M52,60 Q48,160 54,248 M148,60 Q152,160 146,248" stroke="#4a3f57" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"/>';
       /* legs: cactus-print jeans */
       if (o.bottom === "shorts") {
         s += '<rect x="70" y="238" width="25" height="40" rx="6" fill="#476b9e"/><rect x="105" y="238" width="25" height="40" rx="6" fill="#476b9e"/>';
         s += cactus(82, 256, 0.8) + cactus(117, 250, 0.7);
         s += '<rect x="73" y="276" width="19" height="50" fill="' + SKIN_K + '"/><rect x="108" y="276" width="19" height="50" fill="' + SKIN_K + '"/>';
       } else {
-        s += '<rect x="70" y="238" width="25" height="90" rx="7" fill="#476b9e"/><rect x="105" y="238" width="25" height="90" rx="7" fill="#3f6191"/>';
-        s += cactus(82, 268, 0.95) + cactus(117, 292, 0.85) + cactus(80, 306, 0.7);
+        /* wide-leg cactus-print jeans: seams, cuffs, cacti all over */
+        s += '<rect x="67" y="238" width="29" height="90" rx="7" fill="#476b9e"/><rect x="104" y="238" width="29" height="90" rx="7" fill="#3f6191"/>';
+        s += '<path d="M81,252 L81,316 M118,252 L118,316" stroke="#35537c" stroke-width="2" opacity="0.7"/>';
+        s += cactus(80, 266, 0.95) + cactus(119, 262, 0.75) + cactus(117, 294, 0.9) + cactus(79, 304, 0.7);
+        s += '<rect x="67" y="316" width="29" height="10" fill="#3f6191"/><rect x="104" y="316" width="29" height="10" fill="#35537c"/>';
       }
       s += '<rect x="64" y="324" width="33" height="13" rx="6" fill="#f4f1fa"/><rect x="103" y="324" width="33" height="13" rx="6" fill="#f4f1fa"/><rect x="64" y="331" width="33" height="6" rx="3" fill="#f28bab"/><rect x="103" y="331" width="33" height="6" rx="3" fill="#f28bab"/>';
-      /* torso: grey shirt under a black knit */
+      s += '<path d="M74,328 L88,328 M113,328 L127,328" stroke="#c9ccd6" stroke-width="1.8" stroke-linecap="round"/>';
+      /* torso: grey button shirt under a black knit cardigan */
       s += '<rect x="70" y="122" width="60" height="120" rx="12" fill="#a7adb5"/>';
+      /* grey shirt detail: collar, placket and buttons */
+      s += '<path d="M86,116 L100,134 L90,140 L80,122 Z" fill="#8f96a0"/><path d="M114,116 L100,134 L110,140 L120,122 Z" fill="#8f96a0"/>';
+      s += '<path d="M100,140 L100,240" stroke="#8f96a0" stroke-width="2.2"/>';
+      s += '<circle cx="100" cy="158" r="2.4" fill="#6e757f"/><circle cx="100" cy="182" r="2.4" fill="#6e757f"/><circle cx="100" cy="206" r="2.4" fill="#6e757f"/><circle cx="100" cy="230" r="2.4" fill="#6e757f"/>';
       var knit = top === "blazer" ? "#2f2b3d" : "#23202b";
       s += '<rect x="54" y="114" width="31" height="130" rx="14" fill="' + knit + '"/><rect x="115" y="114" width="31" height="130" rx="14" fill="' + knit + '"/>';
       s += '<rect x="54" y="108" width="92" height="28" rx="14" fill="' + knit + '"/>';
       s += '<path d="M85,114 L100,146 L115,114 L115,128 L100,158 L85,128 Z" fill="' + knit + '"/>';
-      if (top === "sweater") s += '<rect x="54" y="108" width="92" height="136" rx="16" fill="#2c2836"/><rect x="70" y="122" width="60" height="120" rx="12" fill="#353040"/><path d="M85,114 L100,146 L115,114 L115,128 L100,158 L85,128 Z" fill="#2c2836"/>';
+      if (top === "knit" || top === "sparkle") {
+        /* knit texture: little chevron stitches down both cardigan panels,
+           plus the cardigan's own buttons along the front edges */
+        for (var ky = 140; ky < 238; ky += 13) {
+          s += '<path d="M62,' + ky + ' l4,4 l4,-4 M76,' + ky + ' l4,4 l4,-4 M116,' + ky + ' l4,4 l4,-4 M130,' + ky + ' l4,4 l4,-4" stroke="#454052" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+        }
+        s += '<circle cx="88" cy="168" r="2.6" fill="#4b4657"/><circle cx="88" cy="198" r="2.6" fill="#4b4657"/><circle cx="88" cy="228" r="2.6" fill="#4b4657"/>';
+        s += '<circle cx="112" cy="168" r="2.6" fill="#4b4657"/><circle cx="112" cy="198" r="2.6" fill="#4b4657"/><circle cx="112" cy="228" r="2.6" fill="#4b4657"/>';
+      }
+      if (top === "sweater") s += '<rect x="54" y="108" width="92" height="136" rx="16" fill="#2c2836"/><rect x="70" y="122" width="60" height="120" rx="12" fill="#353040"/><path d="M85,114 L100,146 L115,114 L115,128 L100,158 L85,128 Z" fill="#2c2836"/><path d="M62,150 L138,150 M62,176 L138,176 M62,202 L138,202" stroke="#454052" stroke-width="2" opacity="0.55"/>';
       if (top === "sparkle") s += '<g fill="#f2b63c"><circle cx="66" cy="140" r="2.4"/><circle cx="134" cy="160" r="2.4"/><circle cx="68" cy="196" r="2"/><circle cx="132" cy="120" r="2"/><circle cx="136" cy="214" r="2.2"/><circle cx="64" cy="228" r="1.8"/></g>';
       if (top === "blazer") s += '<rect x="90" y="168" width="15" height="20" rx="3" fill="#f2b63c" stroke="#b97f0e" stroke-width="1.4"/>';
-      /* necklace */
-      s += '<path d="M88,128 Q100,142 112,128" stroke="#d99a16" stroke-width="2.4" fill="none"/><circle cx="100" cy="140" r="3" fill="#d99a16"/>';
-      /* arms */
-      s += '<g transform="rotate(6 60 126)"><rect x="42" y="120" width="21" height="54" rx="10" fill="' + knit + '"/><rect x="45" y="168" width="16" height="46" rx="8" fill="' + SKIN_K + '"/></g>';
-      s += '<g transform="rotate(-6 140 126)"><rect x="137" y="120" width="21" height="54" rx="10" fill="' + knit + '"/><rect x="139" y="168" width="16" height="46" rx="8" fill="' + SKIN_K + '"/></g>';
+      /* jeans waistband peeking below the cardigan */
+      if (o.bottom !== "shorts") s += '<rect x="67" y="240" width="66" height="9" fill="#35537c"/><circle cx="100" cy="244.5" r="2.4" fill="#c9ccd6"/>';
+      /* gold necklace with a small pendant */
+      s += '<path d="M88,126 Q100,141 112,126" stroke="#d99a16" stroke-width="2.2" fill="none"/><circle cx="100" cy="139" r="3" fill="#d99a16"/><circle cx="100" cy="139" r="1.3" fill="#ffe1a1"/>';
+      /* arms, with ribbed knit cuffs */
+      s += '<g transform="rotate(6 60 126)"><rect x="42" y="120" width="21" height="54" rx="10" fill="' + knit + '"/><rect x="42" y="160" width="21" height="13" fill="#17141f"/><path d="M48,161 L48,172 M54,161 L54,172 M60,161 L60,172" stroke="#454052" stroke-width="1.6"/><rect x="45" y="170" width="16" height="44" rx="8" fill="' + SKIN_K + '"/></g>';
+      s += '<g transform="rotate(-6 140 126)"><rect x="137" y="120" width="21" height="54" rx="10" fill="' + knit + '"/><rect x="137" y="160" width="21" height="13" fill="#17141f"/><path d="M143,161 L143,172 M149,161 L149,172 M155,161 L155,172" stroke="#454052" stroke-width="1.6"/><rect x="139" y="170" width="16" height="44" rx="8" fill="' + SKIN_K + '"/></g>';
       if (o.acc === "sticks") s += '<g stroke="#d9a05b" stroke-width="4.5" stroke-linecap="round"><path d="M146,206 L172,164"/><path d="M152,210 L186,182"/></g><circle cx="146" cy="208" r="4.5" fill="' + SKIN_K + '"/>';
       if (o.acc === "controller") s += '<rect x="76" y="196" width="48" height="21" rx="10" fill="#26232e"/><circle cx="88" cy="206" r="3" fill="#3ecf9a"/><circle cx="112" cy="206" r="3" fill="#e63950"/><rect x="97" y="202" width="6" height="8" fill="#4b4657"/>';
       if (o.acc === "glow") s += '<circle cx="147" cy="196" r="6" fill="none" stroke="#7CFC9A" stroke-width="4"/><rect x="42" y="168" width="6" height="32" rx="3" fill="#7CFC9A" transform="rotate(16 45 184)"/>';
+      /* strands of her long hair falling in front of her chest */
+      s += '<path d="M66,58 Q58,138 63,206 Q66,216 72,208 Q68,132 73,64 Z" fill="' + HAIRK + '"/>';
+      s += '<path d="M134,58 Q142,138 137,206 Q134,216 128,208 Q132,132 127,64 Z" fill="' + HAIRK + '"/>';
+      s += '<path d="M67,80 Q63,140 66,196 M133,80 Q137,140 134,196" stroke="#4a3f57" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/>';
+      /* black shoulder bag on her main outfits */
+      if ((top === "knit" || top === "sparkle") && o.bottom !== "shorts") {
+        s += '<path d="M74,116 L56,196" stroke="#14121a" stroke-width="6" stroke-linecap="round"/>';
+        s += '<rect x="32" y="192" width="44" height="42" rx="8" fill="#1b1822"/><rect x="32" y="192" width="44" height="17" rx="8" fill="#100e16"/><path d="M32,209 L76,209" stroke="#454052" stroke-width="2"/><circle cx="54" cy="201" r="2.8" fill="#f2b63c"/>';
+      }
       /* head */
       s += '<rect x="89" y="92" width="22" height="26" fill="#eebd90"/>';
       s += '<rect x="62" y="16" width="76" height="86" rx="30" fill="' + SKIN_K + '"/>';
-      /* front hair + strands */
-      s += '<path d="M60,58 L60,34 Q62,4 100,4 Q138,4 140,34 L140,58 Q132,34 116,32 Q100,20 84,32 Q68,34 60,58 Z" fill="' + HAIRK + '"/>';
-      if (o.hair !== "ponytail") s += '<rect x="47" y="42" width="15" height="158" rx="7.5" fill="' + HAIRK + '"/><rect x="138" y="42" width="15" height="158" rx="7.5" fill="' + HAIRK + '"/>';
-      else s += '<rect x="50" y="42" width="13" height="66" rx="6.5" fill="' + HAIRK + '"/><rect x="137" y="42" width="13" height="66" rx="6.5" fill="' + HAIRK + '"/>';
-      /* earrings */
-      var er = o.jewel ? 4.6 : 3.4;
-      s += '<circle cx="60" cy="86" r="' + er + '" fill="#f2b63c"/><circle cx="140" cy="86" r="' + er + '" fill="#f2b63c"/>';
+      /* front hair: centre part, long straight strands framing her face
+         and falling past her shoulders — always down, every outfit */
+      s += '<path d="M60,58 L60,34 Q62,4 100,4 Q138,4 140,34 L140,58 Q134,30 118,28 Q106,26 100,17 Q94,26 82,28 Q66,30 60,58 Z" fill="' + HAIRK + '"/>';
+      s += '<path d="M100,5 L100,17" stroke="#eebd90" stroke-width="2.4" stroke-linecap="round"/>';
+      s += '<path d="M74,16 Q86,9 96,10 M126,16 Q114,9 104,10" stroke="#4a3f57" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+      s += '<rect x="47" y="42" width="15" height="164" rx="7.5" fill="' + HAIRK + '"/><rect x="138" y="42" width="15" height="164" rx="7.5" fill="' + HAIRK + '"/>';
+      s += '<path d="M54,60 L54,190 M146,60 L146,190" stroke="#4a3f57" stroke-width="2" stroke-linecap="round" opacity="0.8"/>';
+      /* gold hoop earrings */
+      var er = o.jewel ? 5 : 4;
+      s += '<circle cx="60" cy="88" r="' + er + '" fill="none" stroke="#d99a16" stroke-width="2.4"/><circle cx="140" cy="88" r="' + er + '" fill="none" stroke="#d99a16" stroke-width="2.4"/>';
       /* blush */
       s += '<ellipse cx="76" cy="80" rx="6.5" ry="3.6" fill="#f28bab" opacity="0.55"/><ellipse cx="124" cy="80" rx="6.5" ry="3.6" fill="#f28bab" opacity="0.55"/>';
       if (o.shades === "up") {
