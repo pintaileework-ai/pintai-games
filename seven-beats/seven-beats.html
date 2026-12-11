@@ -130,7 +130,7 @@
         display: flex; align-items: center; justify-content: center;
         font-family: "IBM Plex Mono", monospace; font-weight: 700; background: var(--panel-2);
       }
-      .beat-demo .dot.seven { background: var(--accent); border-color: var(--accent-deep); color: #fff; width: 46px; height: 46px; font-size: 1.15rem; }
+      .beat-demo .dot.seven { background: #dff6ff; border: 4px solid #00a8e8; color: #052a3d; width: 52px; height: 52px; font-size: 1.15rem; box-shadow: 0 0 0 3px #fff, 0 0 0 7px #00a8e8, 0 0 22px rgba(0,168,232,0.75); margin: 4px; }
       .keys { font-family: "IBM Plex Mono", monospace; background: var(--panel-2); border: 1.5px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; font-size: 0.85em; white-space: nowrap; }
       .skill-road { margin: 12px 0 2px; padding-left: 20px; line-height: 1.65; }
       .skill-road li { margin: 2px 0; }
@@ -269,10 +269,10 @@
         font-family: "IBM Plex Mono", monospace; font-weight: 700; transition: all 0.12s;
       }
       .demo-dot.lit { background: var(--ink); border-color: var(--ink); color: var(--panel); transform: scale(1.1); }
-      .demo-dot.hit { background: var(--accent); border-color: var(--accent-deep); color: #fff; transform: scale(1.32); box-shadow: 0 0 0 7px rgba(230,57,80,.18); }
+      .demo-dot.hit { background: #dff6ff; border-color: #00a8e8; color: #052a3d; transform: scale(1.32); box-shadow: 0 0 0 3px #fff, 0 0 0 7px #00a8e8, 0 0 22px rgba(0,168,232,0.75); }
       .demo-dot.her { border-color: var(--gold); }
-      .demo-dot.her.hit { background: var(--gold); border-color: var(--gold); }
-      .demo-dot.hold { border-style: double; border-width: 4px; }
+      .demo-dot.her.hit { background: #dff6ff; border-color: #00a8e8; color: #052a3d; }
+      .demo-dot.hold { border-style: solid; border-width: 4px; background: repeating-linear-gradient(45deg, #dff6ff 0 6px, #9fe3ff 6px 12px); }
       .demo-label { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; font-weight: 700; color: var(--accent-deep); min-height: 1.4em; margin-top: 10px; }
       @media (prefers-color-scheme: dark) { .demo-label { color: var(--pink); } }
       .lesson-points { text-align: left; max-width: 460px; margin: 0 auto 16px; line-height: 1.6; padding-left: 20px; }
@@ -1118,6 +1118,94 @@
         .flavour { padding: 5px 12px 6px; }
         .race-track { height: 8px; }
       }
+
+      /* ---------- v9: the press point, the hold, her harmony ----------
+         One colour means one thing everywhere: cyan = PRESS HERE,
+         NOW. Nothing else in the game UI uses it — his row stays
+         crimson, hers gold, hits green. A big cyan ring sits on the
+         exact dot to press, an approach ring travels inward and
+         closes onto it exactly on the beat, and the tag flips to
+         NOW! inside the hit window. Holds get the same ring with a
+         PRESS + HOLD tag plus a bar that is visibly empty before,
+         fills glowing while held, and ends at a marked RELEASE. */
+      :root { --press: #00a8e8; --press-deep: #0077a8; --press-ink: #052a3d; }
+      .beat-dot.target {
+        border-color: var(--press); background: #dff6ff; color: var(--press-ink);
+        box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--press), 0 0 22px rgba(0, 168, 232, 0.75);
+      }
+      .stage.dark-ui .beat-dot.target { background: rgba(0, 168, 232, 0.28); color: #fff; }
+      .beat-row.her-row .beat-dot.target { box-shadow: 0 0 0 3px #fff, 0 0 0 7px var(--press), 0 0 22px rgba(0, 168, 232, 0.75); }
+      .beat-dot.target.hold {
+        border-style: solid;
+        background: repeating-linear-gradient(45deg, #dff6ff 0 6px, #9fe3ff 6px 12px);
+      }
+      .stage.dark-ui .beat-dot.target.hold { background: repeating-linear-gradient(45deg, rgba(0,168,232,0.45) 0 6px, rgba(0,168,232,0.16) 6px 12px); }
+      .beat-dot.holding-now { background: var(--press) !important; border-color: #fff !important; color: #fff !important; box-shadow: 0 0 0 4px var(--press), 0 0 30px rgba(0, 168, 232, 0.95) !important; }
+      .stage .press-cue {
+        position: absolute; z-index: 9; pointer-events: none;
+        border: 5px solid var(--press); border-radius: 50%;
+        box-shadow: 0 0 0 3px rgba(255,255,255,0.9), inset 0 0 0 3px rgba(255,255,255,0.65), 0 0 26px rgba(0, 168, 232, 0.8);
+        transform: translate(-50%, -50%);
+      }
+      .press-cue .approach {
+        position: absolute; inset: -5px; border: 4px solid var(--press); border-radius: 50%;
+        box-shadow: 0 0 18px rgba(0, 168, 232, 0.55);
+      }
+      .press-cue.hold-cue::after {
+        content: ""; position: absolute; inset: 5px; border: 3px solid var(--press); border-radius: 50%;
+      }
+      .press-cue.now { box-shadow: 0 0 0 4px #fff, 0 0 0 9px var(--press), 0 0 42px rgba(0, 168, 232, 1); }
+      .press-cue.holding-cue { border-color: #fff; box-shadow: 0 0 0 5px var(--press), 0 0 38px rgba(0, 168, 232, 0.95); }
+      .press-tag {
+        position: absolute; left: 50%; top: -30px; transform: translateX(-50%);
+        background: var(--press); color: var(--press-ink); white-space: nowrap;
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 10px; border-radius: 999px; border: 2px solid #fff;
+        box-shadow: 0 4px 14px rgba(0, 119, 168, 0.45);
+      }
+      .press-tag::after {
+        content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+        border: 6px solid transparent; border-top-color: var(--press); border-bottom: none;
+      }
+      .press-cue.now .press-tag { background: #fff; color: var(--press-deep); font-size: 0.78rem; }
+      .press-cue.tag-left .press-tag { left: auto; right: -8px; transform: none; }
+      .press-cue.tag-left .press-tag::after { left: auto; right: 26px; transform: none; }
+      .press-cue.tag-right .press-tag { left: -8px; transform: none; }
+      .press-cue.tag-right .press-tag::after { left: 26px; transform: none; }
+      .press-cue.now .press-tag::after { border-top-color: #fff; }
+      .tap-pad.press-soon { box-shadow: 0 10px 26px rgba(230,57,80,0.4), 0 0 0 5px rgba(0,168,232,0.75), 0 0 26px rgba(0,168,232,0.65); }
+      .tap-pad.press-now { background: var(--press); color: var(--press-ink); box-shadow: 0 10px 30px rgba(0,168,232,0.65), 0 0 0 6px rgba(255,255,255,0.9), 0 0 34px rgba(0,168,232,0.9); }
+      .tap-pad.holding { color: var(--press-ink); box-shadow: 0 10px 30px rgba(0,168,232,0.65), 0 0 0 6px rgba(0,168,232,0.4); }
+
+      .hold-bar {
+        max-width: 560px; margin: 10px auto 0; padding: 8px 14px 11px;
+        background: var(--panel); border: 2px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+      .hold-head {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 0.78rem; margin-bottom: 6px;
+      }
+      .hold-head .hold-release { color: var(--press-deep); white-space: nowrap; }
+      @media (prefers-color-scheme: dark) { .hold-head .hold-release { color: #4fd2ff; } }
+      .hold-track {
+        position: relative; height: 24px; border-radius: 999px; overflow: hidden;
+        border: 2px solid var(--line);
+        background: repeating-linear-gradient(45deg, rgba(90,70,110,0.10) 0 8px, transparent 8px 16px), var(--panel-2);
+      }
+      .hold-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: var(--press); border-radius: 999px; }
+      .hold-end { position: absolute; right: 12px; top: 0; bottom: 0; width: 5px; background: var(--press-ink); opacity: 0.75; }
+      .hold-bar.ready { border-color: var(--press); box-shadow: 0 0 0 3px rgba(0,168,232,0.4), 0 0 24px rgba(0,168,232,0.45); }
+      .hold-bar.ready .hold-track { border-color: var(--press); }
+      .hold-bar.holding { border-color: var(--press); }
+      .hold-bar.holding .hold-fill { box-shadow: 0 0 22px rgba(0,168,232,0.95), inset 0 0 10px rgba(255,255,255,0.65); }
+      .hold-bar.done { border-color: var(--good); }
+      .hold-bar.done .hold-fill { background: var(--good); box-shadow: 0 0 20px rgba(29,158,117,0.7); }
+      .hold-bar.early { border-color: var(--gold); }
+      .hold-bar.early .hold-fill { background: var(--gold); }
+      .hold-bar.dropped { border-color: var(--accent); animation: shake 0.32s ease-in-out; }
+      .hold-bar.dropped .hold-fill { background: repeating-linear-gradient(45deg, var(--accent) 0 8px, #8d8496 8px 16px); }
+      @media (prefers-reduced-motion: reduce) { .hold-bar.dropped { animation: none !important; } }
     </style>
   </head>
   <body>
@@ -1157,7 +1245,7 @@
 
       <section class="howto" aria-label="How to play">
         <h2>How to play</h2>
-        <p>The music plays in groups of seven beats. Beats 1–6 are the heartbeat counting you in — watch the dots light up and feel the pulse line. <strong>Beat 7 is yours:</strong> press it exactly on the beat.</p>
+        <p>The music plays in groups of seven beats. Beats 1–6 are the heartbeat counting you in — watch the dots light up and feel the pulse line. <strong>Beat 7 is yours:</strong> cyan means PRESS — a cyan ring travels in and closes on the dot; press exactly when it says NOW!</p>
         <div class="beat-demo" aria-hidden="true">
           <span class="dot">1</span><span class="dot">2</span><span class="dot">3</span><span class="dot">4</span><span class="dot">5</span><span class="dot">6</span><span class="dot seven">7</span>
         </div>
@@ -1348,9 +1436,17 @@
             <div class="judge" id="judgeVal">&nbsp;</div>
             <div class="hint" id="hintVal">Listen for the heartbeat…</div>
           </div>
+          <div class="press-cue hidden" id="pressCue0" aria-hidden="true"><span class="press-tag">PRESS</span><i class="approach"></i></div>
+          <div class="press-cue hidden" id="pressCue1" aria-hidden="true"><span class="press-tag">PRESS</span><i class="approach"></i></div>
+          <div class="press-cue hidden" id="pressCue2" aria-hidden="true"><span class="press-tag">PRESS</span><i class="approach"></i></div>
+          <div class="press-cue hidden" id="pressCue3" aria-hidden="true"><span class="press-tag">PRESS</span><i class="approach"></i></div>
+        </div>
+        <div class="hold-bar hidden" id="holdBar">
+          <div class="hold-head"><span id="holdLabel">HOLD — press the cyan ring, keep holding</span><span class="hold-release">RELEASE ▸</span></div>
+          <div class="hold-track"><div class="hold-fill" id="holdFill"></div><i class="hold-end"></i></div>
         </div>
         <div class="tap-zone">
-          <button class="tap-pad" id="tapPad" type="button">TAP ON 7</button>
+          <button class="tap-pad" id="tapPad" type="button">PRESS ON 7</button>
         </div>
       </div>
     </main>
@@ -1773,18 +1869,18 @@
     var SKILLS = {
       1: { name: "Counting in Sevens", demo: "seven",
            why: "Every song in this story is counted the same way: a heartbeat in groups of seven. Six beats count you in — the seventh is yours to play.",
-           points: ["Watch the dots light 1 · 2 · 3 · 4 · 5 · 6 — then press exactly on 7, when the red dot flashes big.", "The pulse line is her heartbeat. If you can hear it, you can find her.", "Miss the window and the beat slips past. The first groups are practice — find the feel."],
-           practice: ["Practice — just feel the seven. Tap when the red dot flashes.", "Again. Count it out loud if it helps: one-two-three-four-five-six-SEVEN.", "Last practice group. Next one counts — the market is waiting."] },
+           points: ["Cyan means PRESS — nothing else uses it. Watch the cyan ring travel in and close on the 7 dot, then press exactly when it says NOW!", "The pulse line is her heartbeat. If you can hear it, you can find her.", "Miss the window and the beat slips past. The first groups are practice — find the feel."],
+           practice: ["Practice — just feel the seven. Press when the cyan ring closes and says NOW!", "Again. Count it out loud if it helps: one-two-three-four-five-six-SEVEN.", "Last practice group. Next one counts — the market is waiting."] },
       2: { name: "The Oneshot — Ready, Go", demo: "oneshot",
            why: "The chef serves in pairs: a shout, then the plate slams down one beat later. That's the oneshot — a two-beat pattern. You hear a cue call (“ready…”), and you press on the 2nd beat. Short fuse, no time to count to seven — the pair is its own little heartbeat.",
            points: ["In oneshot groups there are two pairs: cue on 1, PRESS on 2 — cue on 4, PRESS on 5.", "The cue is a call you can hear with your eyes shut, and the target dots slide in sideways — oneshots move differently from classic beats.", "Other groups stay classic sevens. The pad and the “NEXT” preview always tell you which is coming."],
            practice: ["Practice — plain sevens first. Feel the palmas and castanets underneath.", "Still sevens. The chef is watching…", "Now a pair: hear the call, press on the 2nd beat. Twice in this group. Then it counts."] },
       3: { name: "Swing — the Late Beat", demo: "swing",
            why: "Festival drums don't march, they swagger. In swing, the off-beats (2, 4, 6) land late — the pulse leans sideways instead of popping straight up. Your 7 stays honest, but some groups hide an extra hit on the swung 6, a heartbeat before it.",
-           points: ["Feel the lean: beats 2, 4 and 6 arrive a fraction late, and their dots tilt.", "Gold-ringed groups add a hit on the swung 6 — late, then 7 right after.", "It's still a race against Kelsey. She swings naturally. Annoyingly."],
+           points: ["Feel the lean: beats 2, 4 and 6 arrive a fraction late, and their dots tilt.", "Some groups add a second cyan ring on the swung 6 — late, then 7 right after.", "It's still a race against Kelsey. She swings naturally. Annoyingly."],
            practice: ["Practice — plain sevens, but feel the lean in the off-beats.", "Again. Hear how 2, 4, 6 drag behind the count?", "Now the extra hit: swung 6, then 7. DON-don. Then the race counts."] },
       4: { name: "Polyrhythm — Two Rows", demo: "poly",
-           why: "Two people, two heartbeats, one room. Your row counts in 7 like always — but Kelsey's row (gold, below yours) cycles in 5s against it, so her beats land in a different place every group. One button plays both rows. Colour tells you whose beat it is; the count tells you when.",
+           why: "Two people, two heartbeats, one room. Your row counts in 7 like always — but Kelsey's row (gold, below yours) cycles in 5s against it, so her beats land in a different place every group. One button plays both rows. Cyan rings tell you where to press; the count tells you when.",
            points: ["Gold row = Kelsey's beats. Tap them too — same button, same you.", "Her pattern repeats every 5 beats, yours every 7: they only line up every 35 beats. That's the whole song's tension.", "Read ahead: the NEXT preview shows both rows' next hits before they arrive."],
            practice: ["Practice — your row only: tap on 7.", "Again. Feel the Rhodes and the dusty drums breathing together.", "Now her row joins in, cycling in 5s. Tap hers too. Next groups count."] },
       5: { name: "Silent Beats — Count in Your Head", demo: "silent",
@@ -1792,8 +1888,8 @@
            points: ["Beats 3 and 5 are muted in every group — watch for the red ✕, hear the gap, count through it.", "The hit is still on 7. The groups where you hear least are where your inner count matters most.", "The ticking and the muted bass keep driving — the holes are where your nerve is tested."],
            practice: ["Practice — a quiet seven, holes and all. Count the silences too.", "Again. Three is missing. Five is missing. Seven is not.", "Last practice. Trust your head over your ears now — the next groups count."] },
       6: { name: "Holds, Freezes & the Ramp", demo: "holdfreeze",
-           why: "Running changes everything. Some notes are holds — press on 7 and keep holding while the note swells. Some beats arrive frozen in ice: they look like hits but they're delayed past the group — slide past them, tap nothing. And the whole song accelerates, 154 to 170 BPM, like a platform rushing closer.",
-           points: ["Double-ringed 7 = HOLD: press on the beat, hold for two beats, release clean.", "Iced dots = frozen beats: no hit is coming in that group. Tapping gets you caught.", "The RAMP is real: every group is a little faster. And late in the song, expect one glitch — the screen will lie to you once. The beat won't."],
+           why: "Running changes everything. Some notes are holds — the cyan ring on 7 says PRESS + HOLD: press when it closes, then keep holding while the bar under the stage fills to RELEASE. Some beats arrive frozen in ice: they look like hits but they're delayed past the group — slide past them, tap nothing. And the whole song accelerates, 154 to 170 BPM, like a platform rushing closer.",
+           points: ["Cyan PRESS + HOLD ring = HOLD: press when the ring closes and says NOW!, keep holding until the bar fills to RELEASE — empty bar means you are not holding.", "Iced dots = frozen beats: no hit is coming in that group. Tapping gets you caught.", "The RAMP is real: every group is a little faster. And late in the song, expect one glitch — the screen will lie to you once. The beat won't."],
            practice: ["Practice — sevens at starting speed. Easy jog.", "Again. Notice the song leaning forward…", "This group ends on a hold: press 7 and keep holding. Then the race counts."] },
       7: { name: "Everything, Live", demo: "mix",
            why: "The finale is the whole story in one song: the Level 1 melody, reprised by a full band — folk-pop strum, flamenco oneshots, taiko swing, the lo-fi two-row polyrhythm, the stealth silences, the drum & bass sprint — then an indie-rock anthem with a key change lifting the merge. This one has stakes: a shared heart meter. Hits fill it, misses drain it, and if it empties the song stops — but you retry from the last section, not the start.",
@@ -1829,7 +1925,7 @@
       holdfreeze: { steps: [
         { lit: [0], label: "1…" }, { lit: [1], label: "2…" }, { lit: [2], label: "3…" }, { lit: [3], label: "4…" },
         { lit: [4], label: "5…" }, { lit: [5], label: "6…" }, { hit: [6], hold: true, label: "7 — PRESS… and HOLD." },
-        { hit: [6], hold: true, label: "…still holding — the note swells…" }, { lit: [], label: "…release. Frozen groups: iced dots, no hit — slide past." } ] },
+        { hit: [6], hold: true, label: "…still holding — the bar fills to RELEASE…" }, { lit: [], label: "…release. Frozen groups: iced dots, no hit — slide past." } ] },
       mix: { steps: [
         { lit: [0], label: "Every song…" }, { lit: [1], label: "…every genre…" }, { hit: [2], her: true, label: "…her row…" }, { lit: [3], label: "…the cue call…" },
         { hit: [4], label: "5 — HIT!" }, { lit: [5], label: "6…" }, { hit: [6], label: "7 — TOGETHER!" } ] }
@@ -2512,39 +2608,76 @@
     function noiseHit(t, dur, filterType, freq, vol, q) {
       noiseVoice(t, dur, filterType, freq, vol, { q: q });
     }
-    /* Two hearts, two sounds. His is deep and round (a low sine drop,
-       second thump close behind); hers is brighter and quicker, with a
-       soft tick on top so the ear can tell the rows apart eyes-closed.
-       (Fix #1's system — timing, tempos and sync untouched; the band
-       now plays around it.) */
-    function heartbeatRow(t, who, strong, volScale) {
+    /* Her harmony note: the chord tone a third below that beat's
+       melody note (nearest chord tone to melody−4 semitones, always
+       at least a step under the tune), in the song's key — including
+       Level 7's key change. It moves with the harmony of the track,
+       so her line is part of the arrangement, not a second song. */
+    function noteMidi(name) {
+      var m = /^([A-G])([#b]?)(\d)$/.exec(name || "C4");
+      if (!m) return 60;
+      return 12 * (parseInt(m[3], 10) + 1) + SEMIS[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+    }
+    function harmonyFreqFor(lv, group, beatIdx) {
+      if (!lv || !lv.chords || !lv.melody) return 329.63; /* E4 */
+      group = Math.max(0, Math.min(lv.chords.length - 1, group || 0));
+      beatIdx = Math.max(0, Math.min(GROUP_BEATS - 1, beatIdx || 0));
+      var melMidi = noteMidi((lv.melody[group] || [])[beatIdx] || "C5");
+      var tones = CHORD_TONES[lv.chords[group]] || CHORD_TONES.C;
+      var best = null, bestScore = 1e9;
+      for (var i = 0; i < tones.length; i++) {
+        for (var oct = -1; oct <= 2; oct++) {
+          var cand = noteMidi(tones[i]) + oct * 12;
+          if (cand > melMidi - 2 || cand < melMidi - 11) continue;
+          var score = Math.abs(cand - (melMidi - 4));
+          if (score < bestScore) { bestScore = score; best = cand; }
+        }
+      }
+      if (best == null) best = melMidi - 4;
+      var keymul = (lv.keyUpFrom != null && group >= lv.keyUpFrom) ? Math.pow(2, 2 / 12) : 1;
+      return 440 * Math.pow(2, (best - 69) / 12) * keymul;
+    }
+    function currentHarmonyFreq() {
+      if (game && game.lv && AC) {
+        var pos = Math.max(0, beatPosAt(AC.currentTime));
+        var grp = game.grpOffset + Math.floor(pos / GROUP_BEATS);
+        return harmonyFreqFor(game.lv, grp, Math.floor(pos) % GROUP_BEATS);
+      }
+      return 329.63;
+    }
+    /* Two hearts, two roles. His is the main pulse — deep and round
+       (a low sine drop, second thump close behind). Hers is no
+       longer a competing thump-and-tick: it is a soft harmony note
+       in the song's key, slow-attacked and tucked inside the mix
+       with reverb, so it harmonizes the track instead of sitting on
+       top of it. Her tempo and visual identity are untouched. */
+    function heartbeatRow(t, who, strong, volScale, harmFreq) {
       var vs = volScale == null ? 1 : volScale;
+      if (who === "her") {
+        var hf = harmFreq || 329.63;
+        oscVoice("triangle", hf, t, strong ? 0.6 : 0.45, (strong ? 0.125 : 0.08) * vs,
+          { attack: 0.038, wet: 0.55, cutoff: 1700 });
+        oscVoice("sine", hf * 2, t, strong ? 0.5 : 0.38, (strong ? 0.032 : 0.02) * vs,
+          { attack: 0.055, wet: 0.65 });
+        return;
+      }
       var o = AC.createOscillator(), g = AC.createGain();
       o.type = "sine";
-      if (who === "her") {
-        o.frequency.setValueAtTime(strong ? 196 : 172, t);
-        o.frequency.exponentialRampToValueAtTime(56, t + 0.12);
-        g.gain.setValueAtTime((strong ? 0.5 : 0.3) * vs, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
-        tone(740, t, 0.035, "triangle", (strong ? 0.07 : 0.04) * vs);
-      } else {
-        o.frequency.setValueAtTime(strong ? 128 : 112, t);
-        o.frequency.exponentialRampToValueAtTime(38, t + 0.15);
-        g.gain.setValueAtTime((strong ? 0.62 : 0.4) * vs, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
-      }
+      o.frequency.setValueAtTime(strong ? 128 : 112, t);
+      o.frequency.exponentialRampToValueAtTime(38, t + 0.15);
+      g.gain.setValueAtTime((strong ? 0.62 : 0.4) * vs, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
       o.connect(g); g.connect(masterGain);
       o.start(t); o.stop(t + 0.26);
       if (strong) {
-        var dt2 = who === "her" ? 0.11 : 0.145;
         var o2 = AC.createOscillator(), g2 = AC.createGain();
         o2.type = "sine";
-        o2.frequency.setValueAtTime(who === "her" ? 150 : 98, t + dt2);
-        o2.frequency.exponentialRampToValueAtTime(who === "her" ? 50 : 36, t + dt2 + 0.12);
-        g2.gain.setValueAtTime(0.3 * vs, t + dt2);
-        g2.gain.exponentialRampToValueAtTime(0.001, t + dt2 + 0.16);
+        o2.frequency.setValueAtTime(98, t + 0.145);
+        o2.frequency.exponentialRampToValueAtTime(36, t + 0.145 + 0.12);
+        g2.gain.setValueAtTime(0.3 * vs, t + 0.145);
+        g2.gain.exponentialRampToValueAtTime(0.001, t + 0.145 + 0.16);
         o2.connect(g2); g2.connect(masterGain);
-        o2.start(t + dt2); o2.stop(t + dt2 + 0.22);
+        o2.start(t + 0.145); o2.stop(t + 0.145 + 0.22);
       }
     }
 
@@ -2786,22 +2919,28 @@
       if (!AC || !soundOn) return;
       var t = AC.currentTime;
       if (kind === "perfect") {
-        /* his chime is warm and low, hers sparkles a third higher —
-           you hear whose beat you just landed */
-        if (who === "her") { tone(1568, t, 0.2, "sine", 0.24); tone(2093, t + 0.045, 0.26, "sine", 0.2); tone(2637, t + 0.09, 0.2, "sine", 0.1); }
+        /* his chime is warm and low; hers answers inside the song's
+           key — her current harmony note, an octave up, soft and
+           reverberant, part of the track rather than a sparkle on
+           top of it */
+        if (who === "her") {
+          var hf = currentHarmonyFreq();
+          oscVoice("triangle", hf * 2, t, 0.42, 0.11, { attack: 0.02, wet: 0.55, cutoff: 2400 });
+          oscVoice("sine", hf * 3, t + 0.05, 0.36, 0.045, { attack: 0.03, wet: 0.65 });
+        }
         else { tone(880, t, 0.2, "triangle", 0.26); tone(1318.5, t + 0.045, 0.26, "sine", 0.22); tone(1760, t + 0.09, 0.2, "sine", 0.1); }
-        noiseHit(t, 0.03, "bandpass", who === "her" ? 4200 : 2600, 0.06, 1.2);
+        noiseHit(t, 0.03, "bandpass", who === "her" ? 3000 : 2600, who === "her" ? 0.03 : 0.06, 1.2);
       }
       else if (kind === "good") {
-        if (who === "her") tone(1318.5, t, 0.16, "sine", 0.2);
+        if (who === "her") oscVoice("triangle", currentHarmonyFreq() * 2, t, 0.32, 0.09, { attack: 0.02, wet: 0.55, cutoff: 2200 });
         else tone(1046.5, t, 0.16, "triangle", 0.22);
-        noiseHit(t, 0.025, "bandpass", 3000, 0.04, 1.2);
+        noiseHit(t, 0.025, "bandpass", 3000, who === "her" ? 0.02 : 0.04, 1.2);
       }
       else if (kind === "whiff") { noiseHit(t, 0.04, "bandpass", 1800, 0.05, 1); tone(520, t, 0.05, "sine", 0.05); }
       else if (kind === "sync") {
         /* the swell: both hearts land together over a warm major pad */
         heartbeatRow(t, "me", true, 0.9);
-        heartbeatRow(t, "her", true, 0.9);
+        heartbeatRow(t, "her", true, 0.9, currentHarmonyFreq());
         [261.6, 329.6, 392, 523.3].forEach(function (f, i) { padTone(f, t + i * 0.05, 1.5, 0.05); });
         tone(1046.5, t + 0.1, 0.7, "sine", 0.09);
         tone(1568, t + 0.18, 0.7, "sine", 0.07);
@@ -2979,9 +3118,9 @@
           if (b === 5) bassNote(root * 2, t, 0.2 * V, curSpb * 0.7, "warm");
           if (ctx.big && (b === 2 || b === 5)) strumChord(ch, t, 0.05 * V, { up: true, dur: 0.7, wet: 0.3 });
           if (Math.random() < 0.55) noiseVoice(t + Math.random() * curSpb * 0.7, 0.012, "highpass", 3400, 0.028 * V, {});
-          if (ctx.herTarget) { /* her beat sparkles on the Rhodes */
-            rhodesNote(chordFreqs(ch)[1] * 4, t, 0.13 * V, curSpb * 1.2);
-            oscVoice("sine", chordFreqs(ch)[2] * 4, t, 0.24, 0.05 * V, { wet: 0.35 });
+          if (ctx.herTarget) { /* her beat harmonizes on the Rhodes, tucked in */
+            rhodesNote(chordFreqs(ch)[1] * 4, t, 0.08 * V, curSpb * 1.2);
+            oscVoice("sine", chordFreqs(ch)[2] * 4, t, 0.24, 0.03 * V, { wet: 0.45, attack: 0.03 });
           }
           if (mel) {
             var f = noteFreq(mel);
@@ -3771,6 +3910,11 @@
       $("syncBadge").className = "sync-badge";
       $("stageFlash").className = "stage-flash";
       $("tapPad").classList.remove("pressed", "holding");
+      game.holdFx = null;
+      hidePressCues();
+      var hasHold = game.targets.some(function (t) { return t.kind === "hold"; });
+      $("holdBar").classList.toggle("hidden", !hasHold);
+      if (hasHold) setHoldBar("", "HOLD — press the cyan ring, keep holding", 0);
       var sRow = $("signalRow");
       if (lv.n === 7) {
         sRow.classList.remove("hidden");
@@ -3781,7 +3925,7 @@
       } else sRow.classList.add("hidden");
       showBubble(null);
       $("beatRow").className = "beat-row";
-      $("tapPad").textContent = "TAP ON 7";
+      $("tapPad").textContent = "PRESS ON 7";
       updateRace();
       $("progressFill").style.width = "0%";
       setJudge("", "Listen for the heartbeat…");
@@ -3814,7 +3958,8 @@
       while (game.nextHeart < game.heartEvents.length && game.heartEvents[game.nextHeart].t <= ahead) {
         var he = game.heartEvents[game.nextHeart++];
         if (he.silent) continue;
-        heartbeatRow(he.t, he.who, he.strong, he.group < game.practiceCount ? 0.8 : 1);
+        heartbeatRow(he.t, he.who, he.strong, he.group < game.practiceCount ? 0.8 : 1,
+          he.who === "her" ? harmonyFreqFor(lv, he.group, he.beatIdx) : null);
         (he.who === "her" ? game.pulseHer : game.pulseMe).push({ t: he.t, strong: he.strong });
       }
       /* the band: 16th-note subdivisions interpolated between the
@@ -4047,6 +4192,7 @@
       game.finished = true; game.playing = false;
       clearInterval(game.schedTimer);
       cancelAnimationFrame(game.raf);
+      hidePressCues();
       game = null;
       $("failText").textContent = "The shared heart ran out under the lights. Take a breath — the band will pick it up from the last section, not the beginning.";
       $("failCheckpointBtn").classList.remove("hidden");
@@ -4099,14 +4245,58 @@
         adjustSignal(2);
       }
       $("tapPad").classList.remove("holding");
+      if (tg.kind === "hold") {
+        dot.classList.remove("holding-now");
+        $("tapPad").style.background = "";
+        restorePadText();
+      }
       game.maxCombo = Math.max(game.maxCombo, game.combo);
       updateScore();
       raceStep(tg);
     }
 
+    function startHold(tg, dt) {
+      tg.pressed = true;
+      tg.pressDt = dt;
+      tg.quality = Math.abs(dt) <= game.winP ? "perfect" : "good";
+      setJudge("HOLDING…", "Keep pressing — watch the bar fill to RELEASE. Don't let go… · " + dtText(dt), "good", tg.row);
+      sfx("good", tg.row);
+      var dot = targetDot(tg);
+      dot.classList.add("holding-now", "flash-hit");
+      setTimeout(function () { dot.classList.remove("flash-hit"); }, 440);
+      ringAtDot(tg, "good");
+      $("tapPad").classList.add("holding");
+      vibrate(18);
+      noteFeedback("hold", tg.row, dt);
+    }
+    function resolvePracticeHold(tg, ok) {
+      tg.judged = true;
+      game.judgedCount++;
+      tg.result = ok ? "good" : "miss";
+      var dot = targetDot(tg);
+      dot.classList.remove("holding-now");
+      dot.classList.add(ok ? "hit-good" : "hit-miss", "flash-hit");
+      setTimeout(function () { dot.classList.remove("flash-hit"); }, 440);
+      $("tapPad").classList.remove("holding");
+      $("tapPad").style.background = "";
+      restorePadText();
+      if (ok) {
+        setJudge("Held it!", "That's the hold — press on the ring, keep holding to RELEASE. Next group, it counts…", "perfect", tg.row);
+        sfx("perfect", tg.row);
+        spawnParticles(false, tg);
+        vibrate(24);
+        noteFeedback("practice", tg.row, tg.pressDt);
+      }
+    }
     function judgeTarget(tg, dt) {
       var adt = Math.abs(dt);
       var dot = targetDot(tg);
+      if (tg.practice && tg.kind === "hold" && adt <= game.winHit) {
+        /* a practice hold is a real hold — press AND keep holding,
+           or the lesson teaches the wrong thing */
+        startHold(tg, dt);
+        return;
+      }
       if (tg.practice) {
         tg.judged = true;
         game.judgedCount++;
@@ -4118,7 +4308,7 @@
           spawnParticles(false, tg);
           vibrate(24);
         } else {
-          setJudge("Almost", "Wait for the gold-ringed dot to swell big, then tap. · " + dtText(dt), "good", pWho);
+          setJudge("Almost", "Wait for the cyan ring to close on the dot — press when it says NOW! · " + dtText(dt), "good", pWho);
           sfx("good", pWho);
           vibrate(12);
         }
@@ -4130,17 +4320,7 @@
         return;
       }
       if (tg.kind === "hold") {
-        tg.pressed = true;
-        tg.pressDt = dt;
-        tg.quality = adt <= game.winP ? "perfect" : "good";
-        setJudge("HOLD…", "Keep it held — don't let go… · " + dtText(dt), "good", tg.row);
-        sfx("good", tg.row);
-        dot.classList.add("hit-good", "flash-hit");
-        setTimeout(function () { dot.classList.remove("flash-hit"); }, 440);
-        ringAtDot(tg, "good");
-        $("tapPad").classList.add("holding");
-        vibrate(18);
-        noteFeedback("hold", tg.row, dt);
+        startHold(tg, dt);
         return;
       }
       if (adt <= game.winP) {
@@ -4179,8 +4359,16 @@
       fxPulse(who, -0.85);
       noteFeedback("miss", who, null);
       $("tapPad").classList.remove("holding");
+      if (tg.kind === "hold") {
+        dot.classList.remove("holding-now");
+        $("tapPad").style.background = "";
+        restorePadText();
+        if (!tg.pressed && game) {
+          game.holdFx = { state: "dropped", label: "HOLD MISSED ✕ — press on the cyan ring and keep holding", pct: 0, until: (AC ? AC.currentTime : 0) + 1.8 };
+        }
+      }
       if (tg.practice) {
-        setJudge("That was the beat", "Tap right when the gold-ringed dot swells big.", "miss");
+        setJudge("That was the beat", customHint || "Tap right when the cyan ring closes on the dot.", "miss");
         vibrate([26, 40, 26]);
       } else {
         game.miss++; game.combo = 0;
@@ -4267,7 +4455,7 @@
           noteFeedback("whiff", nearest ? nearest.row : null, nearest ? nearestDt : null);
           if (nearest && Math.abs(nearestDt) <= 0.6) {
             $("hintVal").textContent = nearestDt < 0
-              ? "Too soon — " + dtText(nearestDt) + ". Wait for the dot to swell…"
+              ? "Too soon — " + dtText(nearestDt) + ". Wait for the cyan ring to close…"
               : "Just past it — " + dtText(nearestDt) + ". The next one is coming…";
           }
         }
@@ -4296,6 +4484,7 @@
           cls += " motion-" + (gt.kind === "hold" ? "swell" : gt.motion);
           if (game.freezeGroups[grp]) cls += " motion-frozen";
           if (!gt.judged && !gt.pressed) { cls += " target"; isTarget = true; if (gt.kind === "hold") cls += " hold"; }
+          else if (!gt.judged && gt.pressed && gt.kind === "hold") cls += " holding-now";
           else if (gt.result === "miss") cls += " hit-miss";
           else if (gt.result) cls += " hit-good";
         }
@@ -4305,6 +4494,122 @@
         if (!isTarget && dots[d] !== game.swellDot) dots[d].style.transform = "";
         dots[d].className = cls;
       }
+    }
+    /* ---- v9: press cue + hold bar ----
+       Cyan means PRESS, everywhere and only there. For each upcoming
+       target a big cyan ring sits on the exact dot, an approach ring
+       travels inward and closes onto it exactly on the beat, and the
+       tag flips to NOW! inside the hit window — where and when are
+       never a guess. Holds keep the ring (PRESS + HOLD) and add a
+       bar: hatched-empty before, filling glowing while held, ending
+       at a marked RELEASE; letting go early turns it red at once. */
+    function approachDurFor(tg) {
+      var lb = (tg.group - game.grpOffset) * GROUP_BEATS + tg.beatIdx;
+      return Math.max(0.55, Math.min(1.25, 2 * game.spbAt(lb)));
+    }
+    function updatePressCues(nowAdj) {
+      var stage = $("stage"), pad = $("tapPad");
+      var cands = [];
+      for (var i = 0; i < game.targets.length; i++) {
+        var tg = game.targets[i];
+        if (tg.judged) continue;
+        var dt = tg.time - nowAdj;
+        if (tg.pressed && tg.kind === "hold") { cands.push({ tg: tg, dt: dt, holding: true }); continue; }
+        if (tg.pressed) continue;
+        if (dt > approachDurFor(tg)) break;
+        if (dt >= -game.winHit) cands.push({ tg: tg, dt: dt, holding: false });
+      }
+      cands.sort(function (a, b) { return a.tg.time - b.tg.time; });
+      var sRect = stage.getBoundingClientRect();
+      var nearestDt = null, anyHolding = false;
+      for (var c = 0; c < 4; c++) {
+        var cue = $("pressCue" + c);
+        var cand = cands[c];
+        if (!cand) { cue.classList.add("hidden"); continue; }
+        var dot = targetDot(cand.tg);
+        if (!dot) { cue.classList.add("hidden"); continue; }
+        var dRect = dot.getBoundingClientRect();
+        var size = Math.max(64, dRect.width + 24);
+        cue.classList.remove("hidden");
+        cue.style.width = size + "px";
+        cue.style.height = size + "px";
+        cue.style.left = (dRect.left + dRect.width / 2 - sRect.left) + "px";
+        cue.style.top = (dRect.top + dRect.height / 2 - sRect.top) + "px";
+        var isNow = !cand.holding && Math.abs(cand.dt) <= game.winHit;
+        var cueCx = dRect.left + dRect.width / 2 - sRect.left;
+        cue.className = "press-cue" + (cand.tg.kind === "hold" ? " hold-cue" : "") +
+          (isNow ? " now" : "") + (cand.holding ? " holding-cue" : "") +
+          (cueCx > sRect.width - 92 ? " tag-left" : cueCx < 92 ? " tag-right" : "");
+        var pulse = isNow ? 1 + 0.10 * Math.max(0, 1 - Math.abs(cand.dt) / game.winHit) : 1;
+        cue.style.transform = "translate(-50%, -50%) scale(" + pulse.toFixed(3) + ")";
+        var approach = cue.querySelector(".approach");
+        if (cand.holding) {
+          anyHolding = true;
+          approach.style.opacity = "0";
+          dot.classList.add("holding-now");
+        } else {
+          dot.classList.remove("holding-now");
+          var ad = approachDurFor(cand.tg);
+          var frac = Math.max(0, Math.min(1, cand.dt / ad));
+          var scale = cand.dt >= 0 ? 1 + 1.2 * frac : 1 + 0.35 * Math.min(1, -cand.dt / game.winHit);
+          approach.style.transform = "scale(" + scale.toFixed(3) + ")";
+          approach.style.opacity = cand.dt >= 0 ? (0.3 + 0.7 * (1 - frac)).toFixed(2) : (1 - 0.7 * Math.min(1, -cand.dt / game.winHit)).toFixed(2);
+        }
+        cue.querySelector(".press-tag").textContent = cand.holding ? "HOLDING…" :
+          isNow ? "NOW!" : (cand.tg.kind === "hold" ? "PRESS + HOLD" : "PRESS");
+        if (nearestDt === null && !cand.holding) nearestDt = cand.dt;
+      }
+      pad.classList.toggle("press-now", nearestDt !== null && Math.abs(nearestDt) <= game.winHit);
+      pad.classList.toggle("press-soon", nearestDt !== null && nearestDt > game.winHit && nearestDt <= 0.42);
+      return anyHolding;
+    }
+    function hidePressCues() {
+      for (var c = 0; c < 4; c++) $("pressCue" + c).classList.add("hidden");
+      var pad = $("tapPad");
+      pad.classList.remove("press-now", "press-soon", "holding");
+      pad.style.background = "";
+    }
+    function setHoldBar(state, label, pct) {
+      var bar = $("holdBar");
+      if (bar.classList.contains("hidden")) return;
+      bar.className = "hold-bar" + (state ? " " + state : "");
+      $("holdLabel").textContent = label;
+      $("holdFill").style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+    function updateHoldUI(now, nowAdj) {
+      var bar = $("holdBar");
+      if (bar.classList.contains("hidden")) return;
+      var pad = $("tapPad");
+      var active = null, next = null;
+      for (var i = 0; i < game.targets.length; i++) {
+        var tg = game.targets[i];
+        if (tg.kind !== "hold" || tg.judged) continue;
+        if (tg.pressed) { active = tg; break; }
+        if (!next && tg.time - nowAdj <= approachDurFor(tg)) next = tg;
+        if (tg.time - nowAdj > approachDurFor(tg)) break;
+      }
+      if (active) {
+        var span = Math.max(0.01, active.holdUntil - active.time);
+        var pct = Math.max(0, Math.min(1, (nowAdj - active.time) / span)) * 100;
+        setHoldBar("holding", "HOLDING — keep pressing…", pct);
+        pad.textContent = "KEEP HOLDING…";
+        pad.style.background = "linear-gradient(90deg, #00a8e8 " + pct.toFixed(1) + "%, #e63950 " + pct.toFixed(1) + "%)";
+        return;
+      }
+      if (game.holdFx && now < game.holdFx.until) {
+        setHoldBar(game.holdFx.state, game.holdFx.label, game.holdFx.pct);
+        return;
+      }
+      if (next) {
+        setHoldBar("ready", "GET READY — PRESS + HOLD on the ring", 0);
+        return;
+      }
+      setHoldBar("", "HOLD — press the cyan ring, keep holding", 0);
+    }
+    function restorePadText() {
+      if (!game) return;
+      var grp = game.grpOffset + Math.floor(Math.max(0, beatPosAt(AC.currentTime)) / GROUP_BEATS);
+      setPadForGroup(Math.max(game.grpOffset, Math.min(game.groups - 1, grp)));
     }
     function tick() {
       if (!game || !game.playing) return;
@@ -4318,15 +4623,21 @@
         var ht = game.targets[h];
         if (ht.kind !== "hold" || !ht.pressed || ht.judged) continue;
         if (now >= ht.holdUntil) {
-          awardHit(ht, ht.quality, ht.quality === "perfect" ? "Held it, perfectly together." : "Held it together.", ht.pressDt);
+          game.holdFx = { state: "done", label: "RELEASE! Held it all the way ✓", pct: 100, until: now + 1.6 };
+          if (ht.practice) { resolvePracticeHold(ht, true); }
+          else awardHit(ht, ht.quality, ht.quality === "perfect" ? "Held it, perfectly together." : "Held it together.", ht.pressDt);
           if (!game) return;
         } else if (!inputHeld) {
           var heldFor = (lastReleaseAt - ht.time) / game.spbAt((ht.group - game.grpOffset) * GROUP_BEATS + ht.beatIdx);
+          var heldPct = Math.max(0, Math.min(100, (lastReleaseAt - ht.time) / Math.max(0.01, ht.holdUntil - ht.time) * 100));
           if (heldFor >= 1.1) {
-            awardHit(ht, "good", "Let go a touch early — still together.", ht.pressDt);
+            game.holdFx = { state: "early", label: "RELEASED A TOUCH EARLY — still together", pct: heldPct, until: now + 1.6 };
+            if (ht.practice) { resolvePracticeHold(ht, true); }
+            else awardHit(ht, "good", "Let go a touch early — still together.", ht.pressDt);
             if (!game) return;
           } else {
-            registerMiss(ht, "Dropped the hold! Press on the beat and keep holding.");
+            game.holdFx = { state: "dropped", label: "RELEASED TOO EARLY ✕ — keep holding until RELEASE", pct: heldPct, until: now + 1.8 };
+            registerMiss(ht, "Dropped the hold! Press on the cyan ring and keep holding until the bar fills to RELEASE.");
             if (!game) return;
           }
         }
@@ -4432,6 +4743,8 @@
         var sc = 1 + 0.42 * Math.max(0, 1 - sdt / 0.42);
         swellDot.style.transform = "scale(" + sc.toFixed(3) + ")";
       }
+      updatePressCues(nowAdj);
+      updateHoldUI(now, nowAdj);
       /* keep the ECG history short */
       while (game.pulseMe.length && game.pulseMe[0].t < now - 5) game.pulseMe.shift();
       while (game.pulseHer.length && game.pulseHer[0].t < now - 5) game.pulseHer.shift();
@@ -4499,16 +4812,16 @@
     function setPadForGroup(grp) {
       var pad = $("tapPad");
       var spec = game.specs[grp];
-      if (!spec) { pad.textContent = "TAP ON 7"; return; }
+      if (!spec) { pad.textContent = "PRESS ON 7"; return; }
       if (spec.freeze) { pad.textContent = "FREEZE — HANDS STILL"; return; }
       switch (spec.mech) {
         case "oneshot": pad.textContent = "READY… TAP ON 2 · THEN 5"; break;
         case "swing": pad.textContent = spec.targets.length > 1 ? "SWUNG 6 · THEN 7" : "TAP ON 7 — FEEL THE LEAN"; break;
-        case "poly": pad.textContent = "TWO ROWS — TAP EVERY GOLD + 7"; break;
+        case "poly": pad.textContent = "TWO ROWS — PRESS EVERY CYAN RING"; break;
         case "silent": pad.textContent = "TAP ON 7 — COUNT THE SILENCES"; break;
-        case "holdfreeze": pad.textContent = spec.targets.some(function (t) { return t.kind === "hold"; }) ? "TAP ON 7 — AND HOLD" : "TAP ON 7"; break;
+        case "holdfreeze": pad.textContent = spec.targets.some(function (t) { return t.kind === "hold"; }) ? "PRESS ON 7 — AND HOLD" : "PRESS ON 7"; break;
         case "merge": pad.textContent = "TOGETHER — 5 + 7, BOTH ROWS"; break;
-        default: pad.textContent = "TAP ON 7";
+        default: pad.textContent = "PRESS ON 7";
       }
     }
 
@@ -4583,9 +4896,42 @@
         ctx2d.stroke();
         ctx2d.shadowBlur = 0;
       }
-      ctx2d.strokeStyle = dark ? "rgba(255,255,255,0.4)" : "rgba(34,28,51,0.3)";
-      ctx2d.lineWidth = 1.5;
-      ctx2d.beginPath(); ctx2d.moveTo(W * 0.72, 6); ctx2d.lineTo(W * 0.72, H - 6); ctx2d.stroke();
+      /* the press line: cyan, labelled, with a ring on the lane of
+         the next press — the incoming spike travels to this line and
+         you press as it crosses */
+      var pressX = W * 0.72;
+      ctx2d.strokeStyle = "#00a8e8";
+      ctx2d.lineWidth = Math.max(3, W / 220);
+      ctx2d.shadowColor = "rgba(0,168,232,0.8)";
+      ctx2d.shadowBlur = 10;
+      ctx2d.beginPath(); ctx2d.moveTo(pressX, 4); ctx2d.lineTo(pressX, H - 4); ctx2d.stroke();
+      ctx2d.shadowBlur = 0;
+      ctx2d.fillStyle = "#00a8e8";
+      ctx2d.beginPath();
+      ctx2d.moveTo(pressX - 8, 0); ctx2d.lineTo(pressX + 8, 0); ctx2d.lineTo(pressX, 11);
+      ctx2d.closePath(); ctx2d.fill();
+      ctx2d.font = "700 " + Math.max(11, Math.round(H * 0.11)) + "px 'IBM Plex Mono', monospace";
+      ctx2d.textAlign = "center";
+      ctx2d.fillStyle = dark ? "#4fd2ff" : "#0077a8";
+      ctx2d.fillText("PRESS", pressX, H - 5);
+      if (game && game.targets) {
+        var nowAdj = now - calib.offset;
+        for (var ti = 0; ti < game.targets.length; ti++) {
+          var tg = game.targets[ti];
+          if (tg.judged || tg.pressed) continue;
+          if (tg.time - nowAdj > 1.3) break;
+          if (nowAdj - tg.time > game.winHit) continue;
+          var laneY = tg.row === "her" ? laneHer : laneMe;
+          var rr = Math.max(9, H * 0.11) * (Math.abs(tg.time - nowAdj) <= game.winHit ? 1.3 : 1);
+          ctx2d.strokeStyle = "#00a8e8";
+          ctx2d.lineWidth = Math.max(3, W / 240);
+          ctx2d.shadowColor = "rgba(0,168,232,0.9)";
+          ctx2d.shadowBlur = 12;
+          ctx2d.beginPath(); ctx2d.arc(pressX, laneY, rr, 0, Math.PI * 2); ctx2d.stroke();
+          ctx2d.shadowBlur = 0;
+          break;
+        }
+      }
     }
 
     /* ================= pause / end ================= */
@@ -4610,6 +4956,7 @@
       if (AC && AC.state === "suspended") AC.resume();
       $("pauseOverlay").classList.add("hidden");
       $("tapPad").classList.remove("pressed", "holding");
+      hidePressCues();
       $("syncBadge").className = "sync-badge";
     }
     /* Ranks are miss-counts, not points (the Rhythm Doctor rule):
@@ -4629,6 +4976,7 @@
       game.finished = true; game.playing = false;
       clearInterval(game.schedTimer);
       cancelAnimationFrame(game.raf);
+      hidePressCues();
       var lv = game.lv;
       scene.levelN = lv.n;
       var res = {
@@ -4845,7 +5193,7 @@
       }
     });
     document.addEventListener("keyup", function (e) {
-      if (e.code === "Space") {
+      if (e.code === "Space" || e.code === "Enter") {
         /* Space is the drum, never a button press: stop it activating
            whichever button happens to hold focus (Pause, the pad…) */
         if (!$("view-game").classList.contains("hidden")) e.preventDefault();
