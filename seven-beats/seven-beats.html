@@ -533,6 +533,111 @@
       .glitch-flash { animation: glitchflash 0.5s steps(2) 3; }
       @keyframes glitchflash { 0% { filter: none; } 25% { filter: hue-rotate(90deg) invert(0.12); transform: translateX(-5px); } 55% { filter: hue-rotate(-70deg); transform: translateX(5px); } 100% { filter: none; transform: none; } }
       @media (prefers-reduced-motion: reduce) { .beat-dot.motion-slide, .beat-dot.motion-swell, .glitch-flash { animation: none !important; } }
+
+      /* ---------- v7: two heartbeats, instant feel ----------
+         His row is crimson, hers is gold. Each row throbs at its own
+         tempo; when the two tempos converge the stage glows and the
+         rows lock. Every press answers in the same frame: ripple,
+         flash, ring, particles, judgement pop, vibration. */
+      .stage { touch-action: none; }
+      .row-label .row-bpm { color: var(--accent-deep); font-size: 0.62rem; margin-left: 6px; }
+      .row-label.her .row-bpm { color: #a8740a; }
+      .stage.dark-ui .row-label .row-bpm { color: var(--pink); }
+      .stage.dark-ui .row-label.her .row-bpm { color: var(--gold); }
+      .beat-row { border-radius: 999px; margin-top: 5px; transition: box-shadow 0.18s ease, background 0.18s ease; }
+      .beat-row.row-flash-me { background: rgba(230, 57, 80, 0.13); box-shadow: 0 0 0 3px rgba(230, 57, 80, 0.35); }
+      .beat-row.row-flash-her { background: rgba(217, 154, 22, 0.15); box-shadow: 0 0 0 3px rgba(217, 154, 22, 0.45); }
+      .stage.in-sync .beat-row { box-shadow: 0 0 0 3px rgba(255, 190, 90, 0.55), 0 0 22px rgba(255, 170, 80, 0.35); }
+      .stage.in-sync .heart-label { color: var(--accent-deep); font-weight: 700; }
+      .stage.dark-ui.in-sync .heart-label { color: var(--gold); }
+      .beat-dot { will-change: transform; }
+      .beat-dot.flash-hit { animation: dotflash 0.42s ease-out; }
+      @keyframes dotflash {
+        0% { transform: scale(1.75); box-shadow: 0 0 0 0 rgba(255, 210, 110, 0.85), 0 0 26px rgba(255, 190, 90, 0.9); }
+        100% { transform: scale(1.12); box-shadow: 0 0 0 16px rgba(255, 210, 110, 0); }
+      }
+      .beat-dot.flash-miss { animation: dotmiss 0.42s ease-out; }
+      @keyframes dotmiss {
+        0% { transform: scale(1.25) rotate(-7deg); background: #8d8496 !important; }
+        40% { transform: scale(0.82) rotate(6deg); }
+        100% { transform: scale(0.9) rotate(0deg); }
+      }
+      .feedback { min-height: 4.6em; }
+      .feedback .judge {
+        font-size: clamp(2.1rem, 9vw, 2.9rem); line-height: 1.05;
+        text-shadow: 0 2px 0 rgba(255, 255, 255, 0.65), 0 6px 18px rgba(160, 40, 80, 0.25);
+      }
+      .stage.dark-ui .feedback .judge { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55); }
+      .feedback .judge.her { color: #b97f0e; }
+      .stage.dark-ui .feedback .judge.her { color: var(--gold); }
+      .feedback .judge.miss { color: #7c748c; }
+      .feedback .judge.pop { animation: judgepop 0.34s cubic-bezier(0.2, 1.6, 0.4, 1); }
+      @keyframes judgepop {
+        0% { transform: scale(1.55) rotate(-2deg); opacity: 0.4; }
+        55% { transform: scale(0.96) rotate(0.5deg); opacity: 1; }
+        100% { transform: scale(1) rotate(0deg); }
+      }
+      .feedback .hint { font-size: 0.92rem; font-weight: 600; }
+      .feedback .hint .dt { font-family: "IBM Plex Mono", monospace; font-weight: 700; }
+      .tap-pad { transition: transform 0.055s ease-out, box-shadow 0.055s ease-out, background 0.1s; touch-action: none; }
+      .tap-pad.pressed { transform: scale(0.93); box-shadow: 0 4px 14px rgba(230, 57, 80, 0.55), 0 0 0 7px rgba(230, 57, 80, 0.28); }
+      .tap-pad.holding { background: var(--gold); box-shadow: 0 10px 30px rgba(217, 154, 22, 0.65), 0 0 0 6px rgba(217, 154, 22, 0.3); }
+      .tap-ripple {
+        position: fixed; z-index: 60; width: 18px; height: 18px; border-radius: 50%;
+        border: 4px solid var(--accent); pointer-events: none;
+        transform: translate(-50%, -50%); animation: ripple 0.45s ease-out forwards;
+      }
+      .tap-ripple.her { border-color: var(--gold); }
+      @keyframes ripple {
+        0% { width: 18px; height: 18px; opacity: 0.95; }
+        100% { width: 150px; height: 150px; opacity: 0; border-width: 1px; }
+      }
+      .hit-ring {
+        position: fixed; z-index: 59; width: 44px; height: 44px; border-radius: 50%;
+        border: 5px solid var(--gold); pointer-events: none;
+        transform: translate(-50%, -50%); animation: hitring 0.5s ease-out forwards;
+      }
+      .hit-ring.me { border-color: var(--accent); }
+      .hit-ring.miss { border-color: #8d8496; }
+      @keyframes hitring {
+        0% { width: 40px; height: 40px; opacity: 1; }
+        100% { width: 170px; height: 170px; opacity: 0; border-width: 1px; }
+      }
+      .stage-flash {
+        position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0;
+        background: radial-gradient(closest-side, rgba(230, 57, 80, 0.28), transparent 78%);
+      }
+      .stage-flash.her { background: radial-gradient(closest-side, rgba(255, 190, 80, 0.34), transparent 78%); }
+      .stage-flash.go { animation: stageflash 0.32s ease-out; }
+      @keyframes stageflash { 0% { opacity: 1; } 100% { opacity: 0; } }
+      .sync-badge {
+        position: absolute; left: 50%; top: 44%; z-index: 8; pointer-events: none;
+        transform: translate(-50%, -50%) scale(0.6); opacity: 0;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: clamp(1.7rem, 8vw, 2.6rem); letter-spacing: 0.04em; white-space: nowrap;
+        color: #fff; background: linear-gradient(92deg, var(--accent), #e8842c 55%, var(--gold));
+        padding: 8px 26px; border-radius: 999px;
+        box-shadow: 0 14px 36px rgba(200, 90, 30, 0.5), 0 0 0 4px rgba(255, 220, 160, 0.7);
+      }
+      .sync-badge.go { animation: syncpop 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+      @keyframes syncpop {
+        0% { transform: translate(-50%, -50%) scale(0.55) rotate(-3deg); opacity: 0; }
+        14% { transform: translate(-50%, -50%) scale(1.12) rotate(1deg); opacity: 1; }
+        24% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+        78% { transform: translate(-50%, -56%) scale(1); opacity: 1; }
+        100% { transform: translate(-50%, -72%) scale(0.96); opacity: 0; }
+      }
+      .stage-heart svg.big-beat { animation: bigbeat 0.55s ease-out; }
+      @keyframes bigbeat {
+        0% { transform: scale(1.65); filter: drop-shadow(0 0 16px rgba(255, 170, 80, 0.95)); }
+        100% { transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .beat-dot.flash-hit, .beat-dot.flash-miss, .feedback .judge.pop,
+        .tap-ripple, .hit-ring, .stage-flash.go, .sync-badge.go,
+        .stage-heart svg.big-beat { animation: none !important; }
+        .sync-badge.go { opacity: 1; transform: translate(-50%, -50%); }
+      }
     </style>
   </head>
   <body>
@@ -579,8 +684,8 @@
         <p>On desktop press <span class="keys">SPACE</span> · on phone tap the big <strong>TAP</strong> pad (or anywhere on the stage) · mouse click works too. <span class="keys">P</span> or <span class="keys">ESC</span> pauses. Before every song there's a short lesson and three practice groups — nothing counts until you say go.</p>
         <p><strong>The road your ear travels:</strong></p>
         <ol class="skill-road">
-          <li><strong>Level 1 · Counting in Sevens</strong> — the classic 7th beat, over a gentle music box at 90 BPM. One row: his.</li>
-          <li><strong>Level 2 · The Oneshot</strong> — a fiery tango at 110 BPM. A cue call — “ready…” — then press on the <em>2nd</em> beat. Her row appears.</li>
+          <li><strong>Level 1 · Counting in Sevens</strong> — the classic 7th beat, over a gentle music box at 90 BPM. Both hearts are on stage from the start: his crimson row beats a little slower, her gold row a little quicker — watch them drift apart and sync back together.</li>
+          <li><strong>Level 2 · The Oneshot</strong> — a fiery tango at 110 BPM. A cue call — “ready…” — then press on the <em>2nd</em> beat.</li>
           <li><strong>Level 3 · Swing</strong> — festival taiko at 130 BPM, and the off-beats land <em>late</em>: the pulse leans, and some hits hide on the swung 6.</li>
           <li><strong>Level 4 · Polyrhythm</strong> — lo-fi chillhop at 95 BPM. Two rows at once: his in 7, hers cycling in 5 against it. Same one button.</li>
           <li><strong>Level 5 · Silent Beats</strong> — sparse piano and strings at 70 BPM. Beats 3 and 5 are muted — red ✕s — and you keep the count in your head.</li>
@@ -725,6 +830,8 @@
         </div>
         <div class="stage" id="stage">
           <div class="stage-props" id="stageProps"></div>
+          <div class="stage-flash" id="stageFlash" aria-hidden="true"></div>
+          <div class="sync-badge" id="syncBadge" aria-hidden="true">IN SYNC ♥</div>
           <div class="bubble hidden" id="bubble"><span class="who" id="bubbleWho"></span><span id="bubbleText"></span></div>
           <div class="flavour hidden" id="raceBox">
             <div class="flavour-label"><span>TAIKO SCORE RACE</span><span class="lead" id="raceLead">First to the last beat wins — loser buys bubble tea.</span></div>
@@ -736,20 +843,20 @@
             <div class="char-slot bop" id="bopPintai"></div>
             <div class="stage-heart">
               <svg class="bop" id="bopHeart"><use href="#heart"/></svg>
-              <div class="heart-label">HER HEARTBEAT</div>
+              <div class="heart-label" id="heartLabel">TWO HEARTS</div>
             </div>
             <div class="char-slot bop" id="bopKelsey"></div>
           </div>
           <canvas id="pulseCanvas" width="680" height="128"></canvas>
           <div class="row-wrap">
-            <div class="row-label" id="rowLabelMe">PINTAI'S ROW</div>
+            <div class="row-label" id="rowLabelMe">PINTAI'S HEART<span class="row-bpm" id="bpmMe"></span></div>
             <div class="beat-row" id="beatRow">
               <span class="beat-dot">1</span><span class="beat-dot">2</span><span class="beat-dot">3</span>
               <span class="beat-dot">4</span><span class="beat-dot">5</span><span class="beat-dot">6</span>
               <span class="beat-dot seven">7</span>
             </div>
-            <div class="row-label her hidden" id="rowLabelHer">KELSEY'S ROW</div>
-            <div class="beat-row her-row hidden" id="beatRowHer">
+            <div class="row-label her" id="rowLabelHer">KELSEY'S HEART<span class="row-bpm" id="bpmHer"></span></div>
+            <div class="beat-row her-row" id="beatRowHer">
               <span class="beat-dot">1</span><span class="beat-dot">2</span><span class="beat-dot">3</span>
               <span class="beat-dot">4</span><span class="beat-dot">5</span><span class="beat-dot">6</span>
               <span class="beat-dot seven">7</span>
@@ -1617,24 +1724,37 @@
       src.connect(f); f.connect(g); g.connect(masterGain);
       src.start(t);
     }
-    function heartbeat(t, strong) {
+    /* Two hearts, two sounds. His is deep and round (a low sine drop,
+       second thump close behind); hers is brighter and quicker, with a
+       soft tick on top so the ear can tell the rows apart eyes-closed. */
+    function heartbeatRow(t, who, strong, volScale) {
+      var vs = volScale == null ? 1 : volScale;
       var o = AC.createOscillator(), g = AC.createGain();
       o.type = "sine";
-      o.frequency.setValueAtTime(strong ? 150 : 120, t);
-      o.frequency.exponentialRampToValueAtTime(42, t + 0.14);
-      g.gain.setValueAtTime(strong ? 0.8 : 0.5, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      if (who === "her") {
+        o.frequency.setValueAtTime(strong ? 196 : 172, t);
+        o.frequency.exponentialRampToValueAtTime(56, t + 0.12);
+        g.gain.setValueAtTime((strong ? 0.5 : 0.3) * vs, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        tone(740, t, 0.035, "triangle", (strong ? 0.07 : 0.04) * vs);
+      } else {
+        o.frequency.setValueAtTime(strong ? 128 : 112, t);
+        o.frequency.exponentialRampToValueAtTime(38, t + 0.15);
+        g.gain.setValueAtTime((strong ? 0.62 : 0.4) * vs, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+      }
       o.connect(g); g.connect(masterGain);
-      o.start(t); o.stop(t + 0.25);
+      o.start(t); o.stop(t + 0.26);
       if (strong) {
+        var dt2 = who === "her" ? 0.11 : 0.145;
         var o2 = AC.createOscillator(), g2 = AC.createGain();
         o2.type = "sine";
-        o2.frequency.setValueAtTime(110, t + 0.13);
-        o2.frequency.exponentialRampToValueAtTime(40, t + 0.26);
-        g2.gain.setValueAtTime(0.38, t + 0.13);
-        g2.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+        o2.frequency.setValueAtTime(who === "her" ? 150 : 98, t + dt2);
+        o2.frequency.exponentialRampToValueAtTime(who === "her" ? 50 : 36, t + dt2 + 0.12);
+        g2.gain.setValueAtTime(0.3 * vs, t + dt2);
+        g2.gain.exponentialRampToValueAtTime(0.001, t + dt2 + 0.16);
         o2.connect(g2); g2.connect(masterGain);
-        o2.start(t + 0.13); o2.stop(t + 0.35);
+        o2.start(t + dt2); o2.stop(t + dt2 + 0.22);
       }
     }
     /* ---- instrument kit ---- */
@@ -1684,11 +1804,30 @@
     }
     function taikoRim(t, v) { noiseHit(t, 0.04, "bandpass", 3200, v || 0.2, 1.2); }
     function crashHit(t, v) { noiseHit(t, 0.9, "highpass", 4800, v); }
-    function sfx(kind) {
+    function sfx(kind, who) {
       if (!AC || !soundOn) return;
       var t = AC.currentTime;
-      if (kind === "perfect") { tone(1318.5, t, 0.18, "sine", 0.22); tone(1760, t + 0.05, 0.22, "sine", 0.18); }
-      else if (kind === "good") { tone(1046.5, t, 0.15, "sine", 0.18); }
+      if (kind === "perfect") {
+        /* his chime is warm and low, hers sparkles a third higher —
+           you hear whose beat you just landed */
+        if (who === "her") { tone(1568, t, 0.2, "sine", 0.24); tone(2093, t + 0.045, 0.26, "sine", 0.2); tone(2637, t + 0.09, 0.2, "sine", 0.1); }
+        else { tone(880, t, 0.2, "triangle", 0.26); tone(1318.5, t + 0.045, 0.26, "sine", 0.22); tone(1760, t + 0.09, 0.2, "sine", 0.1); }
+        noiseHit(t, 0.03, "bandpass", who === "her" ? 4200 : 2600, 0.06, 1.2);
+      }
+      else if (kind === "good") {
+        if (who === "her") tone(1318.5, t, 0.16, "sine", 0.2);
+        else tone(1046.5, t, 0.16, "triangle", 0.22);
+        noiseHit(t, 0.025, "bandpass", 3000, 0.04, 1.2);
+      }
+      else if (kind === "whiff") { noiseHit(t, 0.04, "bandpass", 1800, 0.05, 1); tone(520, t, 0.05, "sine", 0.05); }
+      else if (kind === "sync") {
+        /* the swell: both hearts land together over a warm major pad */
+        heartbeatRow(t, "me", true, 0.9);
+        heartbeatRow(t, "her", true, 0.9);
+        [261.6, 329.6, 392, 523.3].forEach(function (f, i) { padTone(f, t + i * 0.05, 1.5, 0.05); });
+        tone(1046.5, t + 0.1, 0.7, "sine", 0.09);
+        tone(1568, t + 0.18, 0.7, "sine", 0.07);
+      }
       else if (kind === "miss") { thud(t); }
       else if (kind === "ui") { tone(880, t, 0.08, "sine", 0.1); }
       else if (kind === "finale") {
@@ -2175,6 +2314,91 @@
       return spec;
     }
 
+    /* ================= two heartbeats =================
+       Pintai's heart runs a little slower than the song, Kelsey's a
+       little quicker. Their phases drift apart (separation, in beats)
+       and then entrain back to zero at the song's emotional peaks —
+       the chorus, the meeting, the finale — where the two rows lock
+       into one shared beat. The chart and the music stay on the song
+       grid (ranks and fairness unchanged); the hearts are the layer
+       you watch, hear and feel drifting and syncing over it.
+       amp = max phase offset per heart, in beats (separation = 2×amp
+       at the widest). syncs = song fractions where they lock. */
+    var HEART_CFG = {
+      1: { amp: 0.17, syncs: [0.52, 0.9] },              /* searching the market, then he finds her */
+      2: { amp: 0.13, syncs: [0.5, 0.9] },               /* same table, chef between them */
+      3: { amp: 0.15, syncs: [0.55, 0.92] },             /* drum battle, photo-finish sync */
+      4: { amp: 0.07, syncs: [0.45, 0.85] },             /* couch co-op: already close */
+      5: { amp: 0.19, syncs: [0.5, 0.88] },              /* two offices, furthest apart */
+      6: { amp: 0.18, syncs: [0.45, 0.86] },             /* racing to meet, then together */
+      7: { amp: 0.16, syncs: [0.3, 0.55, 0.78], lockFrom: 0.86 }, /* concert: full lock for the merge */
+      8: { amp: 0.15, syncs: [0.33, 0.66, 0.9] }
+    };
+    function heartAnchors(lv, totalAbsBeats) {
+      var cfg = HEART_CFG[lv.n] || HEART_CFG[1];
+      var pts = [{ pos: 0, sep: 0 }];
+      var bounds = [0].concat(cfg.syncs, [cfg.lockFrom || 1]);
+      for (var i = 0; i < bounds.length - 1; i++) {
+        var mid = (bounds[i] + bounds[i + 1]) / 2;
+        /* each drift is a little shallower than the last — they are
+           learning each other across the song */
+        pts.push({ pos: mid * totalAbsBeats, sep: cfg.amp * (1 - i * 0.12) });
+        pts.push({ pos: bounds[i + 1] * totalAbsBeats, sep: 0 });
+      }
+      if (cfg.lockFrom) pts.push({ pos: totalAbsBeats, sep: 0 });
+      return pts;
+    }
+    function sepAt(anchors, pos) {
+      if (pos <= anchors[0].pos) return anchors[0].sep;
+      for (var i = 1; i < anchors.length; i++) {
+        if (pos <= anchors[i].pos) {
+          var a = anchors[i - 1], b = anchors[i];
+          var f = b.pos > a.pos ? (pos - a.pos) / (b.pos - a.pos) : 0;
+          var ease = 0.5 - 0.5 * Math.cos(f * Math.PI); /* cosine: tempo eases in and out */
+          return a.sep + (b.sep - a.sep) * ease;
+        }
+      }
+      return anchors[anchors.length - 1].sep;
+    }
+    function heartBpms(absPos, songBpm) {
+      /* live tempo per heart, from the slope of the separation curve */
+      var d = (sepAt(game.heartAnchors, absPos + 0.5) - sepAt(game.heartAnchors, absPos - 0.5));
+      return { me: songBpm * (1 - d), her: songBpm * (1 + d), sep: sepAt(game.heartAnchors, absPos) };
+    }
+    function timeAtLocalPos(pos) {
+      var bt = game.beatTimes;
+      pos = Math.max(0, Math.min(bt.length - 1, pos));
+      var lo = Math.floor(pos), f = pos - lo;
+      if (lo >= bt.length - 1) return bt[bt.length - 1];
+      return bt[lo] + (bt[lo + 1] - bt[lo]) * f;
+    }
+    /* Map a DOM event timestamp onto the audio clock, so judgement
+       uses when the finger actually landed — not when the handler
+       ran, and not when the sound reached the speaker. Calibration
+       uses the same mapping, so the two stay consistent. */
+    function audioTimeForEvent(timeStamp) {
+      if (!AC) return 0;
+      if (timeStamp && AC.getOutputTimestamp) {
+        try {
+          var ots = AC.getOutputTimestamp();
+          if (ots && ots.outputTimestamp) return ots.contextTime + (timeStamp - ots.outputTimestamp) / 1000;
+        } catch (e) { /* fall through */ }
+      }
+      return AC.currentTime;
+    }
+    function vibrate(pattern) {
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) { /* no-op */ }
+    }
+    var lastFeedback = null;
+    function noteFeedback(kind, who, dt) {
+      lastFeedback = { kind: kind, who: who || null, dtMs: dt == null ? null : Math.round(dt * 1000), at: AC ? AC.currentTime : 0 };
+    }
+    function dtText(dt) {
+      var ms = Math.round(Math.abs(dt) * 1000);
+      if (ms <= 12) return "dead on";
+      return ms + " ms " + (dt < 0 ? "early" : "late");
+    }
+
     function startGame(practiceCount, opts) {
       if (!ensureAudio()) return;
       opts = opts || {};
@@ -2184,6 +2408,7 @@
       var localGroups = groups - fromGroup;
       var totalBeats = localGroups * GROUP_BEATS;
       showView("view-game");
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       sizeCanvas();
       $("songName").textContent = (lv.n === 8 ? "REMIX" : "LEVEL " + lv.n) + " · “" + lv.title + "” — " + (lv.bpmLabel || lv.bpm + " BPM") + (lv._night ? " · NIGHT" : "") + (settings.practice ? " · PRACTICE 0.75×" : "");
       $("raceBox").classList.toggle("hidden", !lv.race);
@@ -2195,6 +2420,11 @@
         score: 0, combo: 0, maxCombo: 0, kelseyScore: 0,
         perfect: 0, good: 0, miss: 0, targets: [], specs: {},
         lastBeatShown: -1, pulse: [],
+        judgedCount: 0, heartAnchors: [], heartEvents: [], nextHeart: 0,
+        pulseMe: [], pulseHer: [], fxPulse: [],
+        lastMeShown: -1, lastHerShown: -1,
+        lastPhaseBeatMe: -1, lastPhaseBeatHer: -1,
+        wasApart: false, synced: false, lastBpmShown: "", swellDot: null,
         darkStage: !!st.dark, signal: lv.n === 7 ? 60 : 100,
         freezeGroups: {}, caughtGroups: {}, silentGroups: {}, swingGroups: {},
         cueBeats: {}, herBeats: {}, practiceMode: settings.practice,
@@ -2254,15 +2484,38 @@
         }
       }
       game.targets.sort(function (a, b2) { return a.time - b2.time; });
+      /* two heartbeats: precompute every thump of both hearts.
+         His phase lags the song by the separation, hers leads it;
+         solve pos ± sep(pos) = beat for each integer beat. */
+      game.heartAnchors = heartAnchors(lv, groups * GROUP_BEATS);
+      for (var hb = fromGroup * GROUP_BEATS; hb < groups * GROUP_BEATS; hb++) {
+        var hGrp = Math.floor(hb / GROUP_BEATS), hIn = hb % GROUP_BEATS;
+        ["me", "her"].forEach(function (who) {
+          var sign = who === "her" ? 1 : -1;
+          var p = hb;
+          for (var it = 0; it < 4; it++) p = hb - sign * sepAt(game.heartAnchors, p);
+          game.heartEvents.push({
+            t: timeAtLocalPos(p - fromGroup * GROUP_BEATS),
+            who: who, beatIdx: hIn, group: hGrp, strong: hIn === 6,
+            silent: !!(game.silentGroups[hGrp] && (hIn === 2 || hIn === 4))
+          });
+        });
+      }
+      game.heartEvents.sort(function (a, b2) { return a.t - b2.t; });
       /* stage dressing */
       $("stage").className = "stage theme-" + (st.theme || "market") + (st.dark ? " dark-ui" : "") + (lv._night ? " night" : "");
       $("stageProps").innerHTML = (PROPS[st.theme || "market"] || PROPS.market)();
       $("bopPintai").innerHTML = pintaiSVG(outfitFor(lv.n <= 7 ? lv.n : 7, "p"));
       $("bopKelsey").innerHTML = kelseySVG(outfitFor(lv.n <= 7 ? lv.n : 7, "k"));
-      var showHerRow = lv.n >= 2;
-      $("beatRowHer").classList.toggle("hidden", !showHerRow);
-      $("rowLabelHer").classList.toggle("hidden", !showHerRow);
-      $("rowLabelMe").textContent = lv.n >= 4 ? "PINTAI'S ROW" : "THE PULSE";
+      /* both hearts are always on stage now — his crimson, hers gold */
+      $("beatRowHer").classList.remove("hidden");
+      $("rowLabelHer").classList.remove("hidden");
+      $("bpmMe").textContent = "";
+      $("bpmHer").textContent = "";
+      $("heartLabel").textContent = "TWO HEARTS";
+      $("syncBadge").className = "sync-badge";
+      $("stageFlash").className = "stage-flash";
+      $("tapPad").classList.remove("pressed", "holding");
       var sRow = $("signalRow");
       if (lv.n === 7) {
         sRow.classList.remove("hidden");
@@ -2300,6 +2553,14 @@
       if (!game || game.paused || game.finished) return;
       var lv = game.lv;
       var ahead = AC.currentTime + 0.14;
+      /* both hearts thump on their own phases — deep his, bright hers.
+         Silent beats silence both hearts too: count through the hole. */
+      while (game.nextHeart < game.heartEvents.length && game.heartEvents[game.nextHeart].t <= ahead) {
+        var he = game.heartEvents[game.nextHeart++];
+        if (he.silent) continue;
+        heartbeatRow(he.t, he.who, he.strong, he.group < game.practiceCount ? 0.8 : 1);
+        (he.who === "her" ? game.pulseHer : game.pulseMe).push({ t: he.t, strong: he.strong });
+      }
       var totalBeats = (game.groups - game.grpOffset) * GROUP_BEATS;
       while (game.nextEvent < totalBeats * 2) {
         var evIdx = game.nextEvent;
@@ -2320,9 +2581,6 @@
         if (game.cueBeats[b]) cueCall(t);
         if (game.practiceMode) tone(1900, t, 0.03, "square", 0.03);
         if (muted) continue;
-        var isSeven = inGroup === 6;
-        heartbeat(t, isSeven);
-        game.pulse.push({ t: t, strong: isSeven });
         genre.beat(grp, inGroup, t, lv.melody[grp][inGroup], lv.chords[grp]);
         if (game.herBeats[b]) pianoN(noteFreq(tonesOf(lv.chords[grp])[1]) * 2, t, 0.06);
       }
@@ -2336,11 +2594,49 @@
       var dots = $("beatRowHer").children;
       for (var i = 0; i < dots.length; i++) { dots[i].className = "beat-dot" + (i === 6 ? " seven" : ""); dots[i].textContent = i + 1; }
     }
-    function setJudge(text, hint, cls) {
+    function setJudge(text, hint, cls, who) {
       var j = $("judgeVal");
       j.textContent = text || "\u00a0";
-      j.className = "judge" + (cls ? " " + cls : "");
+      j.className = "judge" + (cls ? " " + cls : "") + (who === "her" && cls !== "miss" ? " her" : "");
+      if (text) { void j.offsetWidth; j.classList.add("pop"); }
       if (hint !== undefined) $("hintVal").textContent = hint;
+    }
+    /* ---- instant press feedback: same frame as the finger ---- */
+    function rippleAt(x, y, who) {
+      if (REDUCED || x == null) return;
+      var r = document.createElement("span");
+      r.className = "tap-ripple" + (who === "her" ? " her" : "");
+      r.style.left = x + "px"; r.style.top = y + "px";
+      document.body.appendChild(r);
+      setTimeout(function () { r.remove(); }, 480);
+    }
+    function ringAtDot(tg, kind) {
+      if (REDUCED) return;
+      var dot = targetDot(tg), r = dot.getBoundingClientRect();
+      var ring = document.createElement("span");
+      ring.className = "hit-ring " + (kind === "miss" ? "miss" : tg.row === "her" ? "her" : "me");
+      ring.style.left = (r.left + r.width / 2) + "px";
+      ring.style.top = (r.top + r.height / 2) + "px";
+      document.body.appendChild(ring);
+      setTimeout(function () { ring.remove(); }, 520);
+    }
+    function flashRow(who) {
+      var row = $(who === "her" ? "beatRowHer" : "beatRow");
+      var cls = who === "her" ? "row-flash-her" : "row-flash-me";
+      row.classList.add(cls);
+      setTimeout(function () { row.classList.remove(cls); }, 190);
+      var fl = $("stageFlash");
+      fl.className = "stage-flash" + (who === "her" ? " her" : "");
+      void fl.offsetWidth;
+      fl.classList.add("go");
+    }
+    function pressFeedback(who, x, y) {
+      var pad = $("tapPad");
+      pad.classList.add("pressed");
+      setTimeout(function () { pad.classList.remove("pressed"); }, 110);
+      rippleAt(x, y, who);
+      flashRow(who || "me");
+      bop($("bopHeart"));
     }
     function bop(el) {
       el.classList.remove("pop");
@@ -2351,24 +2647,50 @@
     function targetDot(tg) { return $(tg.row === "her" ? "beatRowHer" : "beatRow").children[tg.beatIdx]; }
 
     var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function spawnParticles(big) {
+    /* particles burst from the exact dot that was hit, in that row's
+       colour — or from the heart for the finale / sync moments */
+    function spawnParticles(big, tg) {
       if (REDUCED || !game) return;
-      var stage = $("stage"), heart = $("bopHeart");
-      var sr = stage.getBoundingClientRect(), hr = heart.getBoundingClientRect();
+      var stage = $("stage");
+      var sr = stage.getBoundingClientRect();
+      var anchor = tg ? targetDot(tg) : $("bopHeart");
+      var hr = anchor.getBoundingClientRect();
       var cx = hr.left - sr.left + hr.width / 2, cy = hr.top - sr.top + hr.height / 2;
       var glyphs = ["♥", "♪", "♥", "♫"];
-      var count = big ? 16 : 8;
+      var count = big ? 18 : 10;
       for (var i = 0; i < count; i++) {
         var s = document.createElement("span");
         s.className = "particle";
         s.textContent = glyphs[i % glyphs.length];
         s.style.left = cx + "px"; s.style.top = cy + "px";
-        s.style.setProperty("--dx", Math.round(Math.random() * (big ? 260 : 150) - (big ? 130 : 75)) + "px");
-        s.style.setProperty("--dy", Math.round(-(30 + Math.random() * (big ? 140 : 85))) + "px");
-        s.style.color = i % 2 ? "var(--gold)" : "var(--accent)";
+        s.style.fontSize = (big ? 1.35 : 1.15) + "rem";
+        s.style.setProperty("--dx", Math.round(Math.random() * (big ? 280 : 170) - (big ? 140 : 85)) + "px");
+        s.style.setProperty("--dy", Math.round(-(34 + Math.random() * (big ? 150 : 95))) + "px");
+        s.style.color = tg && tg.row === "her" ? (i % 3 ? "var(--gold)" : "var(--accent)")
+          : tg ? (i % 3 ? "var(--accent)" : "var(--gold)")
+          : (i % 2 ? "var(--gold)" : "var(--accent)");
         stage.appendChild(s);
         (function (el) { setTimeout(function () { el.remove(); }, 900); })(s);
       }
+    }
+    function reactWho(who, kind) {
+      var ids = who === "both" ? ["bopPintai", "bopKelsey"]
+        : [who === "her" ? "bopKelsey" : "bopPintai"];
+      ids.forEach(function (id) {
+        var el = $(id);
+        el.classList.remove("react-happy", "react-sad");
+        void el.offsetWidth;
+        el.classList.add(kind === "happy" ? "react-happy" : "react-sad");
+        bop(el);
+        setTimeout(function () { el.classList.remove("react-happy", "react-sad"); }, 480);
+      });
+    }
+    /* the beat line itself answers: a hit spikes that heart's ECG,
+       a miss dents it flat for a moment */
+    function fxPulse(who, amp) {
+      if (!game || !AC) return;
+      game.fxPulse.push({ t: AC.currentTime, who: who, amp: amp });
+      if (game.fxPulse.length > 24) game.fxPulse.splice(0, game.fxPulse.length - 24);
     }
     function shakeStage() {
       if (REDUCED) return;
@@ -2419,33 +2741,51 @@
       $("failOverlay").classList.remove("hidden");
     }
 
-    function awardHit(tg, quality, hint) {
+    function awardHit(tg, quality, hint, dt) {
       tg.judged = true;
       tg.result = quality;
+      game.judgedCount++;
+      var who = tg.row === "her" ? "her" : "me";
+      var whoName = who === "her" ? "Kelsey's beat" : "Pintai's beat";
+      var dtNote = dt == null ? "" : " · " + dtText(dt);
+      var dot = targetDot(tg);
+      dot.classList.add("hit-good", "flash-hit");
+      setTimeout(function () { dot.classList.remove("flash-hit"); }, 440);
+      ringAtDot(tg, quality);
+      flashRow(who);
+      fxPulse(who, quality === "perfect" ? 1.5 : 1.05);
+      noteFeedback(quality, who, dt);
       if (tg.finale) {
         game.perfect++; game.combo++;
         game.score += 1000 + game.combo * 10;
-        setJudge("TOGETHER!", "The double-hit finale — the promise, kept on the beat.", "perfect");
+        setJudge("TOGETHER!", "The double-hit finale — the promise, kept on the beat." + dtNote, "perfect");
         sfx("finale");
-        spawnParticles(true);
-        reactChars("happy");
+        spawnParticles(true, null);
+        spawnParticles(false, tg);
+        flashRow("her");
+        reactWho("both", "happy");
+        vibrate([30, 50, 30, 50, 60]);
         adjustSignal(6);
       } else if (quality === "perfect") {
         game.perfect++; game.combo++;
         game.score += 300 + game.combo * 10;
-        setJudge("PERFECT", hint || "Right on her heartbeat.", "perfect");
-        sfx("perfect");
-        spawnParticles(false);
-        reactChars("happy");
+        setJudge("PERFECT", (hint || "Right on the heartbeat.") + " " + whoName + dtNote + ".", "perfect", who);
+        sfx("perfect", who);
+        spawnParticles(false, tg);
+        reactWho(who, "happy");
+        vibrate(28);
         adjustSignal(4);
       } else {
         game.good++; game.combo++;
         game.score += 100 + game.combo * 10;
-        setJudge("GOOD", hint || "On the beat — together.", "good");
-        sfx("good");
+        setJudge("GOOD", (hint || "On the beat — together.") + " " + whoName + dtNote + ".", "good", who);
+        sfx("good", who);
+        spawnParticles(false, tg);
+        reactWho(who, "happy");
+        vibrate(14);
         adjustSignal(2);
       }
-      targetDot(tg).classList.add("hit-good");
+      $("tapPad").classList.remove("holding");
       game.maxCombo = Math.max(game.maxCombo, game.combo);
       updateScore();
       raceStep(tg);
@@ -2456,23 +2796,44 @@
       var dot = targetDot(tg);
       if (tg.practice) {
         tg.judged = true;
+        game.judgedCount++;
         tg.result = adt <= game.winHit ? "good" : "miss";
-        if (adt <= game.winHit) { setJudge("That's it!", tg.group >= game.practiceCount - 1 ? "You've got it. Next group, it counts…" : "You found the beat. Again…", "perfect"); sfx("perfect"); }
-        else setJudge("Almost", "Wait for the gold-ringed dot to flash big, then tap.", "good");
-        dot.classList.add("hit-good");
+        var pWho = tg.row === "her" ? "her" : "me";
+        if (adt <= game.winHit) {
+          setJudge("That's it!", (tg.group >= game.practiceCount - 1 ? "You've got it. Next group, it counts…" : "You found the beat. Again…") + " · " + dtText(dt), "perfect", pWho);
+          sfx("perfect", pWho);
+          spawnParticles(false, tg);
+          vibrate(24);
+        } else {
+          setJudge("Almost", "Wait for the gold-ringed dot to swell big, then tap. · " + dtText(dt), "good", pWho);
+          sfx("good", pWho);
+          vibrate(12);
+        }
+        dot.classList.add("hit-good", "flash-hit");
+        setTimeout(function () { dot.classList.remove("flash-hit"); }, 440);
+        ringAtDot(tg, "good");
+        fxPulse(pWho, 1.2);
+        noteFeedback("practice", pWho, dt);
         return;
       }
       if (tg.kind === "hold") {
         tg.pressed = true;
+        tg.pressDt = dt;
         tg.quality = adt <= game.winP ? "perfect" : "good";
-        setJudge("HOLD…", "Keep it held — don't let go…", "good");
-        dot.classList.add("hit-good");
+        setJudge("HOLD…", "Keep it held — don't let go… · " + dtText(dt), "good", tg.row);
+        sfx("good", tg.row);
+        dot.classList.add("hit-good", "flash-hit");
+        setTimeout(function () { dot.classList.remove("flash-hit"); }, 440);
+        ringAtDot(tg, "good");
+        $("tapPad").classList.add("holding");
+        vibrate(18);
+        noteFeedback("hold", tg.row, dt);
         return;
       }
       if (adt <= game.winP) {
-        awardHit(tg, "perfect", tg.finale ? undefined : (dt < -0.02 ? "A hair early — lovely." : dt > 0.02 ? "A hair late — lovely." : "Right on her heartbeat."));
+        awardHit(tg, "perfect", tg.finale ? undefined : (dt < -0.02 ? "A hair early — lovely." : dt > 0.02 ? "A hair late — lovely." : "Right on the heartbeat."), dt);
       } else {
-        awardHit(tg, "good", dt < 0 ? "Slightly early — breathe with the count-in beats." : "Slightly late — trust the count.");
+        awardHit(tg, "good", dt < 0 ? "Slightly early — breathe with the count-in beats." : "Slightly late — trust the count.", dt);
       }
     }
 
@@ -2496,9 +2857,18 @@
     function registerMiss(tg, customHint) {
       tg.judged = true;
       tg.result = "miss";
+      game.judgedCount++;
       var dot = targetDot(tg);
+      var who = tg.row === "her" ? "her" : "me";
+      dot.classList.add("hit-miss", "flash-miss");
+      setTimeout(function () { dot.classList.remove("flash-miss"); }, 440);
+      ringAtDot(tg, "miss");
+      fxPulse(who, -0.85);
+      noteFeedback("miss", who, null);
+      $("tapPad").classList.remove("holding");
       if (tg.practice) {
-        setJudge("That was the beat", "Tap right when the gold-ringed dot flashes big.", "miss");
+        setJudge("That was the beat", "Tap right when the gold-ringed dot swells big.", "miss");
+        vibrate([26, 40, 26]);
       } else {
         game.miss++; game.combo = 0;
         var hint = customHint || "The beat slipped past — count the next group out loud.";
@@ -2510,9 +2880,9 @@
         raceStep(tg);
         adjustSignal(-14);
         shakeStage();
-        reactChars("sad");
+        reactWho(who, "sad");
+        vibrate([42, 46, 42]);
       }
-      dot.classList.add("hit-miss");
     }
     function missTarget(tg) { registerMiss(tg); }
 
@@ -2527,13 +2897,25 @@
       if (inputHeld) { inputHeld = false; lastReleaseAt = AC ? AC.currentTime : 0; }
     }
 
-    function playerHit() {
+    function playerHit(eventTime, clientX, clientY) {
       if (!game || !game.playing || game.paused || game.finished) return;
       ensureAudio();
       inputHeld = true;
-      /* judgement runs on the audio clock, shifted by the player's
-         calibrated offset — never on frame time */
-      var now = AC.currentTime - calib.offset;
+      /* judgement runs on the audio clock at the moment the finger
+         landed (event timestamp mapped through the output latency),
+         shifted by the player's calibrated offset — never frame time */
+      var now = (eventTime != null ? eventTime : AC.currentTime) - calib.offset;
+      /* answer the press in this same frame, before judging it:
+         ripple where the finger landed, flash the row it's aimed at */
+      var nearest = null, nearestDt = 1e9;
+      for (var n = 0; n < game.targets.length; n++) {
+        var nt = game.targets[n];
+        if (nt.judged || nt.pressed) continue;
+        var ndt = now - nt.time;
+        if (Math.abs(ndt) < Math.abs(nearestDt)) { nearest = nt; nearestDt = ndt; }
+        if (ndt < -0.6) break;
+      }
+      pressFeedback(nearest ? nearest.row : "me", clientX, clientY);
       var hitAny = false;
       for (var i = 0; i < game.targets.length; i++) {
         var tg = game.targets[i];
@@ -2544,7 +2926,6 @@
       }
       if (hitAny) { /* one press can land both rows at once — that's the merge */ }
       else {
-        bop($("bopHeart"));
         var grpNow = game.grpOffset + Math.floor(beatPosAt(now) / GROUP_BEATS);
         if (grpNow >= game.practiceCount && game.freezeGroups[grpNow] && !game.caughtGroups[grpNow]) {
           game.caughtGroups[grpNow] = true;
@@ -2553,12 +2934,28 @@
           sfx("miss"); updateScore();
           adjustSignal(-18);
           shakeStage();
-          reactChars("sad");
+          reactWho("both", "sad");
+          vibrate([50, 50, 80]);
+          noteFeedback("caught", null, null);
           var row = $("beatRow");
           row.classList.add("caught");
           setTimeout(function () { row.classList.remove("caught"); }, 450);
         } else if (grpNow < game.practiceCount && game.freezeGroups[grpNow]) {
           setJudge("FREEZE!", "That was a patrol group — in the real song, that tap gets you caught. Hands still!", "miss");
+          sfx("whiff");
+          vibrate([30, 40, 30]);
+          noteFeedback("freeze-whiff", null, null);
+        } else {
+          /* a whiff still answers instantly — tick, ripple, a nudge —
+             it just doesn't punish (the one-button kindness rule) */
+          sfx("whiff");
+          vibrate(8);
+          noteFeedback("whiff", nearest ? nearest.row : null, nearest ? nearestDt : null);
+          if (nearest && Math.abs(nearestDt) <= 0.6) {
+            $("hintVal").textContent = nearestDt < 0
+              ? "Too soon — " + dtText(nearestDt) + ". Wait for the dot to swell…"
+              : "Just past it — " + dtText(nearestDt) + ". The next one is coming…";
+          }
         }
       }
     }
@@ -2578,15 +2975,20 @@
         if (d <= inGroup) cls += " lit";
         if (game.silentGroups[grp] && (d === 2 || d === 4)) { cls += " x"; dots[d].textContent = "✕"; }
         else dots[d].textContent = d + 1;
+        var isTarget = false;
         for (var ti = 0; ti < gTargets.length; ti++) {
           var gt = gTargets[ti];
           if (gt.beatIdx !== d || gt.row !== row) continue;
           cls += " motion-" + (gt.kind === "hold" ? "swell" : gt.motion);
           if (game.freezeGroups[grp]) cls += " motion-frozen";
-          if (!gt.judged && !gt.pressed) { cls += " target"; if (gt.kind === "hold") cls += " hold"; }
+          if (!gt.judged && !gt.pressed) { cls += " target"; isTarget = true; if (gt.kind === "hold") cls += " hold"; }
           else if (gt.result === "miss") cls += " hit-miss";
           else if (gt.result) cls += " hit-good";
         }
+        /* a hit/miss flash in flight survives the re-render */
+        if (dots[d].classList.contains("flash-hit")) cls += " flash-hit";
+        if (dots[d].classList.contains("flash-miss")) cls += " flash-miss";
+        if (!isTarget && dots[d] !== game.swellDot) dots[d].style.transform = "";
         dots[d].className = cls;
       }
     }
@@ -2596,17 +2998,18 @@
       var nowAdj = now - calib.offset;
       var totalBeats = (game.groups - game.grpOffset) * GROUP_BEATS;
       var pos = beatPosAt(now);
+      var absPos = game.grpOffset * GROUP_BEATS + pos;
 
       for (var h = 0; h < game.targets.length; h++) {
         var ht = game.targets[h];
         if (ht.kind !== "hold" || !ht.pressed || ht.judged) continue;
         if (now >= ht.holdUntil) {
-          awardHit(ht, ht.quality, ht.quality === "perfect" ? "Held it, perfectly together." : "Held it together.");
+          awardHit(ht, ht.quality, ht.quality === "perfect" ? "Held it, perfectly together." : "Held it together.", ht.pressDt);
           if (!game) return;
         } else if (!inputHeld) {
           var heldFor = (lastReleaseAt - ht.time) / game.spbAt((ht.group - game.grpOffset) * GROUP_BEATS + ht.beatIdx);
           if (heldFor >= 1.1) {
-            awardHit(ht, "good", "Let go a touch early — still together.");
+            awardHit(ht, "good", "Let go a touch early — still together.", ht.pressDt);
             if (!game) return;
           } else {
             registerMiss(ht, "Dropped the hold! Press on the beat and keep holding.");
@@ -2618,11 +3021,11 @@
         var tg = game.targets[i];
         if (!tg.judged && !tg.pressed && nowAdj - tg.time > game.winHit) { missTarget(tg); if (!game) return; }
       }
-      var judgedCount = game.targets.filter(function (t) { return t.judged; }).length;
-      $("progressFill").style.width = Math.min(100, (judgedCount / Math.max(1, game.targets.length - 1)) * 100) + "%";
+      $("progressFill").style.width = Math.min(100, (game.judgedCount / Math.max(1, game.targets.length - 1)) * 100) + "%";
       /* the portraits lean together as accuracy rises — story as feedback */
       var counted = game.perfect + game.good + game.miss;
-      if (counted >= 3) {
+      if (counted >= 3 && counted !== game.lastCounted) {
+        game.lastCounted = counted;
         var acc = (game.perfect + game.good * 0.6) / counted;
         var lean = Math.round((acc - 0.45) * 26);
         lean = Math.max(-6, Math.min(15, lean));
@@ -2630,16 +3033,103 @@
         $("bopKelsey").style.translate = (-lean) + "px 0";
       }
 
+      /* ---- two heartbeats: phases, rows, tempos, sync ---- */
+      var sep = sepAt(game.heartAnchors, absPos);
+      var phaseMe = absPos - sep, phaseHer = absPos + sep;
+      game.sepNow = sep; game.phaseMe = phaseMe; game.phaseHer = phaseHer;
+      var songBpm = 60 / game.spbAt(Math.max(0, Math.min(totalBeats - 1, Math.floor(pos))));
+      var bpms = heartBpms(absPos, songBpm);
+      var bpmText = Math.round(bpms.me) + "/" + Math.round(bpms.her);
+      if (bpmText !== game.lastBpmShown) {
+        game.lastBpmShown = bpmText;
+        $("bpmMe").textContent = "♥ " + Math.round(bpms.me) + " BPM";
+        $("bpmHer").textContent = "♥ " + Math.round(bpms.her) + " BPM";
+      }
+      var syncedNow = sep < 0.018;
+      if (sep > 0.07) game.wasApart = true;
+      if (syncedNow !== game.synced) {
+        game.synced = syncedNow;
+        $("stage").classList.toggle("in-sync", syncedNow);
+        $("heartLabel").textContent = syncedNow ? "IN SYNC ♥" : "TWO HEARTS";
+      } else if (!syncedNow && sep > 0.1) {
+        $("heartLabel").textContent = "DRIFTING APART…";
+      } else if (!syncedNow) {
+        $("heartLabel").textContent = "FINDING EACH OTHER…";
+      }
+      /* the sync moment: they were apart, now the tempos converge and
+         the rows lock — make it land */
+      if (game.wasApart && sep < 0.018 && absPos > 10) {
+        game.wasApart = false;
+        var badge = $("syncBadge");
+        badge.className = "sync-badge";
+        void badge.offsetWidth;
+        badge.classList.add("go");
+        var heart = $("bopHeart");
+        heart.classList.remove("big-beat");
+        void heart.getBoundingClientRect();
+        heart.classList.add("big-beat");
+        spawnParticles(true, null);
+        flashRow("me"); flashRow("her");
+        reactWho("both", "happy");
+        sfx("sync");
+        vibrate([24, 60, 24, 60, 40]);
+        noteFeedback("sync", "both", null);
+      }
+      /* each row fills at its own heart's tempo */
+      var rows = [
+        { phase: phaseMe, el: $("beatRow"), row: "me", lastKey: "lastMeShown", beatKey: "lastPhaseBeatMe", char: "bopPintai" },
+        { phase: phaseHer, el: $("beatRowHer"), row: "her", lastKey: "lastHerShown", beatKey: "lastPhaseBeatHer", char: "bopKelsey" }
+      ];
+      for (var r = 0; r < rows.length; r++) {
+        var R = rows[r];
+        var beatFloor = Math.floor(R.phase);
+        if (beatFloor !== game[R.lastKey]) {
+          game[R.lastKey] = beatFloor;
+          var rGrp = Math.max(game.grpOffset, Math.min(game.groups - 1, Math.floor(R.phase / GROUP_BEATS)));
+          var rIn = R.phase < 0 ? -1 : ((beatFloor % GROUP_BEATS) + GROUP_BEATS) % GROUP_BEATS;
+          var rTargets = game.targets.filter(function (t) { return t.group === rGrp; });
+          renderRow(R.el, rTargets, R.row, rIn, rGrp);
+        }
+        if (beatFloor !== game[R.beatKey] && beatFloor >= game.grpOffset * GROUP_BEATS) {
+          var first = game[R.beatKey] < 0;
+          game[R.beatKey] = beatFloor;
+          var bGrp = Math.floor(beatFloor / GROUP_BEATS), bIn = ((beatFloor % GROUP_BEATS) + GROUP_BEATS) % GROUP_BEATS;
+          var silentBeat = game.silentGroups[bGrp] && (bIn === 2 || bIn === 4);
+          if (!first && !silentBeat) {
+            bop($(R.char));
+            if (bIn === 6) bop($("bopHeart"));
+          }
+        }
+      }
+      /* the next target dot swells as its moment arrives — the cue
+         peaks exactly on the beat, whichever heart it belongs to */
+      var swellTg = null;
+      for (var s2 = 0; s2 < game.targets.length; s2++) {
+        var st2 = game.targets[s2];
+        if (st2.judged || st2.pressed) continue;
+        if (st2.time - nowAdj > 0.42) break;
+        if (nowAdj - st2.time <= game.winHit) { swellTg = st2; break; }
+      }
+      var swellDot = swellTg ? targetDot(swellTg) : null;
+      if (game.swellDot && game.swellDot !== swellDot) game.swellDot.style.transform = "";
+      game.swellDot = swellDot;
+      if (swellTg && swellDot) {
+        var sdt = Math.abs(swellTg.time - nowAdj);
+        var sc = 1 + 0.42 * Math.max(0, 1 - sdt / 0.42);
+        swellDot.style.transform = "scale(" + sc.toFixed(3) + ")";
+      }
+      /* keep the ECG history short */
+      while (game.pulseMe.length && game.pulseMe[0].t < now - 5) game.pulseMe.shift();
+      while (game.pulseHer.length && game.pulseHer[0].t < now - 5) game.pulseHer.shift();
+      while (game.fxPulse.length && game.fxPulse[0].t < now - 2) game.fxPulse.shift();
+
       var bIdx = Math.floor(pos);
       if (bIdx !== game.lastBeatShown && bIdx >= 0 && bIdx < totalBeats) {
         game.lastBeatShown = bIdx;
         var inGroup = bIdx % GROUP_BEATS, grp = game.grpOffset + Math.floor(bIdx / GROUP_BEATS);
         var gTargets = game.targets.filter(function (t) { return t.group === grp; });
-        renderRow($("beatRow"), gTargets, "me", inGroup, grp);
-        renderRow($("beatRowHer"), gTargets, "her", inGroup, grp);
-        bop(inGroup % 2 === 0 ? $("bopPintai") : $("bopKelsey"));
         var firstBeat = gTargets.length ? Math.min.apply(null, gTargets.map(function (t) { return t.beatIdx; })) : -1;
-        if (inGroup === firstBeat) { bop($("bopHeart")); $("tapPad").classList.add("armed"); }
+        if (inGroup === firstBeat) { $("tapPad").classList.add("armed"); }
         /* Level 6's single fake glitch — late, once, after the pattern is learned */
         if (game.lv.n === 6 && grp === 13 && !game.glitchDone) {
           game.glitchDone = true;
@@ -2673,7 +3163,7 @@
           } else {
             showBubble(null);
             if (game.lv.events && game.lv.events[grp]) $("countIn").textContent = game.lv.events[grp];
-            else if (grp === game.practiceCount) $("countIn").textContent = "Now it counts. Follow her heartbeat…";
+            else if (grp === game.practiceCount) $("countIn").textContent = "Now it counts. Two hearts — listen for them to sync…";
             else $("countIn").textContent = "";
           }
         }
@@ -2708,18 +3198,27 @@
       canvas.height = Math.round(128 * dpr);
     }
     window.addEventListener("resize", sizeCanvas);
-    function ecgY(x, now) {
+    function ecgShape(dt, amp) {
+      if (dt < -0.05 || dt > 0.55) return 0;
+      if (dt < 0.06) return -0.12 * amp * (dt / 0.06);
+      if (dt < 0.14) return amp * (-0.12 + 1.12 * ((dt - 0.06) / 0.08));
+      if (dt < 0.24) return amp * (1 - 1.3 * ((dt - 0.14) / 0.10));
+      if (dt < 0.4) return amp * (-0.3 + 0.3 * ((dt - 0.24) / 0.16));
+      return 0;
+    }
+    function ecgY(x, now, who) {
       var y = 0;
       if (!game) return y;
-      for (var i = 0; i < game.pulse.length; i++) {
-        var p = game.pulse[i];
-        var dt = (now + x) - p.t;
-        if (dt < -0.05 || dt > 0.55) continue;
-        var amp = p.strong ? 1 : 0.55;
-        if (dt < 0.06) y += -0.12 * amp * (dt / 0.06);
-        else if (dt < 0.14) y += amp * (-0.12 + 1.12 * ((dt - 0.06) / 0.08));
-        else if (dt < 0.24) y += amp * (1 - 1.3 * ((dt - 0.14) / 0.10));
-        else if (dt < 0.4) y += amp * (-0.3 + 0.3 * ((dt - 0.24) / 0.16));
+      var pulses = who === "her" ? game.pulseHer : game.pulseMe;
+      for (var i = 0; i < pulses.length; i++) {
+        var p = pulses[i];
+        y += ecgShape((now + x) - p.t, p.strong ? 1 : 0.55);
+      }
+      /* hits spike the line, misses dent it — the trace answers you */
+      for (var j = 0; j < game.fxPulse.length; j++) {
+        var fx = game.fxPulse[j];
+        if (fx.who !== who) continue;
+        y += ecgShape((now + x) - fx.t, fx.amp);
       }
       return y;
     }
@@ -2733,17 +3232,34 @@
       for (var gy = 0.25; gy < 1; gy += 0.25) {
         ctx2d.beginPath(); ctx2d.moveTo(0, H * gy); ctx2d.lineTo(W, H * gy); ctx2d.stroke();
       }
-      var midY = H * 0.58, pxPerSec = W / 4.2, ampPx = H * 0.42;
-      ctx2d.beginPath();
-      for (var px = 0; px <= W; px += 3) {
-        var rel = (px - W * 0.72) / pxPerSec;
-        var y = midY - ecgY(rel, now) * ampPx;
-        if (px === 0) ctx2d.moveTo(px, y); else ctx2d.lineTo(px, y);
+      /* two lanes, two hearts: his crimson above, hers gold below.
+         As the tempos converge the lanes drift together and, in sync,
+         the traces merge into one glowing line. */
+      var sep = game ? (game.sepNow || 0) : 0;
+      var merge = Math.max(0, Math.min(1, 1 - sep / 0.09));
+      var pxPerSec = W / 4.2, ampPx = H * 0.21;
+      var laneMe = H * (0.30 + 0.20 * merge);
+      var laneHer = H * (0.74 - 0.24 * merge);
+      var lanes = [
+        { who: "me", midY: laneMe, color: dark ? "#ff5470" : "#e63950", glow: "rgba(230,57,80,0.55)" },
+        { who: "her", midY: laneHer, color: dark ? "#f2b63c" : "#c98a0e", glow: "rgba(217,154,22,0.55)" }
+      ];
+      for (var L = 0; L < lanes.length; L++) {
+        var lane = lanes[L];
+        ctx2d.beginPath();
+        for (var px = 0; px <= W; px += 3) {
+          var rel = (px - W * 0.72) / pxPerSec;
+          var y = lane.midY - ecgY(rel, now, lane.who) * ampPx;
+          if (px === 0) ctx2d.moveTo(px, y); else ctx2d.lineTo(px, y);
+        }
+        ctx2d.strokeStyle = lane.color;
+        ctx2d.lineWidth = Math.max(2, W / 300) * (1 + merge * 0.5);
+        ctx2d.lineJoin = "round"; ctx2d.lineCap = "round";
+        ctx2d.shadowColor = lane.glow;
+        ctx2d.shadowBlur = merge * 14;
+        ctx2d.stroke();
+        ctx2d.shadowBlur = 0;
       }
-      ctx2d.strokeStyle = dark ? "#ff5470" : "#e63950";
-      ctx2d.lineWidth = Math.max(2, W / 300);
-      ctx2d.lineJoin = "round"; ctx2d.lineCap = "round";
-      ctx2d.stroke();
       ctx2d.strokeStyle = dark ? "rgba(255,255,255,0.4)" : "rgba(34,28,51,0.3)";
       ctx2d.lineWidth = 1.5;
       ctx2d.beginPath(); ctx2d.moveTo(W * 0.72, 6); ctx2d.lineTo(W * 0.72, H - 6); ctx2d.stroke();
@@ -2770,6 +3286,8 @@
       game = null;
       if (AC && AC.state === "suspended") AC.resume();
       $("pauseOverlay").classList.add("hidden");
+      $("tapPad").classList.remove("pressed", "holding");
+      $("syncBadge").className = "sync-badge";
     }
     /* Ranks are miss-counts, not points (the Rhythm Doctor rule):
        S = zero misses, and B or better is the pass bar. */
@@ -2884,9 +3402,16 @@
       $("calibStatus").textContent = "Tap the pad on every click — steady, unhurried.";
       renderCalibTaps(0);
     }
-    function calibTap() {
-      if (!calibRun || !calibRun.times.length) { ensureAudio(); return; }
-      var now = AC.currentTime, bd = 1e9;
+    function calibTap(eventTime, clientX, clientY) {
+      ensureAudio();
+      var pad = $("calibPad");
+      pad.classList.add("pressed");
+      setTimeout(function () { pad.classList.remove("pressed"); }, 110);
+      rippleAt(clientX, clientY, "me");
+      vibrate(12);
+      if (!calibRun || !calibRun.times.length) return;
+      /* same event-timestamp mapping as in-game judgement */
+      var now = eventTime != null ? eventTime : AC.currentTime, bd = 1e9;
       calibRun.times.forEach(function (t) { var d = now - t; if (Math.abs(d) < Math.abs(bd)) bd = d; });
       if (Math.abs(bd) > 0.3) return;
       calibRun.taps.push(bd);
@@ -2948,7 +3473,7 @@
     $("practiceModeBtn").addEventListener("click", function () { settings.practice = !settings.practice; renderSettings(); sfx("ui"); });
     $("calibBtn").addEventListener("click", function () { ensureAudio(); pendingLevel = 0; showCalibration(); });
     $("calibStartBtn").addEventListener("click", startCalibClicks);
-    $("calibPad").addEventListener("pointerdown", function (e) { e.preventDefault(); calibTap(); });
+    $("calibPad").addEventListener("pointerdown", function (e) { e.preventDefault(); calibTap(audioTimeForEvent(e.timeStamp), e.clientX, e.clientY); });
     $("calibDoneBtn").addEventListener("click", function () { ensureAudio(); leaveCalibration(); });
     $("calibSkipBtn").addEventListener("click", function () { ensureAudio(); leaveCalibration(); });
     $("calibSlider").addEventListener("input", function () {
@@ -2956,10 +3481,10 @@
       calib.done = true;
       updateCalibReadout();
     });
-    $("tapPad").addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); playerHit(); });
+    $("tapPad").addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); playerHit(audioTimeForEvent(e.timeStamp), e.clientX, e.clientY); });
     $("stage").addEventListener("pointerdown", function (e) {
       if (e.target.closest("button")) return;
-      playerHit();
+      playerHit(audioTimeForEvent(e.timeStamp), e.clientX, e.clientY);
     });
     document.addEventListener("pointerup", pressEnd);
     document.addEventListener("pointercancel", pressEnd);
@@ -2968,7 +3493,10 @@
         if (!$("view-game").classList.contains("hidden")) {
           e.preventDefault();
           if (game && game.paused) { if (e.code === "Enter") resumeGame(); return; }
-          if (!e.repeat) playerHit();
+          if (!e.repeat) {
+            var pr = $("tapPad").getBoundingClientRect();
+            playerHit(audioTimeForEvent(e.timeStamp), pr.left + pr.width / 2, pr.top + pr.height / 2);
+          }
         } else if (!$("view-scene").classList.contains("hidden") && e.code === "Enter") {
           e.preventDefault(); sceneAdvance();
         } else if (!$("view-lesson").classList.contains("hidden") && e.code === "Enter") {
@@ -2994,7 +3522,12 @@
       }
     });
     document.addEventListener("keyup", function (e) {
-      if (e.code === "Space") pressEnd();
+      if (e.code === "Space") {
+        /* Space is the drum, never a button press: stop it activating
+           whichever button happens to hold focus (Pause, the pad…) */
+        if (!$("view-game").classList.contains("hidden")) e.preventDefault();
+        pressEnd();
+      }
     });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) pauseGame();
@@ -3023,6 +3556,8 @@
           now: AC ? AC.currentTime : 0, startAt: game.startAt,
           score: game.score, kelseyScore: game.kelseyScore, perfect: game.perfect, good: game.good, miss: game.miss,
           signal: game.signal, winP: game.winP, winG: game.winG, winHit: game.winHit,
+          heart: { sep: game.sepNow || 0, phaseMe: game.phaseMe || 0, phaseHer: game.phaseHer || 0, synced: !!game.synced, events: game.heartEvents.length, bpmMe: $("bpmMe").textContent, bpmHer: $("bpmHer").textContent, heartLabel: $("heartLabel").textContent },
+          lastFeedback: lastFeedback,
           spbFirst: game.spbAt(0), spbLast: game.spbAt((game.groups - game.grpOffset) * GROUP_BEATS - 1),
           freezeGroups: Object.keys(game.freezeGroups).map(Number),
           silentGroups: Object.keys(game.silentGroups).map(Number),
